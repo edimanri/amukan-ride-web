@@ -17,6 +17,14 @@ const { title } = Astro.props;
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
+  <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TU_ID_AQUI"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-FN489RPS1J');
+    </script>
   <body class="bg-gray-900 text-gray-300 min-h-screen flex flex-col">
     
     <nav class="bg-gray-800 border-b border-gray-700 sticky top-0 z-50">
