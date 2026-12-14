@@ -38,7 +38,7 @@ export default function ContactForm() {
       <div className="mb-6 flex items-start">
         <input type="checkbox" id="privacy" required className="mt-1 mr-3 h-4 w-4 rounded border-gray-600 bg-gray-900 text-cyan-500 focus:ring-cyan-500 focus:ring-offset-gray-800" />
         <label htmlFor="privacy" className="text-xs text-gray-400">
-          He leído y acepto los <a href="/terminos" className="text-cyan-400 hover:underline" target="_blank">Términos de Servicio</a> y la <a href="/privacidad" className="text-cyan-400 hover:underline" target="_blank">Política de Privacidad</a> de Amukan Ride SpA.
+          He leído y acepto los <a href="/terminos/" className="text-cyan-400 hover:underline" target="_blank">Términos de Servicio</a> y la <a href="/privacidad/" className="text-cyan-400 hover:underline" target="_blank">Política de Privacidad</a> de Amukan Ride SpA.
         </label>
       </div>
 

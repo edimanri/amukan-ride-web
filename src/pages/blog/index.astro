@@ -6,7 +6,10 @@ import { Image } from 'astro:assets';
 const posts = await getCollection('blog');
 ---
 
-<Layout title="Blog y Artículos">
+<Layout
+  title="Blog Técnico de Ciclismo Urbano | Edi UrbanRide"
+  description="Artículos de mecánica aplicada, equipamiento y movilidad en bicicleta en Santiago, escritos con criterio de ingeniería y cero humo comercial."
+>
   <div class="max-w-6xl mx-auto py-20 px-4">
     <header class="text-center mb-16">
       <span class="text-yellow-500 font-bold tracking-widest uppercase text-sm mb-4 px-4 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/20">
@@ -20,7 +23,7 @@ const posts = await getCollection('blog');
         const cleanSlug = post.id.replace(/\/?index(\.mdx?)?$/, '').replace(/\.mdx?$/, '');
         
         return (
-        <a href={`/blog/${cleanSlug}`} class="bg-gray-800 border border-gray-700 hover:border-yellow-500 transition-colors rounded-2xl overflow-hidden block group flex flex-col h-full">
+        <a href={`/blog/${cleanSlug}/`} class="bg-gray-800 border border-gray-700 hover:border-yellow-500 transition-colors rounded-2xl overflow-hidden block group flex flex-col h-full">
           {post.data.coverImage ? (
             <div class="aspect-video relative overflow-hidden bg-gray-900">
               <Image 

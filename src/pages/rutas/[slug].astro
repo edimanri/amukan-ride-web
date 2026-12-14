@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 
 // ESTA LÍNEA ES LA CLAVE PARA EVITAR EL CRASH SSR
 export const prerender = true; 
@@ -16,9 +16,18 @@ export async function getStaticPaths() {
 
 const { ruta } = Astro.props;
 const { Content } = await render(ruta);
+const ogImage = ruta.data.coverImage
+  ? (await getImage({ src: ruta.data.coverImage, width: 1200, format: 'jpg' })).src
+  : ruta.data.youtubeId
+    ? `https://img.youtube.com/vi/${ruta.data.youtubeId}/maxresdefault.jpg`
+    : undefined;
 ---
 
-<Layout title={`${ruta.data.title} | Rutas Edi UrbanRide`}>
+<Layout
+  title={`${ruta.data.title} | Rutas Edi UrbanRide`}
+  description={ruta.data.description ?? `Ruta ${ruta.data.title}: distancia, desnivel, dificultad y análisis técnico por Edi UrbanRide.`}
+  image={ogImage}
+>
   
   {/* Cabecera Hero */}
   <div class="w-full bg-gray-900 border-b border-gray-800 pt-16 pb-12 px-4 relative overflow-hidden">

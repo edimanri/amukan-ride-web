@@ -7,7 +7,10 @@ import { Image } from 'astro:assets';
 const rutas = await getCollection('rutas');
 ---
 
-<Layout title="Catálogo de Rutas">
+<Layout
+  title="Catálogo de Rutas en Bicicleta | Edi UrbanRide"
+  description="Rutas de ciclismo en Santiago y alrededores con distancia, desnivel, dificultad, track GPX y análisis técnico: Cuesta Barriga, El Toyo y más."
+>
   <div class="max-w-6xl mx-auto py-20 px-4">
     <header class="text-center mb-16">
       <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight">Catálogo de Rutas</h1>
@@ -19,7 +22,7 @@ const rutas = await getCollection('rutas');
         const cleanSlug = ruta.id.replace(/\/?index(\.mdx?)?$/, '').replace(/\.mdx?$/, '');
         
         return (
-        <a href={`/rutas/${cleanSlug}`} class="bg-gray-800 border border-gray-700 hover:border-yellow-500 transition-colors rounded-2xl overflow-hidden block group flex flex-col h-full">
+        <a href={`/rutas/${cleanSlug}/`} class="bg-gray-800 border border-gray-700 hover:border-yellow-500 transition-colors rounded-2xl overflow-hidden block group flex flex-col h-full">
           
           {/* Lógica de Miniatura priorizando YouTube */}
           {ruta.data.youtubeId ? (
