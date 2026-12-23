@@ -7,8 +7,8 @@ const optimizedBanner = await getImage({ src: bannerImage, format: 'webp' });
 ---
 
 <Layout
-  title="Edi UrbanRide | Ciclismo Urbano, Rutas y Mecánica en Santiago"
-  description="Rutas técnicas, mecánica aplicada e ingeniería para el ciclismo urbano y deportivo en Santiago. Guías, artículos y recursos de Edison Manríquez, Ingeniero Civil Mecánico."
+  title="Amukan Ride | Ciclismo Urbano, Rutas y Mecánica en Santiago"
+  description="Ingeniería aplicada al ciclismo urbano y deportivo en Santiago: Sistema Cero Fricción, rutas técnicas y guías de mecánica por Edison Manríquez (Amukan Ride)."
 >
   <div class="relative w-full h-[80vh] flex items-center justify-center overflow-hidden bg-gray-900" style={`background-image: url(${optimizedBanner.src}); background-size: cover; background-position: center;`}>
     
@@ -27,15 +27,12 @@ const optimizedBanner = await getImage({ src: bannerImage, format: 'webp' });
       </p>
       
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="/rutas/" class="px-8 py-4 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold rounded-xl transition-all duration-300 shadow-[0_0_15px_rgba(234,179,8,0.3)]">
-          Explorar Catálogo
+        <a href="/academia/" class="px-8 py-4 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold rounded-xl transition-all duration-300 shadow-[0_0_15px_rgba(234,179,8,0.3)]">
+          Academia Cero Fricción
         </a>
-        <!-- APAGADO TEMPORALMENTE
-        <a href="/academia/" class="px-8 py-4 bg-gray-800/80 hover:bg-gray-700 text-white font-bold rounded-xl transition-all duration-300 border border-gray-700 backdrop-blur-sm">
-          Academia Flycrew
+        <a href="/sobre-mi/" class="px-8 py-4 bg-gray-800/80 hover:bg-gray-700 text-white font-bold rounded-xl transition-all duration-300 border border-gray-700 backdrop-blur-sm">
+          Conoce a Edison Manríquez
         </a>
-        -->
-        
       </div>
     </div>
   </div>

@@ -7,12 +7,12 @@ import sitemap from '@astrojs/sitemap';
 const SITE = 'https://www.ciclismourbano.cl';
 
 // Paginas apagadas temporalmente (sin enlace en el menu): fuera del sitemap y con noindex.
-// Para reactivarlas: quitar de esta lista y quitar `noindex` en la pagina.
-const HIDDEN_PAGES = ['/academia/', '/corporativo/'];
+// Academia ya esta activa; solo Corporativo permanece oculto hasta su lanzamiento.
+const HIDDEN_PAGES = ['/corporativo/'];
 
 export default defineConfig({
   site: SITE,
-  // Formato unico de URL: siempre con barra final (/blog/, /rutas/el-toyo/).
+  // Formato unico de URL: siempre con barra final (/blog/, /sobre-mi/, /academia/).
   // Vercel redirige /ruta -> /ruta/ via vercel.json ("trailingSlash": true).
   trailingSlash: 'always',
   build: {

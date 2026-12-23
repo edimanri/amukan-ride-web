@@ -1,0 +1,485 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Image, getImage } from 'astro:assets';
+import foto1Hero from '../assets/sobre-mi/foto1-memoria-beauchef.jpg';
+import foto2Transito from '../assets/sobre-mi/foto2-kit-bici-ciudad.jpg';
+import foto3Taller from '../assets/sobre-mi/foto3-taller-reparaton-fcfm.jpg';
+
+// Configuracion de lanzamiento: cambiar COURSE_IS_LIVE a true cuando el curso este publicado en Flycrew.
+const COURSE_IS_LIVE = false;
+const FLYCREW_COURSE_URL = 'https://flycrew.com/sistema-cero-friccion-tu-primer-via-9312';
+// Completar con la URL de Flycrew cuando se publique la Mentoria 1 a 1 en Terreno.
+const MENTORIA_FLYCREW_URL: string | null = null;
+
+const BREVO_WAITLIST_ACTION =
+  'https://cd61c58e.sibforms.com/serve/MUIFALC8w-eR1rce-N7vMLp1NLSnWWbi_bZsuhOiQVw30jOOLeE1uH_5HhYVnduno4wtFau89dOpPYeeZto2fNGyXWY--i08oRp-sXk-w3t7nme_H-ju-viRJmcDOOxZTnd6TV1BZtENQBSI9n2xExNYamUgguBAsv8RDABSxFujPz80mXYTp5eKVTHtRvp28Z4_pBAl2WIbiX84ng==';
+
+const ogImg = await getImage({ src: foto1Hero, width: 900, format: 'jpg' });
+
+const loQueDefiendo = [
+  {
+    titulo: 'Seguridad Vial Táctica',
+    texto:
+      'Ruteo defensivo puerta a puerta, lectura anticipada de amenazas y toma legal del carril cuando desaparece la ciclovía.'
+  },
+  {
+    titulo: 'Multimodalidad Inteligente',
+    texto:
+      'El auto no es el enemigo. Puedes combinar auto, Metro y bicicleta 2 o 3 días por semana según tu agenda y reuniones.'
+  },
+  {
+    titulo: 'Protocolo Ejecutivo Cero Sudor',
+    texto:
+      'Llegar seco, fresco y con camisa impecable aplicando gestión térmica, cero mochilas en la espalda y kit civil, sin necesitar ducha en la oficina.'
+  },
+  {
+    titulo: 'Estatus Biológico y Certeza Horaria',
+    texto:
+      'El verdadero lujo urbano es saber con exactitud matemática a qué hora llegas y conservar vitalidad física a los 70 años.'
+  },
+  {
+    titulo: 'Transparencia Radical',
+    texto:
+      'Si elegiste vivir a 40 km de tu oficina, no te voy a recomendar la bicicleta ni eres mi cliente. Trabajo solo donde la ingeniería demuestra viabilidad real.'
+  }
+];
+
+const loQueConfronto = [
+  {
+    titulo: 'Improvisación y "suerte"',
+    texto:
+      'Mandar a alguien a pedalear por Santiago usando Google Maps o pegado a la cuneta esperando que los autos lo respeten.'
+  },
+  {
+    titulo: 'Activismo anti-auto y dogmas',
+    texto:
+      'El fanatismo de trinchera que exige vender el auto o pedalear bajo cualquier condición, alejando al profesional real.'
+  },
+  {
+    titulo: 'El síndrome del domingo',
+    texto:
+      'Madrugar el domingo para subir la bici al portabicicletas de la SUV e ir al cerro, pero tragar 50 minutos de cortisol en el taco de lunes a viernes.'
+  },
+  {
+    titulo: 'La ilusión automotriz',
+    texto:
+      'Da lo mismo si vas en un auto eléctrico o de alta gama lleno de pantallas; a las 8:15 AM en Santiago estás detenido en el mismo taco.'
+  },
+  {
+    titulo: 'Soluciones mágicas o relleno deportivo',
+    texto:
+      'Hablar de vatios, cadencia deportiva o bicicletas de millones de pesos que no resuelven el traslado diario.'
+  }
+];
+
+const credenciales = [
+  {
+    titulo: 'Ingeniero Civil Mecánico (U. de Chile)',
+    texto:
+      '+10 años liderando diseño de sistemas críticos, proyectos EPCM, metodologías BIM y estándares estrictos de seguridad industrial y cumplimiento ambiental.'
+  },
+  {
+    titulo: '+15 años en el asfalto de Santiago',
+    texto:
+      'Miles de kilómetros recorridos en hora punta cruzando la capital de extremo a extremo con cero accidentes graves, sistematizados en protocolos de lectura vial.'
+  },
+  {
+    titulo: 'Fundador de Amukan Ride & Creador de @EdiUrbanRide',
+    texto:
+      'Consultor en movilidad urbana activa, liderazgo de comunidades ciclistas (vicepresidente ECUCH) y divulgador técnico de seguridad vial.'
+  },
+  {
+    titulo: 'Creador del Sistema Cero Fricción',
+    texto:
+      'La primera escuela híbrida de ciclismo urbano táctico en Chile (formación digital rápida + acompañamiento práctico 1 a 1 con escolta en terreno).'
+  }
+];
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Edison Manríquez',
+  jobTitle: 'Ingeniero Civil Mecánico y Fundador de Amukan Ride',
+  url: 'https://www.ciclismourbano.cl/sobre-mi/',
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Universidad de Chile — Facultad de Ciencias Físicas y Matemáticas (Beauchef)'
+  },
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Amukan Ride SpA',
+    url: 'https://www.ciclismourbano.cl/'
+  },
+  sameAs: [
+    'https://www.instagram.com/ediurbanride/',
+    'https://www.tiktok.com/@ediurbanride',
+    'https://www.youtube.com/@ediurbanride',
+    'https://www.linkedin.com/in/edison-manriquez-ing-mecanico/'
+  ]
+};
+---
+
+<Layout
+  title="Sobre Mí — Edison Manríquez | Amukan Ride"
+  description="Ingeniero Civil Mecánico (U. de Chile) con más de 15 años pedaleando en Santiago. Fundador de Amukan Ride y creador del Sistema Cero Fricción."
+  image={ogImg.src}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
+  <!-- BLOQUE 1: HERO SECTION (Empatía + Autoridad Técnica) -->
+  <section class="relative overflow-hidden border-b border-gray-800 bg-gray-900">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-yellow-500/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-4 py-14 md:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- 60% Texto a la izquierda (7/12 cols) -->
+        <div class="lg:col-span-7">
+          <span class="inline-block text-[#EAB308] font-bold tracking-widest uppercase text-xs sm:text-sm mb-6 px-4 py-1.5 rounded-full bg-[#EAB308]/10 border border-[#EAB308]/30">
+            EDISON MANRÍQUEZ · INGENIERO CIVIL MECÁNICO
+          </span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight tracking-tight mb-6">
+            No enseño a pedalear. Aplico ingeniería y gestión de riesgos para que moverte por Santiago deje de quitarte vida, tiempo y salud.
+          </h1>
+          <p class="text-lg sm:text-xl text-gray-300 leading-relaxed mb-9">
+            Ayudo a profesionales y ejecutivos en Santiago a sumar la bicicleta a su semana —combinándola con su auto o el Metro, sin dogmas— para recuperar el control de su agenda y llegar impecables a la oficina, sin miedo a la calle.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a
+              href="#lista-espera"
+              class="inline-flex items-center justify-center px-7 py-4 bg-[#EAB308] hover:bg-yellow-400 text-gray-900 font-extrabold rounded-xl transition-all duration-300 shadow-[0_0_24px_rgba(234,179,8,0.28)] text-base sm:text-lg"
+            >
+              Unirme a la Lista Prioritaria: Academia Cero Fricción →
+            </a>
+          </div>
+        </div>
+
+        <!-- 40% Foto 1 a la derecha (5/12 cols, formato 4:5 con viñeta inferior fundida a #111827) -->
+        <div class="lg:col-span-5">
+          <figure class="relative max-w-md mx-auto rounded-2xl overflow-hidden border border-slate-800 bg-gray-900 shadow-2xl">
+            <div class="aspect-[4/5] relative">
+              <Image
+                src={foto1Hero}
+                alt="Edison Manríquez entregando su memoria de título de Ingeniería Civil Mecánica en simulaciones fluidodinámicas en la Universidad de Chile, vistiendo la polera de Pedalea Beauchef"
+                width={749}
+                height={927}
+                format="webp"
+                quality={84}
+                loading="eager"
+                class="w-full h-full object-cover object-top contrast-[1.05]"
+              />
+              <!-- Viñeta oscura suave en los bordes e inferior para fundirse con #111827 -->
+              <div class="absolute inset-0 bg-gradient-to-t from-[#111827] via-[#111827]/25 to-transparent pointer-events-none"></div>
+              <div class="absolute inset-0 ring-1 ring-inset ring-white/5 rounded-2xl pointer-events-none"></div>
+            </div>
+            <figcaption class="relative z-10 -mt-12 px-5 pb-4 pt-6 text-xs text-gray-400">
+              Entrega de memoria de Ingeniería Civil Mecánica (CFD), FCFM U. de Chile · Pedalea Beauchef.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 2: LA HISTORIA Y EL QUIEBRE ("Por qué creé este sistema") -->
+  <section class="border-b border-gray-800 bg-gray-900/60 py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Columna central de lectura limpia (máx. 720px) -->
+        <div class="lg:col-span-7 max-w-[720px]">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#0D9488] block mb-3">
+            Por qué creé este sistema
+          </span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-snug tracking-tight mb-8">
+            La tiranía de las 6:54 AM (y por qué saber pedalear no es saber transportarse)
+          </h2>
+
+          <div class="space-y-6 text-gray-300 text-base sm:text-lg leading-relaxed">
+            <p class="text-white font-medium text-lg sm:text-xl">
+              ¿Sales de tu casa antes de las 6:54 AM o tu mañana ya quedó sentenciada a 50 minutos de taco en Costanera Norte?
+            </p>
+            <p>
+              Conozco esa sensación de memoria: la tensión en el volante mirando cómo avanza el reloj, o la alternativa igual de agotadora en el Metro en hora punta —dejar pasar dos trenes abarrotados, perder tu metro cuadrado y llegar a la primera reunión del día con la batería mental al 40%.
+            </p>
+            <p>
+              Durante años vi cómo colegas brillantes optimizaban presupuestos millonarios, procesos complejos y equipos de alto rendimiento, pero aceptaban perder hasta dos horas diarias atrapados en el sistema más ineficiente de todos: su propio traslado a la oficina.
+            </p>
+            <p>
+              Como Ingeniero Civil Mecánico (Universidad de Chile) especializado en proyectos industriales de alta exigencia y gestión de riesgos, y con más de 15 años pedaleando a diario por el asfalto de Santiago, decidí abordar la calle con las mismas herramientas de mi profesión.
+            </p>
+            <p>
+              Cuando me subo a una bicicleta un martes a las 8:00 AM, no veo la ciudad como un ciclista deportivo buscando velocidad ni como un activista peleando contra los autos. Veo física y vectores de riesgo: conos de visión de 30° en conductores, puntos ciegos y barrido de micros RED, cinemática de frenado, transferencia térmica para no transpirar y trazado táctico puerta a puerta.
+            </p>
+            <p>
+              Descubrí que lo que frena al profesional santiaguino no es la falta de estado físico: es la falta de método. Saber mantener el equilibrio el domingo en un parque no te enseña a sobrevivir ni a fluir cuando de pronto se acaba la ciclovía en plena avenida. Por eso empaqueté 15 años de experiencia empírica e ingeniería aplicada en una metodología replicable.
+            </p>
+          </div>
+        </div>
+
+        <!-- Foto 2 lateral en desktop / abajo en móvil: En tránsito urbano real (desaturación sutil 15%) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <figure class="max-w-md mx-auto rounded-2xl overflow-hidden border border-slate-800 bg-gray-800/50 shadow-xl">
+            <div class="aspect-[3/4] relative overflow-hidden">
+              <Image
+                src={foto2Transito}
+                alt="Edison Manríquez en tenida formal-casual de oficina junto a su bicicleta urbana equipada con casco, frenos de disco, parrilla trasera y alforja en Santiago"
+                width={522}
+                height={927}
+                format="webp"
+                quality={84}
+                class="w-full h-full object-cover object-[50%_52%] saturate-[0.83] contrast-[1.04]"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-gray-900/70 via-transparent to-transparent pointer-events-none"></div>
+            </div>
+            <figcaption class="px-5 py-4 text-xs text-gray-400 border-t border-slate-800 bg-gray-900/80">
+              Configuración urbana real para trabajo en Santiago: tenida civil, casco certificado y carga transferida al chasis mediante parrilla y alforja.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 3: MI MANIFIESTO TÉCNICO (Tarjetas de Polarización) -->
+  <section class="border-b border-gray-800 bg-gray-900 py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#EAB308] block mb-3">
+          Manifiesto Técnico
+        </span>
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+          Mi postura frente a la movilidad ejecutiva en Santiago
+        </h2>
+      </div>
+
+      <!-- Cita destacada (Callout Banner previo a la grilla) -->
+      <blockquote class="max-w-4xl mx-auto mb-14 bg-gray-800/80 border-l-4 border-[#EAB308] rounded-r-2xl p-6 sm:p-8 shadow-lg">
+        <p class="text-lg sm:text-xl text-white font-medium italic leading-relaxed">
+          "Hoy puede parecer un lujo moverte en una SUV por Santiago; a los 60 años te das cuenta de que solo estabas financiando tu sedentarismo a cuotas, con cargo a tu salud cardiovascular y al tiempo de tu familia."
+        </p>
+      </blockquote>
+
+      <!-- Grilla de 2 columnas -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Columna izquierda: Lo que defiendo (Verde Ingeniería #0D9488) -->
+        <div class="bg-gray-800/40 border border-[#0D9488]/40 rounded-2xl p-6 sm:p-8">
+          <div class="flex items-center gap-3 pb-5 mb-6 border-b border-[#0D9488]/30">
+            <span class="w-9 h-9 rounded-lg bg-[#0D9488]/20 border border-[#0D9488]/50 flex items-center justify-center text-[#0D9488] flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="text-xl font-bold text-white">Lo que defiendo</h3>
+              <p class="text-xs uppercase tracking-wider text-[#0D9488] font-semibold">En qué SÍ creo</p>
+            </div>
+          </div>
+
+          <ul class="space-y-4">
+            {loQueDefiendo.map((item) => (
+              <li class="bg-gray-900/80 border border-slate-800 hover:border-[#0D9488]/60 transition-colors rounded-xl p-4 sm:p-5">
+                <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+                  <strong class="text-white font-bold">{item.titulo}:</strong> {item.texto}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Columna derecha: Lo que confronto (Acento tenue gris/rojo) -->
+        <div class="bg-gray-800/30 border border-red-900/40 rounded-2xl p-6 sm:p-8">
+          <div class="flex items-center gap-3 pb-5 mb-6 border-b border-red-900/30">
+            <span class="w-9 h-9 rounded-lg bg-red-950/60 border border-red-800/50 flex items-center justify-center text-red-400 flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="text-xl font-bold text-white">Lo que confronto</h3>
+              <p class="text-xs uppercase tracking-wider text-red-400/90 font-semibold">En qué NO creo</p>
+            </div>
+          </div>
+
+          <ul class="space-y-4">
+            {loQueConfronto.map((item) => (
+              <li class="bg-gray-900/70 border border-slate-800/90 hover:border-red-900/60 transition-colors rounded-xl p-4 sm:p-5">
+                <p class="text-sm sm:text-base text-gray-400 leading-relaxed">
+                  <strong class="text-gray-200 font-bold">{item.titulo}:</strong> {item.texto}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 4: RESPALDO Y CREDENCIALES (Prueba de Autoridad) -->
+  <section class="border-b border-gray-800 bg-gray-900/70 py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Foto 3 (Formato 4:3, borde sutil 1px gris acero border-slate-800, rounded-xl) -->
+        <div class="lg:col-span-5">
+          <figure>
+            <div class="aspect-[4/3] overflow-hidden rounded-xl border border-slate-800 bg-gray-800 shadow-xl">
+              <Image
+                src={foto3Taller}
+                alt="Taller mecánico funcional básico Reparatón dictado por Edison Manríquez en la Facultad de Ciencias Físicas y Matemáticas (Beauchef) de la Universidad de Chile"
+                width={960}
+                height={720}
+                format="webp"
+                quality={82}
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <figcaption class="mt-3 text-xs text-gray-400">
+              Taller mecánico funcional básico (Reparatón) dictado en la Facultad de Ciencias Físicas y Matemáticas (FCFM - Beauchef), Universidad de Chile.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- 4 viñetas de autoridad directa -->
+        <div class="lg:col-span-7">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#0D9488] block mb-3">
+            Respaldo y Credenciales
+          </span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight mb-8">
+            Rigor de ingeniería llevado a la calle
+          </h2>
+
+          <ul class="space-y-5">
+            {credenciales.map((item) => (
+              <li class="flex items-start gap-4 bg-gray-800/40 border border-slate-800 rounded-xl p-4 sm:p-5">
+                <span class="mt-1 w-6 h-6 rounded-full bg-[#EAB308]/15 border border-[#EAB308]/40 text-[#EAB308] flex items-center justify-center flex-shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+                  <strong class="text-white font-bold">{item.titulo}:</strong> {item.texto}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 5: EL PUENTE DE CONVERSIÓN (id="lista-espera") -->
+  <section id="lista-espera" class="py-16 md:py-24 px-4 bg-gray-900 scroll-mt-16">
+    <div class="max-w-3xl mx-auto bg-gray-800 border-2 border-[#EAB308] rounded-3xl p-7 sm:p-10 md:p-12 shadow-[0_0_40px_rgba(234,179,8,0.12)] relative overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-64 h-64 bg-[#EAB308]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <div class="text-center mb-8">
+          <span class="inline-block text-[#EAB308] font-bold tracking-widest uppercase text-xs sm:text-sm mb-4 px-4 py-1.5 rounded-full bg-[#EAB308]/10 border border-[#EAB308]/30">
+            LANZAMIENTO DICIEMBRE 2026 · CUPOS FUNDADORES
+          </span>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4">
+            Da el paso de la terraza al asfalto en un solo fin de semana
+          </h2>
+          <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
+            Estoy cerrando los últimos detalles del <strong class="text-white">Sistema Cero Fricción</strong>: el manual técnico y táctico en 6 módulos cortos (45 minutos en total) + 5 hojas ejecutables listas para ajustar tu bicicleta sin dolor, trazar tu ruta segura, evitar estafas al comprar equipamiento y hacer tu viaje de prueba este domingo.
+          </p>
+        </div>
+
+        {COURSE_IS_LIVE ? (
+          <div class="text-center">
+            <a
+              href={FLYCREW_COURSE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 bg-[#EAB308] hover:bg-yellow-400 text-gray-900 font-extrabold rounded-xl transition-all duration-300 shadow-[0_0_24px_rgba(234,179,8,0.3)] text-base sm:text-lg"
+            >
+              Inscribirme al Sistema Cero Fricción ($19.990 CLP) →
+            </a>
+          </div>
+        ) : (
+          <form action={BREVO_WAITLIST_ACTION} method="POST" class="space-y-4 max-w-xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="waitlist-nombre" class="sr-only">Tu nombre</label>
+                <input
+                  id="waitlist-nombre"
+                  type="text"
+                  name="NOMBRE"
+                  placeholder="Tu nombre"
+                  required
+                  autocomplete="given-name"
+                  class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3.5 text-white placeholder-gray-400 focus:outline-none focus:border-[#EAB308] transition-colors"
+                />
+              </div>
+              <div>
+                <label for="waitlist-email" class="sr-only">Tu correo corporativo o personal</label>
+                <input
+                  id="waitlist-email"
+                  type="email"
+                  name="EMAIL"
+                  placeholder="Tu correo corporativo o personal"
+                  required
+                  autocomplete="email"
+                  class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3.5 text-white placeholder-gray-400 focus:outline-none focus:border-[#EAB308] transition-colors"
+                />
+              </div>
+            </div>
+
+            <!-- Campos técnicos requeridos por Brevo -->
+            <input type="text" name="email_address_check" value="" class="hidden" tabindex="-1" autocomplete="off" />
+            <input type="hidden" name="locale" value="es" />
+
+            <div class="flex items-start text-left pt-1">
+              <input
+                type="checkbox"
+                required
+                id="priv_lista_espera"
+                class="mt-1 mr-2.5 cursor-pointer accent-[#EAB308]"
+              />
+              <label for="priv_lista_espera" class="text-xs text-gray-400 leading-snug">
+                He leído y acepto los{' '}
+                <a href="/terminos/" class="text-[#EAB308] hover:underline" target="_blank">
+                  Términos de Servicio
+                </a>{' '}
+                y la{' '}
+                <a href="/privacidad/" class="text-[#EAB308] hover:underline" target="_blank">
+                  Política de Privacidad
+                </a>{' '}
+                de Amukan Ride SpA.
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full px-6 py-4 bg-[#EAB308] hover:bg-yellow-400 text-gray-900 font-extrabold rounded-xl transition-all duration-300 shadow-[0_0_24px_rgba(234,179,8,0.3)] text-base sm:text-lg"
+            >
+              Quiero Acceso Prioritario al Lanzamiento ($19.990 CLP)
+            </button>
+
+            <p class="text-xs text-gray-400 text-center pt-1">
+              Recibirás aviso prioritario apenas se habilite la Academia + precio fundador de lanzamiento. Cero spam.
+            </p>
+          </form>
+        )}
+
+        <!-- Puente secundario High/Mid-Ticket (Mentoría 1 a 1 en Terreno) -->
+        <div class="mt-8 pt-6 border-t border-gray-700/80 text-center">
+          <p class="text-sm text-gray-300">
+            ¿Ya tienes bicicleta y prefieres que audite tu ruta puerta a puerta y te escolte personalmente en la calle?{' '}
+            {MENTORIA_FLYCREW_URL ? (
+              <a
+                href={MENTORIA_FLYCREW_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[#EAB308] font-bold hover:underline"
+              >
+                Conoce la Mentoría 1 a 1 en Terreno aquí →
+              </a>
+            ) : (
+              <span class="inline-block text-[#0D9488] font-semibold">
+                Mentoría 1 a 1 en Terreno (próximamente en Flycrew)
+              </span>
+            )}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

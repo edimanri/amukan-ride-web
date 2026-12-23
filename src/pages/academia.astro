@@ -1,66 +1,185 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+// Configuracion de lanzamiento: cambiar COURSE_IS_LIVE a true apenas el curso quede publicado en Flycrew.
+const COURSE_IS_LIVE = false;
+const FLYCREW_COURSE_URL = 'https://flycrew.com/sistema-cero-friccion-tu-primer-via-9312';
+// Completar con la URL de Flycrew cuando se publique la Mentoria 1 a 1 en Terreno.
+const MENTORIA_FLYCREW_URL: string | null = null;
+
+const BREVO_WAITLIST_ACTION =
+  'https://cd61c58e.sibforms.com/serve/MUIFALC8w-eR1rce-N7vMLp1NLSnWWbi_bZsuhOiQVw30jOOLeE1uH_5HhYVnduno4wtFau89dOpPYeeZto2fNGyXWY--i08oRp-sXk-w3t7nme_H-ju-viRJmcDOOxZTnd6TV1BZtENQBSI9n2xExNYamUgguBAsv8RDABSxFujPz80mXYTp5eKVTHtRvp28Z4_pBAl2WIbiX84ng==';
+
+const modulos = [
+  'Ajuste ergonómico rápido de tu bicicleta para pedalear sin dolor articular.',
+  'Trazado táctico de tu ruta puerta a puerta evitando ejes trampa de Santiago.',
+  'Lectura anticipada del tráfico, puntos ciegos de micros RED y toma legal del carril.',
+  'Protocolo Ejecutivo Cero Sudor: gestión térmica, cero mochilas y tenida civil.',
+  'Criterio de compra anti-estafas para bicicletas urbanas, candados, luces y parrillas.',
+  'Protocolo de viaje de prueba de fin de semana antes de tu primer lunes laboral.'
+];
 ---
 
 <Layout
-  title="Academia y Entrenamiento | Edi UrbanRide"
-  description="Programas de acondicionamiento físico, clínicas de técnica de conducción y comunidad para ciclistas urbanos y deportivos en Santiago."
-  noindex
+  title="Academia Cero Fricción | Amukan Ride"
+  description="Escuela híbrida de ciclismo urbano táctico en Chile: Sistema Cero Fricción en 6 módulos prácticos (45 min) + 5 hojas ejecutables y mentoría 1 a 1 en terreno."
 >
-  <div class="max-w-5xl mx-auto py-20 px-4">
-    
-    <header class="text-center mb-16">
-      <span class="text-yellow-500 font-bold tracking-widest uppercase text-sm mb-4 px-4 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/20">
-        Entrenamiento Estructurado
+  <div class="max-w-5xl mx-auto py-16 md:py-24 px-4">
+    <header class="text-center mb-14">
+      <span class="inline-block text-[#EAB308] font-bold tracking-widest uppercase text-xs sm:text-sm mb-4 px-4 py-1.5 rounded-full bg-[#EAB308]/10 border border-[#EAB308]/30">
+        ACADEMIA AMUKAN RIDE · LANZAMIENTO DICIEMBRE 2026
       </span>
-      <h1 class="text-4xl md:text-6xl font-bold text-white mt-6 mb-6 tracking-tight">
-        Sube tu nivel en el asfalto.
+      <h1 class="text-4xl md:text-6xl font-extrabold text-white mt-4 mb-6 tracking-tight">
+        Sistema <span class="text-[#EAB308]">Cero Fricción</span>
       </h1>
-      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
-        Programas de acondicionamiento físico, clínicas de técnica de conducción y una comunidad enfocada en el rendimiento urbano y deportivo.
+      <p class="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+        La primera escuela híbrida de ciclismo urbano táctico en Chile. Pasa de la terraza al asfalto en un solo fin de semana con ingeniería aplicada y gestión de riesgos, sin dogmas deportivos.
       </p>
     </header>
 
-    <div class="bg-gray-800 border border-gray-700 rounded-3xl p-8 md:p-12 max-w-3xl mx-auto shadow-2xl relative overflow-hidden">
-      <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-yellow-500/10 rounded-full blur-3xl z-0"></div>
-      
-      <div class="relative z-10 flex flex-col md:flex-row gap-12 items-center">
-        <div class="flex-1">
-          <h2 class="text-3xl font-bold text-white mb-2">Membresía Flycrew</h2>
-          <p class="text-gray-400 mb-8">Acceso total a la plataforma de alumnos, rutinas semanales y soporte técnico.</p>
-          
-          <ul class="space-y-4 mb-8">
-            <li class="flex items-start">
-              <svg class="w-6 h-6 text-yellow-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-              <span class="text-gray-300">Planificación mensual para rodillo (indoor) y salidas al aire libre.</span>
-            </li>
-            <li class="flex items-start">
-              <svg class="w-6 h-6 text-yellow-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-              <span class="text-gray-300">Análisis biomecánico básico para ajustes de la bicicleta (Bike Fit).</span>
-            </li>
-            <li class="flex items-start">
-              <svg class="w-6 h-6 text-yellow-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-              <span class="text-gray-300">Acceso exclusivo a la comunidad privada en Telegram / Discord.</span>
-            </li>
+    <!-- Tarjeta Principal: Curso Digital Sistema Cero Fricción -->
+    <div class="bg-gray-800 border-2 border-[#EAB308] rounded-3xl p-7 sm:p-10 md:p-12 shadow-2xl relative overflow-hidden mb-10">
+      <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-[#EAB308]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#0D9488] block mb-2">
+            Formación Digital Rápida · 6 Módulos + 5 Hojas Ejecutables
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">
+            Tu primer traslado seguro a la oficina (45 minutos en total)
+          </h2>
+          <p class="text-gray-300 mb-6 leading-relaxed">
+            Diseñado para profesionales y ejecutivos con agenda exigente: directo a las decisiones técnicas y viales que necesitas para combinar bicicleta, auto o Metro durante la semana.
+          </p>
+
+          <ul class="space-y-3.5 mb-6">
+            {modulos.map((item) => (
+              <li class="flex items-start">
+                <svg class="w-5 h-5 text-[#EAB308] mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-300 text-sm sm:text-base">{item}</span>
+              </li>
+            ))}
           </ul>
+
+          <p class="text-sm text-gray-400">
+            Creado por <a href="/sobre-mi/" class="text-[#EAB308] hover:underline font-semibold">Edison Manríquez</a>, Ingeniero Civil Mecánico (U. de Chile).
+          </p>
         </div>
-        
-        <div class="w-full md:w-auto flex flex-col items-center p-6 bg-gray-900 rounded-2xl border border-gray-700">
-          <div class="text-center mb-6">
-            <span class="text-sm text-gray-400 uppercase tracking-wide">Suscripción Mensual</span>
-            <div class="mt-2 flex justify-center items-baseline">
-              <span class="text-4xl font-extrabold text-white">$XX.XXX</span>
-              <span class="text-gray-400 ml-1">/mes</span>
+
+        <div class="lg:col-span-5 bg-gray-900 rounded-2xl border border-gray-700 p-6 sm:p-7">
+          <div class="text-center pb-5 mb-5 border-b border-gray-800">
+            <span class="text-xs text-[#EAB308] font-bold uppercase tracking-widest">
+              Cupos Fundadores · Lanzamiento
+            </span>
+            <div class="mt-2 flex justify-center items-baseline gap-1.5">
+              <span class="text-4xl font-extrabold text-white">$19.990</span>
+              <span class="text-gray-400 text-sm font-medium">CLP · pago único</span>
             </div>
           </div>
-          
-          <a href="https://flycrew.com/w/edison-manriquez" target="_blank" rel="noopener noreferrer" class="w-full text-center px-8 py-4 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold rounded-xl transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(234,179,8,0.3)]">
-            Inscribirme en Flycrew
-          </a>
-          <p class="text-xs text-gray-500 mt-4 text-center">Pagos seguros gestionados externamente.</p>
+
+          {COURSE_IS_LIVE ? (
+            <div>
+              <a
+                href={FLYCREW_COURSE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block w-full text-center px-6 py-4 bg-[#EAB308] hover:bg-yellow-400 text-gray-900 font-extrabold rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(234,179,8,0.3)]"
+              >
+                Inscribirme en Flycrew →
+              </a>
+              <p class="text-xs text-gray-500 mt-3 text-center">
+                Acceso inmediato en plataforma Flycrew.
+              </p>
+            </div>
+          ) : (
+            <form action={BREVO_WAITLIST_ACTION} method="POST" class="space-y-3.5">
+              <div>
+                <label for="acad-nombre" class="sr-only">Tu nombre</label>
+                <input
+                  id="acad-nombre"
+                  type="text"
+                  name="NOMBRE"
+                  placeholder="Tu nombre"
+                  required
+                  autocomplete="given-name"
+                  class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#EAB308] transition-colors"
+                />
+              </div>
+              <div>
+                <label for="acad-email" class="sr-only">Tu correo corporativo o personal</label>
+                <input
+                  id="acad-email"
+                  type="email"
+                  name="EMAIL"
+                  placeholder="Tu correo corporativo o personal"
+                  required
+                  autocomplete="email"
+                  class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#EAB308] transition-colors"
+                />
+              </div>
+
+              <input type="text" name="email_address_check" value="" class="hidden" tabindex="-1" autocomplete="off" />
+              <input type="hidden" name="locale" value="es" />
+
+              <div class="flex items-start text-left">
+                <input
+                  type="checkbox"
+                  required
+                  id="priv_academia"
+                  class="mt-1 mr-2 cursor-pointer accent-[#EAB308]"
+                />
+                <label for="priv_academia" class="text-xs text-gray-400 leading-tight">
+                  Acepto los <a href="/terminos/" class="text-[#EAB308] hover:underline" target="_blank">Términos</a> y la <a href="/privacidad/" class="text-[#EAB308] hover:underline" target="_blank">Política de Privacidad</a> de Amukan Ride SpA.
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full px-5 py-3.5 bg-[#EAB308] hover:bg-yellow-400 text-gray-900 font-extrabold rounded-xl transition-all duration-300 shadow-[0_0_18px_rgba(234,179,8,0.28)] text-sm sm:text-base"
+              >
+                Unirme a la Lista Prioritaria ($19.990 CLP)
+              </button>
+              <p class="text-xs text-gray-400 text-center leading-snug">
+                Aviso prioritario apenas se habilite la inscripción en Flycrew + precio fundador. Cero spam.
+              </p>
+            </form>
+          )}
         </div>
       </div>
     </div>
 
+    <!-- Tarjeta Secundaria: Mentoría 1 a 1 en Terreno -->
+    <div class="bg-gray-800/50 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-[#0D9488] block mb-1">
+          Acompañamiento Práctico Personalizado
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">
+          Mentoría 1 a 1 en Terreno (Auditoría de Ruta + Escolta Vial)
+        </h2>
+        <p class="text-gray-300 text-sm sm:text-base max-w-2xl">
+          ¿Ya tienes bicicleta y prefieres que audite tu ruta puerta a puerta y te escolte personalmente en la calle en horario real?
+        </p>
+      </div>
+      <div class="flex-shrink-0">
+        {MENTORIA_FLYCREW_URL ? (
+          <a
+            href={MENTORIA_FLYCREW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block px-6 py-3 bg-gray-900 hover:bg-gray-700 text-[#EAB308] border border-[#EAB308]/50 font-bold rounded-xl transition-colors text-sm"
+          >
+            Conoce la Mentoría 1 a 1 aquí →
+          </a>
+        ) : (
+          <span class="inline-block px-5 py-2.5 bg-gray-900 text-[#0D9488] border border-[#0D9488]/40 font-semibold rounded-xl text-xs uppercase tracking-wider">
+            Próximamente en Flycrew
+          </span>
+        )}
+      </div>
+    </div>
   </div>
 </Layout>
