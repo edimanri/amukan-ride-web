@@ -6,4 +6,14 @@
   body {
     @apply bg-gray-900 text-gray-300 antialiased;
   }
+
+  /* Evita el fondo blanco brillante del autocompletado de Chrome en tema oscuro */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f9fafb;
+    -webkit-box-shadow: 0 0 0px 1000px #111827 inset;
+    transition: background-color 5000s ease-in-out 0s;
+    caret-color: #f9fafb;
+  }
 }

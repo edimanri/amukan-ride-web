@@ -1,36 +1,44 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getImage } from 'astro:assets';
-import bannerImage from '../assets/banner_youtube_Edi.png';
+import heroImage from '../assets/blog/el-protocolo-cero-mochilas/Encabezado.png';
 
-const optimizedBanner = await getImage({ src: bannerImage, format: 'webp' });
+const optimizedHero = await getImage({ src: heroImage, width: 1920, format: 'webp', quality: 82 });
 ---
 
 <Layout
-  title="Amukan Ride | Ciclismo Urbano, Rutas y Mecánica en Santiago"
-  description="Ingeniería aplicada al ciclismo urbano y deportivo en Santiago: Sistema Cero Fricción, rutas técnicas y guías de mecánica por Edison Manríquez (Amukan Ride)."
+  title="Amukan Ride | Ciclismo Urbano Táctico y Movilidad Ejecutiva en Santiago"
+  description="Rutas técnicas, mecánica aplicada e ingeniería para el ciclismo urbano táctico y movilidad ejecutiva en Santiago. Sistema Cero Fricción por Edison Manríquez."
 >
-  <div class="relative w-full h-[80vh] flex items-center justify-center overflow-hidden bg-gray-900" style={`background-image: url(${optimizedBanner.src}); background-size: cover; background-position: center;`}>
-    
-    <!-- Capa oscura semitransparente (80% de opacidad) para dar contraste al texto -->
-    <div class="absolute inset-0 bg-gray-900/80 z-0"></div>
-    
+  <div
+    class="relative w-full min-h-[80vh] py-20 flex items-center justify-center overflow-hidden bg-gray-900"
+    style={`background-image: url(${optimizedHero.src}); background-size: cover; background-position: center;`}
+  >
+    <!-- Capa oscura con degradado para contraste limpio sin texto fantasma -->
+    <div class="absolute inset-0 bg-gradient-to-b from-gray-900/85 via-gray-900/80 to-gray-900/95 z-0"></div>
+
     <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
-      <span class="text-yellow-500 font-bold tracking-widest uppercase text-sm mb-6 px-4 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/20 inline-block">
-        Plataforma Oficial
+      <span class="text-yellow-500 font-bold tracking-widest uppercase text-xs sm:text-sm mb-6 px-4 py-1.5 rounded-full bg-yellow-500/10 border border-yellow-500/25 inline-block">
+        Plataforma Oficial · Amukan Ride
       </span>
       <h1 class="text-5xl md:text-7xl font-bold text-white mt-4 mb-6 tracking-tight">
-        Conquista la ciudad en <br/><span class="text-yellow-500">dos ruedas.</span>
+        Conquista la ciudad en <br /><span class="text-yellow-500">dos ruedas.</span>
       </h1>
-      <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
-        Rutas técnicas, mecánica aplicada e ingeniería para el ciclismo urbano y deportivo en Santiago.
+      <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+        Rutas técnicas, mecánica aplicada e ingeniería para el ciclismo urbano táctico y movilidad ejecutiva en Santiago.
       </p>
-      
+
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="/academia/" class="px-8 py-4 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold rounded-xl transition-all duration-300 shadow-[0_0_15px_rgba(234,179,8,0.3)]">
+        <a
+          href="/academia/"
+          class="px-8 py-4 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold rounded-xl transition-all duration-300 shadow-[0_0_15px_rgba(234,179,8,0.3)]"
+        >
           Academia Cero Fricción
         </a>
-        <a href="/sobre-mi/" class="px-8 py-4 bg-gray-800/80 hover:bg-gray-700 text-white font-bold rounded-xl transition-all duration-300 border border-gray-700 backdrop-blur-sm">
+        <a
+          href="/sobre-mi/"
+          class="px-8 py-4 bg-gray-800/85 hover:bg-gray-700 text-white font-bold rounded-xl transition-all duration-300 border border-gray-700 backdrop-blur-sm"
+        >
           Conoce a Edison Manríquez
         </a>
       </div>

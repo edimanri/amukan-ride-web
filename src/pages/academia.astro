@@ -27,7 +27,7 @@ const modulos = [
   <div class="max-w-5xl mx-auto py-16 md:py-24 px-4">
     <header class="text-center mb-14">
       <span class="inline-block text-[#EAB308] font-bold tracking-widest uppercase text-xs sm:text-sm mb-4 px-4 py-1.5 rounded-full bg-[#EAB308]/10 border border-[#EAB308]/30">
-        ACADEMIA AMUKAN RIDE · LANZAMIENTO DICIEMBRE 2026
+        APERTURA OFICIAL: ENERO 2027 · CUPOS FUNDADORES
       </span>
       <h1 class="text-4xl md:text-6xl font-extrabold text-white mt-4 mb-6 tracking-tight">
         Sistema <span class="text-[#EAB308]">Cero Fricción</span>
@@ -95,7 +95,7 @@ const modulos = [
               </p>
             </div>
           ) : (
-            <form action={BREVO_WAITLIST_ACTION} method="POST" class="space-y-3.5">
+            <form action={BREVO_WAITLIST_ACTION} method="POST" data-brevo-ajax class="space-y-3.5">
               <div>
                 <label for="acad-nombre" class="sr-only">Tu nombre</label>
                 <input
@@ -105,19 +105,19 @@ const modulos = [
                   placeholder="Tu nombre"
                   required
                   autocomplete="given-name"
-                  class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#EAB308] transition-colors"
+                  class="w-full bg-gray-950 border border-gray-700 rounded-xl px-3.5 py-3 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#EAB308] transition-colors"
                 />
               </div>
               <div>
-                <label for="acad-email" class="sr-only">Tu correo corporativo o personal</label>
+                <label for="acad-email" class="sr-only">Ingresa tu mejor correo electrónico</label>
                 <input
                   id="acad-email"
                   type="email"
                   name="EMAIL"
-                  placeholder="Tu correo corporativo o personal"
+                  placeholder="Ingresa tu mejor correo electrónico"
                   required
                   autocomplete="email"
-                  class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#EAB308] transition-colors"
+                  class="w-full bg-gray-950 border border-gray-700 rounded-xl px-3.5 py-3 text-white placeholder-gray-400 text-sm focus:outline-none focus:border-[#EAB308] transition-colors"
                 />
               </div>
 
@@ -138,10 +138,19 @@ const modulos = [
 
               <button
                 type="submit"
-                class="w-full px-5 py-3.5 bg-[#EAB308] hover:bg-yellow-400 text-gray-900 font-extrabold rounded-xl transition-all duration-300 shadow-[0_0_18px_rgba(234,179,8,0.28)] text-sm sm:text-base"
+                data-submit-btn
+                class="w-full px-5 py-3.5 bg-[#EAB308] hover:bg-yellow-400 text-gray-900 font-extrabold rounded-xl transition-all duration-300 shadow-[0_0_18px_rgba(234,179,8,0.28)] text-sm sm:text-base disabled:opacity-60"
               >
                 Unirme a la Lista Prioritaria ($19.990 CLP)
               </button>
+
+              <div
+                data-form-feedback
+                class="hidden rounded-xl border px-3.5 py-3 text-xs sm:text-sm font-medium text-center"
+                role="status"
+                aria-live="polite"
+              ></div>
+
               <p class="text-xs text-gray-400 text-center leading-snug">
                 Aviso prioritario apenas se habilite la inscripción en Flycrew + precio fundador. Cero spam.
               </p>
@@ -182,4 +191,57 @@ const modulos = [
       </div>
     </div>
   </div>
+
+  <script is:inline>
+    document.querySelectorAll('form[data-brevo-ajax]').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('[data-submit-btn]');
+        const box = form.querySelector('[data-form-feedback]');
+        const originalText = btn ? btn.textContent : '';
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Registrando tu cupo...';
+        }
+        if (box) box.className = 'hidden';
+
+        try {
+          const fd = new FormData(form);
+          const nombre = fd.get('NOMBRE');
+          if (nombre && !fd.get('FIRSTNAME')) fd.set('FIRSTNAME', String(nombre));
+
+          const res = await fetch(`${form.action}?isAjax=1`, {
+            method: 'POST',
+            body: fd
+          });
+          const data = await res.json().catch(() => null);
+
+          if (res.ok && (!data || data.success !== false)) {
+            form.reset();
+            if (box) {
+              box.textContent =
+                (data && data.message) ||
+                'Inscripción confirmada en la Lista Prioritaria. Revisa tu bandeja de entrada.';
+              box.className =
+                'rounded-xl border border-[#0D9488] bg-[#0D9488]/15 text-teal-200 px-3.5 py-3 text-xs sm:text-sm font-medium text-center';
+            }
+          } else {
+            throw new Error((data && data.message) || 'No se pudo completar el registro. Revisa tu correo.');
+          }
+        } catch (err) {
+          if (box) {
+            box.textContent =
+              err && err.message ? err.message : 'Error de conexión. Intenta nuevamente en unos segundos.';
+            box.className =
+              'rounded-xl border border-red-700 bg-red-950/60 text-red-200 px-3.5 py-3 text-xs sm:text-sm font-medium text-center';
+          }
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = originalText;
+          }
+        }
+      });
+    });
+  </script>
 </Layout>

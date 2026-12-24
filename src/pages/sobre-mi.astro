@@ -372,7 +372,7 @@ const personSchema = {
       <div class="relative z-10">
         <div class="text-center mb-8">
           <span class="inline-block text-[#EAB308] font-bold tracking-widest uppercase text-xs sm:text-sm mb-4 px-4 py-1.5 rounded-full bg-[#EAB308]/10 border border-[#EAB308]/30">
-            LANZAMIENTO DICIEMBRE 2026 · CUPOS FUNDADORES
+            APERTURA OFICIAL: ENERO 2027 · CUPOS FUNDADORES
           </span>
           <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4">
             Da el paso de la terraza al asfalto en un solo fin de semana
@@ -394,32 +394,30 @@ const personSchema = {
             </a>
           </div>
         ) : (
-          <form action={BREVO_WAITLIST_ACTION} method="POST" class="space-y-4 max-w-xl mx-auto">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="waitlist-nombre" class="sr-only">Tu nombre</label>
-                <input
-                  id="waitlist-nombre"
-                  type="text"
-                  name="NOMBRE"
-                  placeholder="Tu nombre"
-                  required
-                  autocomplete="given-name"
-                  class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3.5 text-white placeholder-gray-400 focus:outline-none focus:border-[#EAB308] transition-colors"
-                />
-              </div>
-              <div>
-                <label for="waitlist-email" class="sr-only">Tu correo corporativo o personal</label>
-                <input
-                  id="waitlist-email"
-                  type="email"
-                  name="EMAIL"
-                  placeholder="Tu correo corporativo o personal"
-                  required
-                  autocomplete="email"
-                  class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3.5 text-white placeholder-gray-400 focus:outline-none focus:border-[#EAB308] transition-colors"
-                />
-              </div>
+          <form action={BREVO_WAITLIST_ACTION} method="POST" data-brevo-ajax class="space-y-3.5 max-w-md mx-auto">
+            <div>
+              <label for="waitlist-nombre" class="sr-only">Tu nombre</label>
+              <input
+                id="waitlist-nombre"
+                type="text"
+                name="NOMBRE"
+                placeholder="Tu nombre"
+                required
+                autocomplete="given-name"
+                class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3.5 text-sm sm:text-base text-white placeholder-gray-400 focus:outline-none focus:border-[#EAB308] transition-colors"
+              />
+            </div>
+            <div>
+              <label for="waitlist-email" class="sr-only">Ingresa tu mejor correo electrónico</label>
+              <input
+                id="waitlist-email"
+                type="email"
+                name="EMAIL"
+                placeholder="Ingresa tu mejor correo electrónico"
+                required
+                autocomplete="email"
+                class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3.5 text-sm sm:text-base text-white placeholder-gray-400 focus:outline-none focus:border-[#EAB308] transition-colors"
+              />
             </div>
 
             <!-- Campos técnicos requeridos por Brevo -->
@@ -448,10 +446,18 @@ const personSchema = {
 
             <button
               type="submit"
-              class="w-full px-6 py-4 bg-[#EAB308] hover:bg-yellow-400 text-gray-900 font-extrabold rounded-xl transition-all duration-300 shadow-[0_0_24px_rgba(234,179,8,0.3)] text-base sm:text-lg"
+              data-submit-btn
+              class="w-full px-6 py-4 bg-[#EAB308] hover:bg-yellow-400 text-gray-900 font-extrabold rounded-xl transition-all duration-300 shadow-[0_0_24px_rgba(234,179,8,0.3)] text-base sm:text-lg disabled:opacity-60"
             >
               Quiero Acceso Prioritario al Lanzamiento ($19.990 CLP)
             </button>
+
+            <div
+              data-form-feedback
+              class="hidden rounded-xl border px-4 py-3 text-sm font-medium text-center"
+              role="status"
+              aria-live="polite"
+            ></div>
 
             <p class="text-xs text-gray-400 text-center pt-1">
               Recibirás aviso prioritario apenas se habilite la Academia + precio fundador de lanzamiento. Cero spam.
@@ -482,4 +488,57 @@ const personSchema = {
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    document.querySelectorAll('form[data-brevo-ajax]').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('[data-submit-btn]');
+        const box = form.querySelector('[data-form-feedback]');
+        const originalText = btn ? btn.textContent : '';
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Registrando tu cupo...';
+        }
+        if (box) box.className = 'hidden';
+
+        try {
+          const fd = new FormData(form);
+          const nombre = fd.get('NOMBRE');
+          if (nombre && !fd.get('FIRSTNAME')) fd.set('FIRSTNAME', String(nombre));
+
+          const res = await fetch(`${form.action}?isAjax=1`, {
+            method: 'POST',
+            body: fd
+          });
+          const data = await res.json().catch(() => null);
+
+          if (res.ok && (!data || data.success !== false)) {
+            form.reset();
+            if (box) {
+              box.textContent =
+                (data && data.message) ||
+                'Inscripción confirmada en la Lista Prioritaria. Revisa tu bandeja de entrada.';
+              box.className =
+                'rounded-xl border border-[#0D9488] bg-[#0D9488]/15 text-teal-200 px-4 py-3 text-sm font-medium text-center';
+            }
+          } else {
+            throw new Error((data && data.message) || 'No se pudo completar el registro. Revisa tu correo.');
+          }
+        } catch (err) {
+          if (box) {
+            box.textContent =
+              err && err.message ? err.message : 'Error de conexión. Intenta nuevamente en unos segundos.';
+            box.className =
+              'rounded-xl border border-red-700 bg-red-950/60 text-red-200 px-4 py-3 text-sm font-medium text-center';
+          }
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = originalText;
+          }
+        }
+      });
+    });
+  </script>
 </Layout>
