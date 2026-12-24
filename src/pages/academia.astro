@@ -4,8 +4,8 @@ import Layout from '../layouts/Layout.astro';
 // Configuracion de lanzamiento: cambiar COURSE_IS_LIVE a true apenas el curso quede publicado en Flycrew.
 const COURSE_IS_LIVE = false;
 const FLYCREW_COURSE_URL = 'https://flycrew.com/sistema-cero-friccion-tu-primer-via-9312';
-// Completar con la URL de Flycrew cuando se publique la Mentoria 1 a 1 en Terreno.
-const MENTORIA_FLYCREW_URL: string | null = null;
+const MENTORIA_FLYCREW_URL: string | null =
+  'https://flycrew.com/mentoria-1-a-1-en-terreno-auditoria-6349';
 
 const BREVO_WAITLIST_ACTION =
   'https://cd61c58e.sibforms.com/serve/MUIFALC8w-eR1rce-N7vMLp1NLSnWWbi_bZsuhOiQVw30jOOLeE1uH_5HhYVnduno4wtFau89dOpPYeeZto2fNGyXWY--i08oRp-sXk-w3t7nme_H-ju-viRJmcDOOxZTnd6TV1BZtENQBSI9n2xExNYamUgguBAsv8RDABSxFujPz80mXYTp5eKVTHtRvp28Z4_pBAl2WIbiX84ng==';
@@ -102,6 +102,7 @@ const modulos = [
                   id="acad-nombre"
                   type="text"
                   name="NOMBRE"
+                  maxlength="200"
                   placeholder="Tu nombre"
                   required
                   autocomplete="given-name"
@@ -207,9 +208,6 @@ const modulos = [
 
         try {
           const fd = new FormData(form);
-          const nombre = fd.get('NOMBRE');
-          if (nombre && !fd.get('FIRSTNAME')) fd.set('FIRSTNAME', String(nombre));
-
           const res = await fetch(`${form.action}?isAjax=1`, {
             method: 'POST',
             body: fd
