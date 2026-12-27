@@ -1,0 +1,127 @@
+---
+title: "14 líneas de Metro bajo autos detenidos: radiografía satelital de los estacionamientos en Santiago"
+description: "Medí con IA satelital y escrituras reales cuánto cuesta guardar 2,56 millones de autos en Santiago. Consulta los datos y mapas de las 52 comunas."
+pubDate: 2026-12-27
+coverImage: "../../../assets/blog/estacionamientos-santiago-14-lineas-metro/portada-geoai-santiago.webp"
+category: "Estudios y Datos"
+wide: true
+---
+
+import {
+  KpiBannerRM,
+  ExploradorComunaRM,
+  VisorEvidenciaTabs,
+  TablaRanking52Comunas,
+  GavetaDatosAbiertos
+} from '../../../components/estudios/EstacionamientosWidgets.jsx';
+
+Linda terminó vendiendo su casa en Maipú y mudándose al sur por culpa de un auto estacionado afuera de su portón. Vivía en un pasaje promedio, diseñado hace décadas bajo una premisa arquitectónica que hoy quedó obsoleta: que cada familia tendría, a lo sumo, un vehículo guardado dentro de su terreno.
+
+Cuando su vecino amplió la vivienda, eliminó el estacionamiento interior y empezó a dejar el auto cruzado en la calzada. Al principio Linda pedía permiso con buena disposición; con los años llegaron las discusiones, los rayones y el desgaste diario de no poder salir a trabajar a tiempo, hasta que decidió vender e irse.
+
+Hace dieciocho meses empecé a entrenar modelos de visión satelital e inteligencia artificial para responder con ingeniería una sola pregunta: si lo de Linda había sido mala suerte vecinal o si en Santiago ya colapsamos físicamente la geometría de nuestros barrios.
+
+<KpiBannerRM />
+
+<div id="historia-linda"></div>
+
+## De un pasaje bloqueado en Maipú a escanear 19.211 kilómetros de calles
+
+Para medir un fenómeno que en Chile nunca se había censado a escala regional, combiné tres capas: la auditoría de ordenanzas municipales y concesiones de parquímetros en las **52 comunas de la Región Metropolitana**, la topología completa de **19.210,9 kilómetros viales** y un modelo de detección aérea orientada (`YOLO11m-OBB` en Python) sobre ortofotos de alta resolución, corrigiendo matemáticamente la sombra y cobertura de los árboles.
+
+Los datos oficiales observados por el INE muestran **2.499.049 vehículos motorizados** en circulación en 2025, con una proyección de cierre para diciembre de 2026 de **2.561.025 unidades** (`[SIMULACIÓN 2026]`). Frente a los **2.599.621 hogares** registrados por el Censo 2024 en la región, alcanzamos en la práctica una relación de casi un vehículo por hogar.
+
+El choque físico contra barrios que nunca fueron diseñados para esa carga deja tres cifras contundentes:
+
+* **394.649 vehículos duermen afuera cada noche:** permanecen en calzadas y pasajes residenciales porque físicamente ya no caben dentro de los predios.
+* **50,8% de ocupación ilegal diurna en la calle:** de los 542.760 vehículos detectados estacionados en la vía pública, **275.919 autos** (333,9 hectáreas) están fuera de norma, ocupando veredas, platabandas de tierra o pasto y esquinas a menos de diez metros del cruce.
+* **6.591,5 hectáreas de huella funcional total:** considerando el cajón y los pasillos mínimos de maniobra para almacenar el parque metropolitano, la superficie equivale a **103 Estadios Nacionales** o al **98,1% del territorio combinado de Santiago, Providencia, Ñuñoa y Macul**.
+
+En el siguiente buscador interactivo puedes revisar el diagnóstico exacto de cualquiera de las 52 comunas y abrir en alta resolución tanto su plano vial normativo como las ortofotos satelitales auditadas por inteligencia artificial.
+
+<ExploradorComunaRM client:load />
+
+<div id="14-lineas-metro"></div>
+
+## Las 14 líneas de Metro inmovilizadas bajo autos apagados
+
+Un automóvil particular pasa, en promedio, más del 95% de su vida útil detenido. Para saber cuánto capital tenemos congelado sosteniendo esa inmovilidad, crucé nuestro censo satelital con escrituras reales de compraventa del Conservador de Bienes Raíces (formulario SII F2890), 108 cotizaciones de obra nueva, valores de suelo residencial y 805 registros de arriendos y tarifarios por minuto (corte al 20 de diciembre de 2026, con UF a $41.590,13 y dólar observado a $1.012,70).
+
+El resultado sin doble conteo asciende a **947,38 millones de UF**, equivalentes a **US$ 38.907 millones** en patrimonio inmobiliario y urbano activamente ocupado por vehículos estacionados. Si sumamos la totalidad de la reserva vial pública destinada al aparcamiento en calzada (2.437,7 hectáreas), el capital comprometido llega a **US$ 52.320 millones**.
+
+> Guardar el parque automotriz detenido de la Región Metropolitana inmoviliza un patrimonio equivalente al 11,5% del PIB anual de Chile o al costo de construir más de 14 líneas pesadas de Metro. El 72,5% de ese capital no está bajo tierra: consume suelo urbano en superficie.
+
+Como muestran las **Figuras 1 a 4** en el panel interactivo inferior (puedes alternar las pestañas y abrir cada lámina en otra ventana para ampliar los detalles), el problema no se concentra solo en el cono oriente: Maipú, La Florida y Puente Alto lideran la región en hectáreas de espacio público desbordado por estacionamiento informal.
+
+<VisorEvidenciaTabs client:visible />
+
+## Los dos subsidios invisibles que pagas aunque no tengas auto
+
+Cuando un vecino estaciona sobre una platabanda o cuando un Plan Regulador Comunal exige excavar cuatro subterráneos en un edificio frente al Metro, el costo no desaparece: se transfiere al resto de la ciudad por dos vías silenciosas.
+
+### 1. La calle "gratis" nos cuesta US$ 428,8 millones al año
+
+En toda la Región Metropolitana existen apenas **20.527 cupos con parquímetro o cobro municipal activo**, concentrados en 18 comunas, que recaudan en conjunto **US$ 59,7 millones anuales**.
+
+Al mismo tiempo, **520.370 vehículos** ocupan Bien Nacional de Uso Público sin pagar un peso. Valorizando ese suelo fiscal por su costo sombra inmobiliario conservador, los municipios entregan un subsidio implícito de **US$ 428,8 millones al año**.
+
+Por cada dólar que las municipalidades recaudan en parquímetros, la ciudad regala **7,18 dólares** en almacenamiento vial gratuito. Lo más regresivo es que **US$ 229,6 millones anuales** de ese subsidio van directo a los 275.919 vehículos estacionados fuera de norma, destruyendo veredas, raíces de árboles y radios de giro en intersecciones.
+
+### 2. El impuesto oculto de hasta 14% en el precio de tu departamento
+
+Excavar niveles `-2` a `-4` en hormigón armado cuesta hoy entre **450 y 560 UF por estacionamiento**, pero en la mayoría de las comunas pericentrales el mercado solo permite vender ese box entre **280 y 390 UF**.
+
+Esa pérdida estructural —que oscila entre **100 y 220 UF por unidad**— las inmobiliarias no la absorben como pérdida: la traspasan directamente al precio `UF/m²` de los departamentos. En el stock edificado de Santiago, este subsidio cruzado acumula **US$ 3.110 millones** (75,7 millones de UF), encareciendo el acceso a la vivienda entre un **6% y un 14%**, incluso para hogares jóvenes o profesionales que deciden vivir cerca del Metro para no comprar auto.
+
+## ¿Conviene comprar un estacionamiento para arrendarlo? Los números reales
+
+Existe la creencia extendida en Santiago de que comprar un estacionamiento suelto es una inversión segura y sin desgaste. Al descontar impuestos reales y gastos operativos sobre escrituras verificadas, los números cuentan otra historia.
+
+| Arquetipo Auditado en la RM (Corte Dic. 2026) | Costo Físico / Suelo (`UF`) | Precio Cierre Real CBRS (`UF` / `CLP`) | Arriendo Bolsillo Mes (`CLP`) | Rentabilidad Neta Real en UF (`Cap Rate Neto`) | Diagnóstico Financiero |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Box Subt. Residencial Pericentral** (Eje Gregorio de la Fuente, Macul/Ñuñoa) | 485 UF *(excavación)* | **400 UF** ($16,64M) | $66.379 *(neto dueño $54.979)* | **2,87% anual** | Pierde contra un bono BTU del Banco Central (~4,8%–5,5% UF). No tiene beneficio DFL-2 (paga 1,042% SII). |
+| **Box Subt. Polo Oficinas Prime** (El Golf / Nueva Las Condes) | 525 UF *(excavación)* | **602 – 624 UF** ($25,0M–$25,9M) | $120.599 *(abono op. $202.918)* | **4,28% – 6,22% anual** | Único segmento competitivo, libre de trabas de copropiedad para arrendar a terceros. |
+| **Huella Funcional en Casa Conurbano** (Maipú, 22 m² + radier/portón) | **360 UF** *(suelo + obra)* | Ref. box cond. 270 UF ($11,24M) | $70.703 | Costo hundido familiar | Destinar patio/antejardín al segundo auto inmoviliza 33% más capital que un box de condominio. |
+| **Huella Funcional en Casa Sector Oriente** (Vitacura, 22 m² a 52 UF/m²) | **1.204 UF** ($50,07M) | Ref. box subt. 398 UF ($16,55M) | $83.180 | Costo de oportunidad alto | Guardar un auto en superficie residencial consume 3,03 veces el valor de un box subterráneo. |
+
+> Si eres empresa contribuyente de Primera Categoría (régimen 14A, tasa 27%), contratar un abono mensual con factura en un operador formal resulta más barato después de impuestos que arrendarle en negro a un particular en 28 de las 35 comunas con operador activo, gracias al recupero del 19% de IVA y la deducción como gasto tributario (costo efectivo real: 61,34% del valor facturado).
+
+## La distorsión de los permisos de circulación y el ranking de las 52 comunas
+
+Al cruzar el padrón administrativo con la ubicación real donde pernoctan los vehículos, aparece otra fractura de gestión urbana. Como la Ley de Rentas Municipales (DL N° 3.063) permite a cada municipio retener el **37,5%** del permiso de circulación sin exigir residencia efectiva en la comuna, los recursos viales no llegan donde se desgasta el pavimento.
+
+El caso más extremo de Chile está dentro de nuestra propia región: **Alhué**, con 7.768 habitantes y 2.770 hogares censados, emitió **80.065 permisos motorizados** en 2025 (una tasa imposible de **28,9 vehículos por hogar**, 30,1 veces su parque residente real) por inscripción masiva de flotas de leasing y portales digitales. En el Gran Santiago ocurre un fenómeno similar en **Peñalolén** (180.910 permisos, 2,39 veces su parque residente) y **Providencia** (143.088 permisos, 1,86 veces), a costa de comunas dormitorio como **Ñuñoa**, **Maipú**, **La Florida** o **Puente Alto**.
+
+En la tabla interactiva siguiente puedes ordenar las **52 comunas** según desborde ilegal en calle, capital inmovilizado, valor en UF o sesgo de permisos, además de abrir directamente el plano cartográfico y la auditoría satelital de cada territorio.
+
+<TablaRanking52Comunas client:visible />
+
+<details class="not-prose my-8 bg-gray-900/80 border border-gray-700 rounded-2xl p-5 sm:p-6 group">
+  <summary class="cursor-pointer font-bold text-white text-base sm:text-lg flex items-center justify-between list-none">
+    <span>Ficha metodológica: cómo se midieron y validaron las 52 comunas</span>
+    <span class="text-[#EAB308] text-sm font-semibold ml-4">Desplegar detalle técnico +</span>
+  </summary>
+  <div class="mt-4 pt-4 border-t border-gray-800 text-xs sm:text-sm text-gray-300 space-y-3 leading-relaxed">
+    <p>
+      <strong class="text-white">1. Distinción entre registros observados y simulaciones:</strong> Las series 2024 (2.442.537 motorizados) y 2025 (2.499.049 motorizados) corresponden a registros oficiales observados de la Encuesta Anual de Parque de Vehículos en Circulación del INE, cruzados con los tabulados definitivos del Censo de Población y Vivienda 2024 (2.599.621 hogares RM) y el catastro de Bienes Raíces del SII (2° semestre 2026). El cierre a diciembre de 2026 (2.561.025 motorizados) y la reasignación de parque pernoctante comunal corresponden a proyecciones econométricas etiquetadas explícitamente como <code>[SIMULACIÓN 2026]</code>.
+    </p>
+    <p>
+      <strong class="text-white">2. Detección aérea GeoAI en Bien Nacional de Uso Público:</strong> Red vial OSM/REDEVU proyectada en <code>EPSG:32719</code> (19.210,9 km lineales auditados) con muestreo espacial estratificado en grillas de 250 × 250 m sobre ortofotos Zoom 20 (resolución 0,125 m/píxel), inferencia mediante red neuronal de cajas orientadas <code>YOLO11m-OBB</code> (pesos DOTA) y factor de corrección radiométrica por oclusión de copa arbórea.
+    </p>
+    <p>
+      <strong class="text-white">3. Valorización inmobiliaria (CAPEX) y tarifaria (OPEX) sin doble conteo:</strong> Partición física estricta en tres compartimentos disjuntos (stock subterráneo/edificado, superficie privada residencial y calzada pública activa). Calibración de precios mediante suavizamiento <em>Empirical Bayes</em> sobre escrituras efectivas SII F2890 / Conservador de Bienes Raíces, 278 anuncios secundarios depurados, 108 cotizaciones de obra nueva y 805 registros verificados de arriendos particulares (regla de sanitización 0,48 a 8,00 UF/mes que filtró 16,56% de avisos erróneos de corredores), abonos de operadores y tarifarios por minuto. Parámetros de corte (20-12-2026): 1 UF = $41.590,13 CLP; 1 USD = $1.012,70 CLP.
+    </p>
+  </div>
+</details>
+
+<GavetaDatosAbiertos />
+
+## Lo que cambia cuando dejas de necesitar 25 metros cuadrados en cada destino
+
+Mostrar estos números no busca demonizar el automóvil. Si vives a 40 kilómetros de tu trabajo, trasladas herramientas pesadas o sales con tu familia fuera de Santiago el fin de semana, el auto cumple una función logística difícil de reemplazar.
+
+El error de cálculo está en exigirle a la ciudad que disponga de **25 metros cuadrados de suelo libre** (cajón más pasillo de maniobra) para cada profesional que entra solo en un vehículo de tonelada y media un martes a las 8:15 de la mañana. Cuando dos millones y medio de vehículos intentan hacer eso al mismo tiempo, el resultado inevitable es el taco en Costanera Norte, el parquímetro a $2.700 la hora o el pasaje bloqueado de Linda.
+
+Una bicicleta urbana equipada con parrilla y alforjas ocupa **1,2 metros cuadrados** al detenerse, no paga contribuciones ni abonos de $115.000 mensuales y, combinada dos o tres días por semana con el Metro o con tu propio auto según tu agenda, te devuelve algo que ningún vehículo de alta gama puede comprar en hora punta: saber con exactitud matemática a qué hora llegas a tu oficina y recuperar salud cardiovascular sin pedirle horas extra a tu semana.
+
+Si quieres dar ese paso con método —sin improvisar rutas en avenidas hostiles, sin llegar transpirado a tus reuniones y sin botar plata en equipamiento equivocado—, revisa el **[Sistema Cero Fricción en nuestra Academia](/academia/)** o conoce cómo funciona mi **[Mentoría 1 a 1 con escolta en terreno](/sobre-mi/#lista-espera)**. Y si ya revisaste los números de tu comuna en el explorador de arriba: si recuperáramos apenas una fracción de esas 333,9 hectáreas hoy ocupadas fuera de norma, ¿qué construirías primero en tu barrio: veredas despejadas, sombra arbórea o una red continua de ciclovías?
