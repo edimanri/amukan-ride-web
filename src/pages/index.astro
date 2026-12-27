@@ -71,7 +71,7 @@ const rutas = await getCollection('rutas');
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {posts.slice(0, 3).map((post) => {
+      {posts.slice(0, 6).map((post) => {
         const cleanSlug = post.id.replace(/\/?index(\.mdx?)?$/, '').replace(/\.mdx?$/, '');
         return (
           <a
