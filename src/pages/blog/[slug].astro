@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { Image, getImage } from 'astro:assets';
+import NewsletterSubstack from '../../components/NewsletterSubstack.astro';
 
 export const prerender = true;
 
@@ -9,11 +10,11 @@ export async function getStaticPaths() {
   const blogEntries = await getCollection('blog');
   return blogEntries.map(entry => {
     const cleanSlug = entry.id.replace(/\/?index(\.mdx?)?$/, '').replace(/\.mdx?$/, '');
-    return { params: { slug: cleanSlug }, props: { entry } };
+    return { params: { slug: cleanSlug }, props: { entry, cleanSlug } };
   });
 }
 
-const { entry } = Astro.props;
+const { entry, cleanSlug } = Astro.props;
 const { Content } = await render(entry);
 const ogImage = entry.data.coverImage
   ? (await getImage({ src: entry.data.coverImage, width: 1200, format: 'jpg' })).src
@@ -38,8 +39,87 @@ const ogImage = entry.data.coverImage
       )}
     </header>
 
-    <div class="prose prose-invert prose-yellow prose-lg md:prose-xl max-w-none mx-auto prose-headings:text-white prose-p:text-gray-300 prose-a:text-yellow-500 hover:prose-a:text-yellow-400 bg-gray-800/30 p-5 sm:p-8 md:p-10 rounded-3xl border border-gray-700/50">
+    <div
+      data-blog-prose
+      class="prose prose-invert prose-yellow prose-lg md:prose-xl max-w-none mx-auto prose-headings:text-white prose-p:text-gray-300 prose-a:text-yellow-500 hover:prose-a:text-yellow-400 bg-gray-800/30 p-5 sm:p-8 md:p-10 rounded-3xl border border-gray-700/50"
+    >
       <Content />
     </div>
+
+    <!-- Respaldo automático para artículos en Markdown plano (.md) que no importen NewsletterSubstack manualmente -->
+    <template id="auto-newsletter-inline-tpl">
+      <NewsletterSubstack variant="inline" slug={cleanSlug} />
+    </template>
+
+    <!-- Barra de suscripción fija al pie en todos los artículos del blog -->
+    <NewsletterSubstack variant="footer" slug={cleanSlug} />
   </article>
+
+  <script is:inline>
+    (() => {
+      // 1. Inyección automática tras el párrafo gancho en artículos .md planos si no existe barra inline explícita
+      const prose = document.querySelector('[data-blog-prose]');
+      const tpl = document.getElementById('auto-newsletter-inline-tpl');
+      if (prose && tpl && !prose.querySelector('[data-newsletter-inline]')) {
+        const firstP = prose.querySelector(':scope > p');
+        if (firstP) {
+          const clone = tpl.content.cloneNode(true);
+          firstP.insertAdjacentElement('afterend', clone.firstElementChild);
+        }
+      }
+
+      // 2. Envío AJAX a Brevo para todas las barras de newsletter (gancho y pie)
+      document.querySelectorAll('form[data-brevo-nl]').forEach((form) => {
+        if (form.dataset.bound === '1') return;
+        form.dataset.bound = '1';
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = form.querySelector('[data-nl-btn]');
+          const box = form.querySelector('[data-nl-feedback]');
+          const originalText = btn ? btn.textContent : '';
+
+          if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Suscribiendo...';
+          }
+          if (box) box.className = 'hidden';
+
+          try {
+            const fd = new FormData(form);
+            const res = await fetch(`${form.action}?isAjax=1`, {
+              method: 'POST',
+              body: fd
+            });
+            const data = await res.json().catch(() => null);
+
+            if (res.ok && (!data || data.success !== false)) {
+              form.reset();
+              if (box) {
+                box.textContent =
+                  (data && data.message) ||
+                  'Suscripción confirmada. Ya eres parte del boletín semanal de Amukan Ride.';
+                box.className =
+                  'mt-3 rounded-xl border border-[#0D9488] bg-[#0D9488]/15 text-teal-200 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-center';
+              }
+            } else {
+              throw new Error((data && data.message) || 'No se pudo completar la suscripción. Revisa el correo ingresado.');
+            }
+          } catch (err) {
+            if (box) {
+              box.textContent =
+                err && err.message ? err.message : 'Error de conexión. Intenta nuevamente en unos segundos.';
+              box.className =
+                'mt-3 rounded-xl border border-red-700 bg-red-950/60 text-red-200 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-center';
+            }
+          } finally {
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = originalText;
+            }
+          }
+        });
+      });
+    })();
+  </script>
 </Layout>

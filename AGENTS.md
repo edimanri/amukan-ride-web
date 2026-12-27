@@ -1,22 +1,24 @@
-## Development
+# Reglas Editoriales y Técnicas — ciclismourbano.cl (Amukan Ride)
 
-When starting the dev server, use background mode:
+## 1. Entorno y Compilación
+- **Copia principal (edición y Git):** `g:\Mi unidad\Emprendimiento\EdiURbanride canal\Website\amukan-ride-web`
+- **Copia de compilación (fuera de Drive, con `node_modules`):** `C:\Users\Edison\Proyectos\amukan-ride-web`
+- Nunca instalar `node_modules` ni ejecutar `astro build` dentro de Google Drive. Sincronizar con `robocopy ... /MIR /XD .git node_modules dist .astro /XF desktop.ini` hacia la copia local y compilar ahí.
+- Todas las rutas internas deben terminar en `/` (`trailingSlash: 'always'`). Cada página debe tener `<title>` y `<meta name="description">` únicos y URL canónica limpia.
 
+## 2. Estándar Editorial y Captura de Newsletter Estilo Substack (Obligatorio en todo Post)
+- **Voz:** Edison Manríquez (Ingeniero Civil Mecánico, fundador de Amukan Ride). Tono directo, pragmático, datos verificables y **cero emojis** en títulos o cuerpo.
+- **Doble captura de Newsletter Brevo (`Newsletter Blog ciclismourbano.cl`):**
+  1. **Tras el primer párrafo gancho (`variant="inline"`):**
+     - En artículos `.mdx`, importar `NewsletterSubstack` desde `../../../components/NewsletterSubstack.astro` e insertar `<NewsletterSubstack variant="inline" slug="<slug-del-post>" />` inmediatamente después del primer párrafo de enganche.
+     - En artículos `.md` planos (o creados desde Keystatic), `src/pages/blog/[slug].astro` inyecta automáticamente la misma barra tras el primer párrafo si no detecta `[data-newsletter-inline]`.
+  2. **Al cierre del artículo (`variant="footer"`):**
+     - `src/pages/blog/[slug].astro` renderiza automáticamente `<NewsletterSubstack variant="footer" slug={cleanSlug} />` al pie de todos los artículos presentes y futuros.
+- **Endpoint oficial Brevo del Newsletter:** centralizado exclusivamente en `src/components/NewsletterSubstack.astro` (Lista `#11`: `Newsletter Blog ciclismourbano.cl`).
+
+## 3. Desarrollo Local Astro
+Para levantar servidor de desarrollo en la copia de compilación:
 ```
 astro dev --background
 ```
-
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
-
-## Documentation
-
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+Documentación oficial de Astro: https://docs.astro.build

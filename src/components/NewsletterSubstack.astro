@@ -1,0 +1,148 @@
+---
+interface Props {
+  variant?: 'inline' | 'footer';
+  slug?: string;
+}
+
+const { variant = 'inline', slug = 'blog' } = Astro.props;
+
+const BREVO_NEWSLETTER_ACTION =
+  'https://cd61c58e.sibforms.com/serve/MUIFAHm1cNLLTdrde7RLNNCQR760tuGvH_DMDoSvn0jVzg4BXPHPX3uOpbyN568NgTXehQt0yXpqgLUwYjGiali9j_ynO4_2DxljIYr6IX_fd1Kj1-07Ym_vLuqK9hMZMzDKxKUggl6arreUgkCU-0JaWIjKNvfFC8BT4YS44Dwtp9xzfL4okAMD3hOkZ5_jZJAvVOu4izz69oupDg==';
+
+const uid = `nl-${variant}-${slug.replace(/[^a-z0-9-]/gi, '')}`;
+---
+
+{variant === 'inline' ? (
+  <aside
+    data-newsletter-inline
+    aria-label="Suscripción al boletín semanal"
+    class="not-prose my-7 rounded-2xl bg-gray-900/95 border border-gray-700/90 border-l-4 border-l-[#EAB308] px-4 py-4 sm:px-6 sm:py-5 shadow-lg"
+  >
+    <div class="flex flex-col gap-1">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-[#EAB308]">
+        Boletín semanal · ciclismourbano.cl
+      </span>
+      <p class="text-sm sm:text-base text-gray-200 font-medium leading-snug">
+        Recibe cada semana un nuevo análisis de ingeniería vial, estudios de ciudad y mecánica aplicada en tu correo.
+      </p>
+    </div>
+
+    <form action={BREVO_NEWSLETTER_ACTION} method="POST" data-brevo-nl class="mt-3.5">
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <label for={`${uid}-email`} class="sr-only">Ingresa tu mejor correo electrónico</label>
+        <input
+          id={`${uid}-email`}
+          type="email"
+          name="EMAIL"
+          placeholder="Ingresa tu mejor correo electrónico"
+          required
+          autocomplete="email"
+          class="flex-1 min-w-0 bg-gray-950 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#EAB308] transition-colors"
+        />
+        <button
+          type="submit"
+          data-nl-btn
+          class="px-5 py-2.5 bg-[#EAB308] hover:bg-yellow-400 text-gray-900 font-extrabold rounded-xl text-sm whitespace-nowrap transition-colors shadow-[0_0_14px_rgba(234,179,8,0.22)] disabled:opacity-60"
+        >
+          Suscribirme gratis
+        </button>
+      </div>
+
+      <input type="hidden" name="ORIGEN_POST" value={slug} />
+      <input type="hidden" name="UBICACION" value="gancho" />
+      <input type="text" name="email_address_check" value="" class="hidden" tabindex="-1" autocomplete="off" />
+      <input type="hidden" name="locale" value="es" />
+
+      <div class="flex items-start gap-2 mt-2.5">
+        <input
+          type="checkbox"
+          required
+          id={`${uid}-priv`}
+          class="mt-0.5 cursor-pointer accent-[#EAB308]"
+        />
+        <label for={`${uid}-priv`} class="text-[11px] text-gray-400 leading-snug">
+          Acepto recibir el boletín semanal conforme a los{' '}
+          <a href="/terminos/" target="_blank" class="text-[#EAB308] hover:underline">Términos</a> y la{' '}
+          <a href="/privacidad/" target="_blank" class="text-[#EAB308] hover:underline">Política de Privacidad</a>{' '}
+          de Amukan Ride SpA. Baja en un clic cuando quieras.
+        </label>
+      </div>
+
+      <div
+        data-nl-feedback
+        class="hidden mt-3 rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm font-medium text-center"
+        role="status"
+        aria-live="polite"
+      ></div>
+    </form>
+  </aside>
+) : (
+  <aside
+    data-newsletter-footer
+    aria-label="Suscripción al boletín semanal al cierre"
+    class="not-prose mt-10 rounded-3xl bg-gray-900 border-2 border-[#EAB308]/75 p-6 sm:p-8 shadow-[0_0_30px_rgba(234,179,8,0.1)] relative overflow-hidden"
+  >
+    <div class="absolute -top-16 -right-16 w-48 h-48 bg-[#EAB308]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="relative z-10 max-w-xl mx-auto text-center">
+      <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-[#EAB308] bg-[#EAB308]/10 border border-[#EAB308]/30 px-3.5 py-1 rounded-full mb-3">
+        BOLETÍN SEMANAL · AMUKAN RIDE
+      </span>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+        ¿Te sirvió este análisis? Recibe el próximo en tu correo
+      </h3>
+      <p class="text-sm sm:text-base text-gray-300 mt-2 leading-relaxed">
+        Cada semana publico un artículo nuevo con datos reales de Santiago, pruebas mecánicas y criterios prácticos para moverte mejor por la ciudad. Gratis y cero relleno.
+      </p>
+
+      <form action={BREVO_NEWSLETTER_ACTION} method="POST" data-brevo-nl class="mt-5 text-left">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <label for={`${uid}-email`} class="sr-only">Ingresa tu mejor correo electrónico</label>
+          <input
+            id={`${uid}-email`}
+            type="email"
+            name="EMAIL"
+            placeholder="Ingresa tu mejor correo electrónico"
+            required
+            autocomplete="email"
+            class="flex-1 min-w-0 bg-gray-950 border border-gray-700 rounded-xl px-4 py-3 text-sm sm:text-base text-white placeholder-gray-400 focus:outline-none focus:border-[#EAB308] transition-colors"
+          />
+          <button
+            type="submit"
+            data-nl-btn
+            class="px-6 py-3 bg-[#EAB308] hover:bg-yellow-400 text-gray-900 font-extrabold rounded-xl text-sm sm:text-base whitespace-nowrap transition-colors shadow-[0_0_18px_rgba(234,179,8,0.28)] disabled:opacity-60"
+          >
+            Suscribirme al boletín →
+          </button>
+        </div>
+
+        <input type="hidden" name="ORIGEN_POST" value={slug} />
+        <input type="hidden" name="UBICACION" value="pie" />
+        <input type="text" name="email_address_check" value="" class="hidden" tabindex="-1" autocomplete="off" />
+        <input type="hidden" name="locale" value="es" />
+
+        <div class="flex items-start gap-2 mt-3">
+          <input
+            type="checkbox"
+            required
+            id={`${uid}-priv`}
+            class="mt-0.5 cursor-pointer accent-[#EAB308]"
+          />
+          <label for={`${uid}-priv`} class="text-xs text-gray-400 leading-snug">
+            He leído y acepto los{' '}
+            <a href="/terminos/" target="_blank" class="text-[#EAB308] hover:underline">Términos de Servicio</a>{' '}
+            y la{' '}
+            <a href="/privacidad/" target="_blank" class="text-[#EAB308] hover:underline">Política de Privacidad</a>{' '}
+            de Amukan Ride SpA. Puedes cancelar tu suscripción en un clic.
+          </label>
+        </div>
+
+        <div
+          data-nl-feedback
+          class="hidden mt-3.5 rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium text-center"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </form>
+    </div>
+  </aside>
+)}
