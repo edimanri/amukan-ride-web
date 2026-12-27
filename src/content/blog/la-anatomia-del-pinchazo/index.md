@@ -1,6 +1,7 @@
 ---
 title: La Anatomía del Pinchazo
-description: Bicicleta, recomendación de neumáticos para moverse en la ciudad
+seoTitle: "La Anatomía del Pinchazo: Neumáticos Urbanos | Amukan Ride"
+description: "Guía de ingeniería para evitar pinchazos en ciclismo urbano en Santiago: presión óptima en PSI, carcasas antipinchazos y neumáticos recomendados."
 pubDate: 2026-09-23
 coverImage: ../../../assets/blog/la-anatomia-del-pinchazo/coverImage.png
 ---

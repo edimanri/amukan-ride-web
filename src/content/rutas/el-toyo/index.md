@@ -1,6 +1,7 @@
 ---
 title: "El Toyo"
-description: "Ascenso técnico y constante hacia el Cajón del Maipo con vistas panorámicas de la precordillera."
+seoTitle: "Ruta El Toyo en Bici: Cajón del Maipo + Datos | Amukan Ride"
+description: "Análisis técnico de la ruta en bicicleta a El Toyo en el Cajón del Maipo (45 km, +850 m, pendientes 4% a 6%): desarrollo recomendado, frenos y ritmo."
 distance: "45 km"
 difficulty: "Avanzado"
 elevation: "+850m"

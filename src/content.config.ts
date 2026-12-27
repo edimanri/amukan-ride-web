@@ -5,6 +5,7 @@ const blog = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/blog" }), 
   schema: ({ image }) => z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
     description: z.string().optional(),
     pubDate: z.coerce.date().optional(),
     coverImage: image().optional(),
@@ -17,6 +18,7 @@ const rutas = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/rutas" }),
   schema: ({ image }) => z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
     coverImage: image().optional(),
     stravaLink: z.string().url().optional(),
     googleEarthLink: z.string().url().optional(),

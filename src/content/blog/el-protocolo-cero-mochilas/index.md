@@ -1,6 +1,7 @@
 ---
 title: "El protocolo cero mochilas"
-description: "Cómo la termodinámica y el fierro salvan tu espalda"
+seoTitle: "Protocolo Cero Mochilas: Parrillas y Alforjas | Amukan Ride"
+description: "Por qué pedalear con mochila bloquea tu disipación térmica en Santiago y cómo elegir parrilla y alforjas compatibles con frenos de disco o V-Brake."
 pubDate: 2026-10-07
 coverImage: "../../../assets/blog/el-protocolo-cero-mochilas/Encabezado.png"
 ---

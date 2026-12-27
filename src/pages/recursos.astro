@@ -1,134 +1,236 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const recursos = [
+  {
+    id: 'lovasquez',
+    slug: 'operacion-lo-vasquez',
+    hiddenValue: 'Guia_Operacion_Lo_Vasquez',
+    titulo: 'Guía Cero Fricción: Operación Lo Vásquez',
+    descripcion:
+      'Estrategias térmicas, iluminación para túneles Lo Prado y Zapata, mecánica preventiva y logística para llegar sin contratiempos por Ruta 68.',
+    boton: 'Descargar Guía',
+    action:
+      'https://cd61c58e.sibforms.com/serve/MUIFAL5Ei91dZlRDI2rMn2_Vav8gXz8RJj6hStQ3rwOMMQ_uAZQhTBVMFg8I0Gx7mHFGsaGGQENMwrxUxZMpqsRU8NB_X1rrnWAh_l2xXVS2qi0w9Ly_ESC3P-QCEO6sOsWfzjoK5Ua5jc1pwf-Xkqa1w0Dl5z3Ecn08JNxMdUyhUueWEaMxBs1W38Gb_6pK73KuFPZmmX54gDg1bA==',
+    iconPath:
+      'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
+  },
+  {
+    id: 'ebook',
+    slug: 'guia-cero-friccion',
+    hiddenValue: 'Ebook_Cero_Friccion',
+    titulo: "Ebook 'La Guía Cero Fricción'",
+    descripcion:
+      'Manual técnico de ciclismo urbano táctico (48 páginas): lectura vial en Santiago, gestión térmica sin mochilas y seguridad preventiva.',
+    boton: 'Obtener Ebook',
+    action:
+      'https://cd61c58e.sibforms.com/serve/MUIFAD6pW9dg8aaWux4nsEbZT9AwSKoUJ2ovcoOElT-usviMabHSAVtSqHbG5YdqyUYk8pwSeGguMVTV90Ox0kS1f3ZZBjRc9KdZS9MGReTt3Gmtm6utIo-jlDE5zT1H1nGzrRz9TEVLuxni2YulL4PtU6WIIm0UttOgfaT2QIPa0aNJrqIrMJHHskUUNXOrq9tODV6AOr_ZtVMjNg==',
+    iconPath:
+      'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253'
+  },
+  {
+    id: 'checklist',
+    slug: 'checklist-bici-usada',
+    hiddenValue: 'Checklist_Usada',
+    titulo: 'Checklist Compra de Bicicleta Usada',
+    descripcion:
+      'Inspección mecánica forense paso a paso para detectar fatiga estructural, desgaste de transmisión, juego en mazas y regla 75/25 para candado.',
+    boton: 'Descargar Checklist',
+    action:
+      'https://cd61c58e.sibforms.com/serve/MUIFAD5S4E3AFFTqpnA4QLWhaoM4ubpxwkoOAQSFY1sxwqZUxPrtubdtjNgn1HYWQ7JGZJe2lMvXLqv9OgSmufmQ0DFe6O0dkh3lbreA08E1xwdYcmOgCrgsAFYmYkgFO6t_e9aQ-8d_lbRu1TNiCLf11dtCZ_IQG_zqd3Z2SPuJtgCphzLNs-95uaufdq8AQHcjBCmF9IIK3tk5ew==',
+    iconPath:
+      'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4'
+  },
+  {
+    id: 'bbdd',
+    slug: 'base-datos-tiendas',
+    hiddenValue: 'BBDD_Tiendas',
+    titulo: 'Base de Datos de Talleres y Tiendas',
+    descripcion:
+      'Directorio verificado de talleres mecánicos y tiendas especializadas de ciclismo en Santiago y regiones de Chile.',
+    boton: 'Acceder a Directorio',
+    action:
+      'https://cd61c58e.sibforms.com/serve/MUIFAEVZtinj7N_e0ZOi6G5nqehMgoc-TpAKDGRXfwRoiGfBlmh0kQSNn3x7uym3HsoB97LxzN2g22_uVkRNi17ICAXx8ZlNRtqZUnKL0ZIEc2kARyIiRKj97JdETO4wyUb2SdThRsNnqDgBAoA_yauvjnUDaeBh-dF677yb8Bz3Mpdq80J_aWJlgtgulP-COqWh9T9UF0dML9B6ew==',
+    iconPath:
+      'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10'
+  },
+  {
+    id: 'evaluacion',
+    slug: 'evaluacion-mercado-bicicletas',
+    hiddenValue: 'Evaluacion_Mercado',
+    titulo: 'Evaluación Técnica de Mercado',
+    descripcion:
+      'Comparativa técnico-económica de modelos y componentes de bicicletas disponibles en tiendas chilenas con criterio de ingeniería.',
+    boton: 'Ver Informe',
+    action:
+      'https://cd61c58e.sibforms.com/serve/MUIFAHACpBxqKD6XjnaJlKwMDR-IF8j-xd2PWFk13pE0AI7gVaEXQ2gO1Rl9dRz3jVmHkL93nQKBFDvwNAjUE_iFXkMpkn2DugnWQuBKJ91_KQM15___gzysZQ5nTTTLSaRA7q1PyOLxbCfgFDtY5r-O14rgWao4_JnQ5CoA0hi6HnacG5v7FWTSErZYfN5XEqR8X-4mdL3yXBiJjQ==',
+    iconPath:
+      'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z'
+  }
+];
+
+const recursosSchema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.ciclismourbano.cl/' },
+      { '@type': 'ListItem', position: 2, name: 'Recursos y Guías', item: 'https://www.ciclismourbano.cl/recursos/' }
+    ]
+  },
+  {
+    '@type': 'CollectionPage',
+    '@id': 'https://www.ciclismourbano.cl/recursos/#collection',
+    url: 'https://www.ciclismourbano.cl/recursos/',
+    name: 'Guías y Recursos Técnicos de Ciclismo Urbano — Amukan Ride',
+    author: { '@id': 'https://www.ciclismourbano.cl/sobre-mi/#edison-manriquez' },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: recursos.map((r, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: r.titulo,
+        description: r.descripcion
+      }))
+    }
+  }
+];
 ---
 
 <Layout
-  title="Recursos y Guías Descargables | Amukan Ride"
-  description="Descarga gratis guías técnicas de ciclismo urbano y deportivo: Guía Cero Fricción, Operación Lo Vásquez, checklist de compra de bici usada y base de datos de tiendas en Santiago."
+  title="Guías y Recursos de Ciclismo Urbano PDF | Amukan Ride"
+  description="Descarga gratis guías técnicas de ciclismo urbano en Chile: Guía Cero Fricción, Operación Lo Vásquez, checklist de bici usada y directorio de talleres."
+  schema={recursosSchema}
 >
   <div class="max-w-6xl mx-auto py-20 px-4">
     <header class="text-center mb-16">
-      <span class="text-yellow-500 font-bold tracking-widest uppercase text-sm mb-4 px-4 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/20">
-        Material Técnico
+      <span class="text-yellow-500 font-bold tracking-widest uppercase text-sm mb-4 px-4 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/20 inline-block">
+        Material Técnico Gratuito
       </span>
-      <h1 class="text-4xl md:text-5xl font-bold text-white mt-6 mb-6 tracking-tight">Recursos Gratuitos</h1>
+      <h1 class="text-4xl md:text-5xl font-bold text-white mt-6 mb-6 tracking-tight">Recursos y Guías Cero Fricción</h1>
       <p class="text-xl text-gray-300 max-w-2xl mx-auto">
-        Guías, manuales y bases de datos diseñadas para optimizar tu rendimiento y seguridad en la ciudad.
+        Manuales, listas de inspección mecánica y bases de datos verificadas por{' '}
+        <a href="/sobre-mi/" class="text-yellow-500 hover:underline font-semibold">Edison Manríquez</a>{' '}
+        para moverte con seguridad y criterio técnico en Santiago.
       </p>
     </header>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-      
-      <!-- 1. Guía Cero Fricción - Operación Lo Vásquez -->
-      <div class="bg-gray-800 border border-gray-700 rounded-2xl p-8 flex flex-col items-start hover:border-yellow-500 transition-colors group">
-        <div class="w-12 h-12 bg-gray-900 text-yellow-500 rounded-xl flex items-center justify-center mb-6 border border-gray-700">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-        </div>
-        <h3 class="text-2xl font-bold text-white mb-3">Guía Cero Fricción: Operación Lo Vásquez</h3>
-        <p class="text-gray-400 mb-6 flex-grow">Estrategias, mecánica y logística esencial para optimizar tu rendimiento y llegar sin contratiempos al santuario.</p>
-        <form action="https://cd61c58e.sibforms.com/serve/MUIFAL5Ei91dZlRDI2rMn2_Vav8gXz8RJj6hStQ3rwOMMQ_uAZQhTBVMFg8I0Gx7mHFGsaGGQENMwrxUxZMpqsRU8NB_X1rrnWAh_l2xXVS2qi0w9Ly_ESC3P-QCEO6sOsWfzjoK5Ua5jc1pwf-Xkqa1w0Dl5z3Ecn08JNxMdUyhUueWEaMxBs1W38Gb_6pK73KuFPZmmX54gDg1bA==" method="POST" class="w-full mt-auto flex flex-col gap-3">
-          <input type="hidden" name="RECURSO" value="Guia_Operacion_Lo_Vasquez" />
-          <input type="email" name="EMAIL" placeholder="tu@correo.com" required class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-yellow-500 transition-colors"/>
-          
-          <div class="flex items-start text-left mt-2">
-            <input type="checkbox" required class="mt-1 mr-2 cursor-pointer" id="priv_lovasquez" />
-            <label for="priv_lovasquez" class="text-xs text-gray-400 leading-tight">
-              He leído y acepto los <a href="/terminos/" class="text-yellow-500 hover:underline" target="_blank">Términos de Servicio</a> y la <a href="/privacidad/" class="text-yellow-500 hover:underline" target="_blank">Política de Privacidad</a>.
-            </label>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      {recursos.map((r) => (
+        <div class="bg-gray-800 border border-gray-700 rounded-2xl p-8 flex flex-col items-start hover:border-yellow-500 transition-colors group">
+          <div class="w-12 h-12 bg-gray-900 text-yellow-500 rounded-xl flex items-center justify-center mb-6 border border-gray-700">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={r.iconPath}></path>
+            </svg>
           </div>
+          <h2 class="text-2xl font-bold text-white mb-3">{r.titulo}</h2>
+          <p class="text-gray-400 mb-6 flex-grow">{r.descripcion}</p>
 
-          <button type="submit" class="w-full px-6 py-3 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold rounded-lg transition-colors shadow-[0_0_10px_rgba(234,179,8,0.3)] mt-2">Descargar Guía</button>
-        </form>
-      </div>
+          <form
+            action={r.action}
+            method="POST"
+            data-brevo-resource
+            data-resource-slug={r.slug}
+            data-business-vertical="B2C"
+            class="w-full mt-auto flex flex-col gap-3"
+          >
+            <input type="hidden" name="RECURSO" value={r.hiddenValue} />
+            <label for={`email_${r.id}`} class="sr-only">Ingresa tu mejor correo electrónico</label>
+            <input
+              id={`email_${r.id}`}
+              type="email"
+              name="EMAIL"
+              placeholder="Ingresa tu mejor correo electrónico"
+              required
+              autocomplete="email"
+              class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-sm sm:text-base text-white placeholder-gray-400 focus:outline-none focus:border-yellow-500 transition-colors"
+            />
+            <input type="text" name="email_address_check" value="" class="hidden" tabindex="-1" autocomplete="off" />
+            <input type="hidden" name="locale" value="es" />
 
-      <!-- 2. Ebook 'Cero Fricción' -->
-      <div class="bg-gray-800 border border-gray-700 rounded-2xl p-8 flex flex-col items-start hover:border-yellow-500 transition-colors group">
-        <div class="w-12 h-12 bg-gray-900 text-yellow-500 rounded-xl flex items-center justify-center mb-6 border border-gray-700">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            <div class="flex items-start text-left mt-1">
+              <input type="checkbox" required class="mt-1 mr-2 cursor-pointer accent-[#EAB308]" id={`priv_${r.id}`} />
+              <label for={`priv_${r.id}`} class="text-xs text-gray-400 leading-tight">
+                He leído y acepto los{' '}
+                <a href="/terminos/" class="text-yellow-500 hover:underline" target="_blank">Términos de Servicio</a>{' '}
+                y la{' '}
+                <a href="/privacidad/" class="text-yellow-500 hover:underline" target="_blank">Política de Privacidad</a>{' '}
+                de Amukan Ride SpA.
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              data-submit-btn
+              class="w-full px-6 py-3 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold rounded-lg transition-colors shadow-[0_0_10px_rgba(234,179,8,0.3)] mt-1 disabled:opacity-60"
+            >
+              {r.boton}
+            </button>
+
+            <div
+              data-form-feedback
+              class="hidden rounded-lg border px-3.5 py-2.5 text-xs sm:text-sm font-medium text-center"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </form>
         </div>
-        <h3 class="text-2xl font-bold text-white mb-3">Ebook 'Cero Fricción'</h3>
-        <p class="text-gray-400 mb-6 flex-grow">Fundamentos de Ciclismo Urbano. Aprende a navegar la ciudad con eficiencia y seguridad.</p>
-        <form action="https://cd61c58e.sibforms.com/serve/MUIFAD6pW9dg8aaWux4nsEbZT9AwSKoUJ2ovcoOElT-usviMabHSAVtSqHbG5YdqyUYk8pwSeGguMVTV90Ox0kS1f3ZZBjRc9KdZS9MGReTt3Gmtm6utIo-jlDE5zT1H1nGzrRz9TEVLuxni2YulL4PtU6WIIm0UttOgfaT2QIPa0aNJrqIrMJHHskUUNXOrq9tODV6AOr_ZtVMjNg==" method="POST" class="w-full mt-auto flex flex-col gap-3">
-          <input type="hidden" name="RECURSO" value="Ebook_Cero_Friccion" />
-          <input type="email" name="EMAIL" placeholder="tu@correo.com" required class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-yellow-500 transition-colors"/>
-          
-          <div class="flex items-start text-left mt-2">
-            <input type="checkbox" required class="mt-1 mr-2 cursor-pointer" id="priv_ebook" />
-            <label for="priv_ebook" class="text-xs text-gray-400 leading-tight">
-              He leído y acepto los <a href="/terminos/" class="text-yellow-500 hover:underline" target="_blank">Términos de Servicio</a> y la <a href="/privacidad/" class="text-yellow-500 hover:underline" target="_blank">Política de Privacidad</a>.
-            </label>
-          </div>
-
-          <button type="submit" class="w-full px-6 py-3 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold rounded-lg transition-colors shadow-[0_0_10px_rgba(234,179,8,0.3)] mt-2">Obtener Ebook</button>
-        </form>
-      </div>
-
-      <!-- 3. CheckList Bicicleta Usada -->
-      <div class="bg-gray-800 border border-gray-700 rounded-2xl p-8 flex flex-col items-start hover:border-yellow-500 transition-colors group">
-        <div class="w-12 h-12 bg-gray-900 text-yellow-500 rounded-xl flex items-center justify-center mb-6 border border-gray-700">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
-        </div>
-        <h3 class="text-2xl font-bold text-white mb-3">Checklist Compra Usada</h3>
-        <p class="text-gray-400 mb-6 flex-grow">Inspección mecánica paso a paso para evaluar el estado real de una bicicleta de segunda mano.</p>
-        <form action="https://cd61c58e.sibforms.com/serve/MUIFAD5S4E3AFFTqpnA4QLWhaoM4ubpxwkoOAQSFY1sxwqZUxPrtubdtjNgn1HYWQ7JGZJe2lMvXLqv9OgSmufmQ0DFe6O0dkh3lbreA08E1xwdYcmOgCrgsAFYmYkgFO6t_e9aQ-8d_lbRu1TNiCLf11dtCZ_IQG_zqd3Z2SPuJtgCphzLNs-95uaufdq8AQHcjBCmF9IIK3tk5ew==" method="POST" class="w-full mt-auto flex flex-col gap-3">
-          <input type="hidden" name="RECURSO" value="Checklist_Usada" />
-          <input type="email" name="EMAIL" placeholder="tu@correo.com" required class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-yellow-500 transition-colors"/>
-          
-          <div class="flex items-start text-left mt-2">
-            <input type="checkbox" required class="mt-1 mr-2 cursor-pointer" id="priv_checklist" />
-            <label for="priv_checklist" class="text-xs text-gray-400 leading-tight">
-              He leído y acepto los <a href="/terminos/" class="text-yellow-500 hover:underline" target="_blank">Términos de Servicio</a> y la <a href="/privacidad/" class="text-yellow-500 hover:underline" target="_blank">Política de Privacidad</a>.
-            </label>
-          </div>
-
-          <button type="submit" class="w-full px-6 py-3 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold rounded-lg transition-colors shadow-[0_0_10px_rgba(234,179,8,0.3)] mt-2">Descargar Checklist</button>
-        </form>
-      </div>
-
-      <!-- 4. Base de Datos Tiendas -->
-      <div class="bg-gray-800 border border-gray-700 rounded-2xl p-8 flex flex-col items-start hover:border-yellow-500 transition-colors group">
-        <div class="w-12 h-12 bg-gray-900 text-yellow-500 rounded-xl flex items-center justify-center mb-6 border border-gray-700">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-        </div>
-        <h3 class="text-2xl font-bold text-white mb-3">Base de Datos Tiendas</h3>
-        <p class="text-gray-400 mb-6 flex-grow">Directorio nacional de talleres y tiendas especializadas de ciclismo en Chile.</p>
-        <form action="https://cd61c58e.sibforms.com/serve/MUIFAEVZtinj7N_e0ZOi6G5nqehMgoc-TpAKDGRXfwRoiGfBlmh0kQSNn3x7uym3HsoB97LxzN2g22_uVkRNi17ICAXx8ZlNRtqZUnKL0ZIEc2kARyIiRKj97JdETO4wyUb2SdThRsNnqDgBAoA_yauvjnUDaeBh-dF677yb8Bz3Mpdq80J_aWJlgtgulP-COqWh9T9UF0dML9B6ew==" method="POST" class="w-full mt-auto flex flex-col gap-3">
-          <input type="hidden" name="RECURSO" value="BBDD_Tiendas" />
-          <input type="email" name="EMAIL" placeholder="tu@correo.com" required class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-yellow-500 transition-colors"/>
-          
-          <div class="flex items-start text-left mt-2">
-            <input type="checkbox" required class="mt-1 mr-2 cursor-pointer" id="priv_bbdd" />
-            <label for="priv_bbdd" class="text-xs text-gray-400 leading-tight">
-              He leído y acepto los <a href="/terminos/" class="text-yellow-500 hover:underline" target="_blank">Términos de Servicio</a> y la <a href="/privacidad/" class="text-yellow-500 hover:underline" target="_blank">Política de Privacidad</a>.
-            </label>
-          </div>
-
-          <button type="submit" class="w-full px-6 py-3 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold rounded-lg transition-colors shadow-[0_0_10px_rgba(234,179,8,0.3)] mt-2">Acceder a Directorio</button>
-        </form>
-      </div>
-
-      <!-- 5. Evaluación Mercado -->
-      <div class="bg-gray-800 border border-gray-700 rounded-2xl p-8 flex flex-col items-start hover:border-yellow-500 transition-colors group">
-        <div class="w-12 h-12 bg-gray-900 text-yellow-500 rounded-xl flex items-center justify-center mb-6 border border-gray-700">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-        </div>
-        <h3 class="text-2xl font-bold text-white mb-3">Evaluación de Mercado</h3>
-        <p class="text-gray-400 mb-6 flex-grow">Análisis técnico de modelos y marcas de bicicletas disponibles en el mercado chileno.</p>
-        <form action="https://cd61c58e.sibforms.com/serve/MUIFAHACpBxqKD6XjnaJlKwMDR-IF8j-xd2PWFk13pE0AI7gVaEXQ2gO1Rl9dRz3jVmHkL93nQKBFDvwNAjUE_iFXkMpkn2DugnWQuBKJ91_KQM15___gzysZQ5nTTTLSaRA7q1PyOLxbCfgFDtY5r-O14rgWao4_JnQ5CoA0hi6HnacG5v7FWTSErZYfN5XEqR8X-4mdL3yXBiJjQ==" method="POST" class="w-full mt-auto flex flex-col gap-3">
-          <input type="hidden" name="RECURSO" value="Evaluacion_Mercado" />
-          <input type="email" name="EMAIL" placeholder="tu@correo.com" required class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-yellow-500 transition-colors"/>
-          
-          <div class="flex items-start text-left mt-2">
-            <input type="checkbox" required class="mt-1 mr-2 cursor-pointer" id="priv_evaluacion" />
-            <label for="priv_evaluacion" class="text-xs text-gray-400 leading-tight">
-              He leído y acepto los <a href="/terminos/" class="text-yellow-500 hover:underline" target="_blank">Términos de Servicio</a> y la <a href="/privacidad/" class="text-yellow-500 hover:underline" target="_blank">Política de Privacidad</a>.
-            </label>
-          </div>
-
-          <button type="submit" class="w-full px-6 py-3 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-bold rounded-lg transition-colors shadow-[0_0_10px_rgba(234,179,8,0.3)] mt-2">Ver Informe</button>
-        </form>
-      </div>
-
+      ))}
     </div>
   </div>
+
+  <script is:inline>
+    document.querySelectorAll('form[data-brevo-resource]').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('[data-submit-btn]');
+        const box = form.querySelector('[data-form-feedback]');
+        const slug = form.getAttribute('data-resource-slug') || 'recurso-pdf';
+        const vertical = form.getAttribute('data-business-vertical') || 'B2C';
+        const originalText = btn ? btn.textContent : '';
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Enviando a tu correo...';
+        }
+        if (box) box.className = 'hidden';
+
+        try {
+          const fd = new FormData(form);
+          const res = await fetch(`${form.action}?isAjax=1`, {
+            method: 'POST',
+            body: fd
+          });
+          const data = await res.json().catch(() => null);
+
+          if (res.ok && (!data || data.success !== false)) {
+            if (typeof window.trackAmukanConversion === 'function') {
+              window.trackAmukanConversion(slug, vertical);
+            }
+            form.reset();
+            if (box) {
+              box.textContent =
+                (data && data.message) ||
+                'Listo. Te enviamos el recurso a tu correo electrónico (revisa también Promociones o Spam).';
+              box.className =
+                'rounded-lg border border-[#0D9488] bg-[#0D9488]/15 text-teal-200 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-center';
+            }
+          } else {
+            throw new Error((data && data.message) || 'No se pudo procesar el envío. Verifica tu correo.');
+          }
+        } catch (err) {
+          if (box) {
+            box.textContent =
+              err && err.message ? err.message : 'Error de conexión. Intenta nuevamente en unos segundos.';
+            box.className =
+              'rounded-lg border border-red-700 bg-red-950/60 text-red-200 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-center';
+          }
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = originalText;
+          }
+        }
+      });
+    });
+  </script>
 </Layout>

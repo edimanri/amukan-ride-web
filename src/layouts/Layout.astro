@@ -6,14 +6,25 @@ interface Props {
   description?: string;
   noindex?: boolean;
   image?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  schema?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const DEFAULT_DESCRIPTION =
-  'Rutas técnicas, mecánica aplicada e ingeniería para el ciclismo urbano táctico y movilidad ejecutiva en Santiago de Chile. Por Edison Manríquez, Ingeniero Civil Mecánico.';
+  'Ingeniería aplicada al ciclismo urbano táctico y movilidad ejecutiva en Santiago de Chile: Sistema Cero Fricción, estudios viales, rutas GPX y guías técnicas.';
 
-const { title, description = DEFAULT_DESCRIPTION, noindex = false, image } = Astro.props;
+const {
+  title,
+  description = DEFAULT_DESCRIPTION,
+  noindex = false,
+  image,
+  ogType = 'website',
+  publishedTime,
+  schema
+} = Astro.props;
 
-// URL canónica absoluta: host oficial (Astro.site) + ruta limpia, sin ?query ni #hash,
+// URL canonica determinista: host oficial (Astro.site) + pathname limpio sin ?utm_* ni #hash,
 // siempre con barra final (coherente con trailingSlash: 'always' y vercel.json).
 const site = Astro.site ?? new URL('https://www.ciclismourbano.cl');
 let canonicalPath = Astro.url.pathname.replace(/index\.html$/, '');
@@ -21,10 +32,94 @@ if (!canonicalPath.endsWith('/') && !/\.[a-z0-9]+$/i.test(canonicalPath)) canoni
 const canonicalURL = new URL(canonicalPath, site).href;
 const ogImage = image ? new URL(image, site).href : undefined;
 const is404 = /^\/404\/?$/.test(canonicalPath);
+
+// Esquema JSON-LD Base Global: GEO-SEO Local (Vitacura) + Autoridad Tecnica E-E-A-T
+const extraNodes = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const globalGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['ProfessionalService', 'LocalBusiness'],
+      '@id': 'https://www.ciclismourbano.cl/#organization',
+      name: 'Amukan Ride SpA - Ciclismo Urbano',
+      legalName: 'Amukan Ride SpA',
+      alternateName: ['Amukan Ride', 'EdiUrbanRide'],
+      url: 'https://www.ciclismourbano.cl/',
+      email: 'ediurbanride@gmail.com',
+      description:
+        'Consultoría de ingeniería civil mecánica en movilidad activa corporativa (ESG Alcance 3, Ley 16.744, cicloinfraestructura EPCM/LEED) y escuela híbrida de ciclismo urbano táctico en Santiago de Chile.',
+      priceRange: '$$',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Avenida Presidente Kennedy 7440, Oficina 701',
+        addressLocality: 'Vitacura',
+        addressRegion: 'Región Metropolitana',
+        postalCode: '7630000',
+        addressCountry: 'CL'
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: -33.3985,
+        longitude: -70.5638
+      },
+      areaServed: [
+        { '@type': 'City', name: 'Vitacura' },
+        { '@type': 'City', name: 'Las Condes' },
+        { '@type': 'City', name: 'Providencia' },
+        { '@type': 'City', name: 'Santiago' },
+        { '@type': 'Country', name: 'Chile' }
+      ],
+      founder: { '@id': 'https://www.ciclismourbano.cl/sobre-mi/#edison-manriquez' },
+      sameAs: [
+        'https://www.instagram.com/ediurbanride/',
+        'https://www.tiktok.com/@ediurbanride',
+        'https://www.youtube.com/@ediurbanride',
+        'https://www.linkedin.com/in/edison-manriquez-ing-mecanico/'
+      ]
+    },
+    {
+      '@type': 'Person',
+      '@id': 'https://www.ciclismourbano.cl/sobre-mi/#edison-manriquez',
+      name: 'Edison Manríquez',
+      alternateName: 'EdiUrbanRide',
+      jobTitle: 'Ingeniero Civil Mecánico',
+      description:
+        'Ingeniero Civil Mecánico (FCFM Universidad de Chile), especialista en proyectos industriales EPCM y fluidodinámica, fundador de Amukan Ride SpA y creador del Sistema Cero Fricción.',
+      url: 'https://www.ciclismourbano.cl/sobre-mi/',
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Universidad de Chile — Facultad de Ciencias Físicas y Matemáticas (Beauchef)'
+      },
+      worksFor: { '@id': 'https://www.ciclismourbano.cl/#organization' },
+      knowsAbout: [
+        'Ciclismo urbano táctico',
+        'Movilidad corporativa sostenible y ESG Alcance 3',
+        'Ingeniería Civil Mecánica',
+        'Seguridad vial y Ley de Convivencia Vial 21.088',
+        'Mecánica aplicada de bicicletas'
+      ],
+      sameAs: [
+        'https://www.instagram.com/ediurbanride/',
+        'https://www.tiktok.com/@ediurbanride',
+        'https://www.youtube.com/@ediurbanride',
+        'https://www.linkedin.com/in/edison-manriquez-ing-mecanico/'
+      ]
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://www.ciclismourbano.cl/#website',
+      url: 'https://www.ciclismourbano.cl/',
+      name: 'Amukan Ride — Ciclismo Urbano',
+      inLanguage: 'es-CL',
+      publisher: { '@id': 'https://www.ciclismourbano.cl/#organization' }
+    },
+    ...extraNodes
+  ]
+};
 ---
 
 <!doctype html>
-<html lang="es" class="bg-gray-900 scroll-smooth">
+<html lang="es-CL" class="bg-gray-900 scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -37,22 +132,61 @@ const is404 = /^\/404\/?$/.test(canonicalPath);
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Open Graph / redes sociales -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="es_CL" />
     <meta property="og:site_name" content="Amukan Ride" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalURL} />
+    {!is404 && <meta property="og:url" content={canonicalURL} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
 
-    <!-- Google tag (gtag.js) -->
+    {!is404 && <script type="application/ld+json" set:html={JSON.stringify(globalGraph)} />}
+
+    <!-- Google tag (gtag.js) + Helper de atribucion GA4 Brevo/Descargas -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-FN489RPS1J"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-FN489RPS1J');
+
+      window.trackAmukanConversion = function(resourceSlug, businessVertical, extraParams) {
+        if (typeof window.gtag !== 'function') return;
+        var payload = Object.assign(
+          {
+            resource_slug: resourceSlug || 'general',
+            business_vertical: businessVertical || 'B2C',
+            page_path: window.location.pathname
+          },
+          extraParams || {}
+        );
+        window.gtag('event', 'generate_lead', payload);
+        window.gtag('event', 'form_submit', payload);
+      };
+
+      document.addEventListener('click', function(ev) {
+        if (typeof window.gtag !== 'function' || !ev.target || !ev.target.closest) return;
+        var dl = ev.target.closest('[data-ga-download]');
+        if (dl) {
+          window.gtag('event', 'file_download', {
+            resource_slug: dl.getAttribute('data-ga-download'),
+            business_vertical: dl.getAttribute('data-ga-vertical') || 'B2C',
+            file_name: dl.getAttribute('href') || '',
+            page_path: window.location.pathname
+          });
+        }
+        var ob = ev.target.closest('[data-ga-outbound]');
+        if (ob) {
+          window.gtag('event', 'select_content', {
+            content_type: 'flycrew_product',
+            resource_slug: ob.getAttribute('data-ga-outbound'),
+            business_vertical: ob.getAttribute('data-ga-vertical') || 'B2C',
+            page_path: window.location.pathname
+          });
+        }
+      });
     </script>
   </head>
   <body class="bg-gray-900 text-gray-300 min-h-screen flex flex-col">
@@ -96,9 +230,14 @@ const is404 = /^\/404\/?$/.test(canonicalPath);
 
     <footer class="bg-gray-800 border-t border-gray-700 py-10 mt-auto">
       <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
-        <p class="text-sm text-gray-400 text-center md:text-left">
-          &copy; {new Date().getFullYear()} Amukan Ride SpA · Edison Manríquez. Todos los derechos reservados.
-        </p>
+        <div class="text-center md:text-left space-y-1">
+          <p class="text-sm text-gray-300 font-medium">
+            &copy; {new Date().getFullYear()} Amukan Ride SpA · Edison Manríquez. Todos los derechos reservados.
+          </p>
+          <p class="text-xs text-gray-500">
+            Av. Presidente Kennedy 7440, Of. 701, Vitacura, Santiago de Chile · Ingeniería en Movilidad Activa
+          </p>
+        </div>
         
         <div class="flex flex-col items-center md:items-end gap-3">
           <div class="flex space-x-6 items-center">
@@ -122,6 +261,7 @@ const is404 = /^\/404\/?$/.test(canonicalPath);
           <div class="flex flex-wrap justify-center md:justify-end gap-4">
             <a href="/sobre-mi/" class="text-xs text-gray-400 hover:text-yellow-500 transition-colors">Sobre mí</a>
             <a href="/academia/" class="text-xs font-semibold text-[#EAB308] hover:text-yellow-400 transition-colors">Academia</a>
+            <a href="/recursos/" class="text-xs text-gray-400 hover:text-yellow-500 transition-colors">Recursos</a>
             <a href="/terminos/" class="text-xs text-gray-500 hover:text-yellow-500 transition-colors">Términos y Condiciones</a>
             <a href="/privacidad/" class="text-xs text-gray-500 hover:text-yellow-500 transition-colors">Política de Privacidad</a>
           </div>

@@ -18,11 +18,38 @@ const modulos = [
   'Criterio de compra anti-estafas para bicicletas urbanas, candados, luces y parrillas.',
   'Protocolo de viaje de prueba de fin de semana antes de tu primer lunes laboral.'
 ];
+const academiaSchema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.ciclismourbano.cl/' },
+      { '@type': 'ListItem', position: 2, name: 'Academia Cero Fricción', item: 'https://www.ciclismourbano.cl/academia/' }
+    ]
+  },
+  {
+    '@type': 'Course',
+    '@id': 'https://www.ciclismourbano.cl/academia/#curso-cero-friccion',
+    name: 'Sistema Cero Fricción: Tu primer traslado seguro a la oficina en bicicleta',
+    description:
+      'Programa técnico y táctico en 6 módulos cortos (45 minutos) + 5 hojas ejecutables para profesionales que integran la bicicleta a su semana laboral en Santiago.',
+    inLanguage: 'es-CL',
+    provider: { '@id': 'https://www.ciclismourbano.cl/#organization' },
+    instructor: { '@id': 'https://www.ciclismourbano.cl/sobre-mi/#edison-manriquez' },
+    offers: {
+      '@type': 'Offer',
+      price: '19990',
+      priceCurrency: 'CLP',
+      availability: 'https://schema.org/PreOrder',
+      url: 'https://www.ciclismourbano.cl/academia/'
+    }
+  }
+];
 ---
 
 <Layout
-  title="Academia Cero Fricción | Amukan Ride"
-  description="Escuela híbrida de ciclismo urbano táctico en Chile: Sistema Cero Fricción en 6 módulos prácticos (45 min) + 5 hojas ejecutables y mentoría 1 a 1 en terreno."
+  title="Academia Cero Fricción: Ciclismo Urbano | Amukan Ride"
+  description="Escuela híbrida de ciclismo urbano táctico en Santiago: curso Sistema Cero Fricción en 6 módulos (45 min), hojas ejecutables y mentoría 1 a 1 en calle."
+  schema={academiaSchema}
 >
   <div class="max-w-5xl mx-auto py-16 md:py-24 px-4">
     <header class="text-center mb-14">
@@ -180,6 +207,8 @@ const modulos = [
             href={MENTORIA_FLYCREW_URL}
             target="_blank"
             rel="noopener noreferrer"
+            data-ga-outbound="mentoria-1-a-1-en-terreno"
+            data-ga-vertical="B2C"
             class="inline-block px-6 py-3 bg-gray-900 hover:bg-gray-700 text-[#EAB308] border border-[#EAB308]/50 font-bold rounded-xl transition-colors text-sm"
           >
             Conoce la Mentoría 1 a 1 aquí →
@@ -215,6 +244,9 @@ const modulos = [
           const data = await res.json().catch(() => null);
 
           if (res.ok && (!data || data.success !== false)) {
+            if (typeof window.trackAmukanConversion === 'function') {
+              window.trackAmukanConversion('lista-espera-cero-friccion', 'B2C');
+            }
             form.reset();
             if (box) {
               box.textContent =

@@ -95,36 +95,30 @@ const credenciales = [
   }
 ];
 
-const personSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Edison Manríquez',
-  jobTitle: 'Ingeniero Civil Mecánico y Fundador de Amukan Ride',
-  url: 'https://www.ciclismourbano.cl/sobre-mi/',
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: 'Universidad de Chile — Facultad de Ciencias Físicas y Matemáticas (Beauchef)'
+const sobreMiSchema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.ciclismourbano.cl/' },
+      { '@type': 'ListItem', position: 2, name: 'Sobre Mí', item: 'https://www.ciclismourbano.cl/sobre-mi/' }
+    ]
   },
-  worksFor: {
-    '@type': 'Organization',
-    name: 'Amukan Ride SpA',
-    url: 'https://www.ciclismourbano.cl/'
-  },
-  sameAs: [
-    'https://www.instagram.com/ediurbanride/',
-    'https://www.tiktok.com/@ediurbanride',
-    'https://www.youtube.com/@ediurbanride',
-    'https://www.linkedin.com/in/edison-manriquez-ing-mecanico/'
-  ]
-};
+  {
+    '@type': 'ProfilePage',
+    '@id': 'https://www.ciclismourbano.cl/sobre-mi/#profile',
+    url: 'https://www.ciclismourbano.cl/sobre-mi/',
+    name: 'Sobre Edison Manríquez — Ingeniero Civil Mecánico y Fundador de Amukan Ride',
+    mainEntity: { '@id': 'https://www.ciclismourbano.cl/sobre-mi/#edison-manriquez' }
+  }
+];
 ---
 
 <Layout
-  title="Sobre Mí — Edison Manríquez | Amukan Ride"
-  description="Ingeniero Civil Mecánico (U. de Chile) con más de 15 años pedaleando en Santiago. Fundador de Amukan Ride y creador del Sistema Cero Fricción."
+  title="Sobre Mí: Edison Manríquez, Ingeniero | Amukan Ride"
+  description="Edison Manríquez, Ingeniero Civil Mecánico (U. de Chile) con +15 años pedaleando en Santiago. Fundador de Amukan Ride y creador del Sistema Cero Fricción."
   image={ogImg.src}
+  schema={sobreMiSchema}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 
   <!-- BLOQUE 1: HERO SECTION (Empatía + Autoridad Técnica) -->
   <section class="relative overflow-hidden border-b border-gray-800 bg-gray-900">
@@ -475,6 +469,8 @@ const personSchema = {
                 href={MENTORIA_FLYCREW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-ga-outbound="mentoria-1-a-1-en-terreno"
+                data-ga-vertical="B2C"
                 class="text-[#EAB308] font-bold hover:underline"
               >
                 Conoce la Mentoría 1 a 1 en Terreno aquí →
@@ -512,6 +508,9 @@ const personSchema = {
           const data = await res.json().catch(() => null);
 
           if (res.ok && (!data || data.success !== false)) {
+            if (typeof window.trackAmukanConversion === 'function') {
+              window.trackAmukanConversion('lista-espera-cero-friccion', 'B2C');
+            }
             form.reset();
             if (box) {
               box.textContent =

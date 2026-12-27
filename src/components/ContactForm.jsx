@@ -10,6 +10,9 @@ export default function ContactForm() {
     
     // Simulamos el tiempo de respuesta de un servidor real (1.5 segundos)
     setTimeout(() => {
+      if (typeof window !== 'undefined' && typeof window.trackAmukanConversion === 'function') {
+        window.trackAmukanConversion('diagnostico-b2b-esg', 'B2B');
+      }
       setStatus('success');
     }, 1500);
   };

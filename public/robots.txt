@@ -1,3 +1,26 @@
+# robots.txt — https://www.ciclismourbano.cl (Amukan Ride SpA)
+# Documentacion estructurada para LLMs: https://www.ciclismourbano.cl/llms.txt
+
+User-agent: Googlebot
+Allow: /
+Disallow: /keystatic/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: *
 Allow: /
 Disallow: /keystatic/

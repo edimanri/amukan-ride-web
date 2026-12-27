@@ -3,46 +3,91 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { Image, getImage } from 'astro:assets';
 
-// ESTA LÍNEA ES LA CLAVE PARA EVITAR EL CRASH SSR
-export const prerender = true; 
+export const prerender = true;
 
 export async function getStaticPaths() {
   const rutas = await getCollection('rutas');
   return rutas.map(ruta => {
     const cleanSlug = ruta.id.replace(/\/?index(\.mdx?)?$/, '').replace(/\.mdx?$/, '');
-    return { params: { slug: cleanSlug }, props: { ruta } };
+    return { params: { slug: cleanSlug }, props: { ruta, cleanSlug } };
   });
 }
 
-const { ruta } = Astro.props;
+const { ruta, cleanSlug } = Astro.props;
 const { Content } = await render(ruta);
 const ogImage = ruta.data.coverImage
   ? (await getImage({ src: ruta.data.coverImage, width: 1200, format: 'jpg' })).src
   : ruta.data.youtubeId
     ? `https://img.youtube.com/vi/${ruta.data.youtubeId}/maxresdefault.jpg`
     : undefined;
+
+const rutaURL = `https://www.ciclismourbano.cl/rutas/${cleanSlug}/`;
+const pageTitle = ruta.data.seoTitle ?? `${ruta.data.title} | Rutas Amukan Ride`;
+const pageDesc =
+  ruta.data.description ??
+  `Ruta en bicicleta ${ruta.data.title} en Santiago: distancia, altimetría, dificultad, archivo GPX y análisis mecánico por Amukan Ride.`;
+
+const rutaSchema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.ciclismourbano.cl/' },
+      { '@type': 'ListItem', position: 2, name: 'Catálogo de Rutas', item: 'https://www.ciclismourbano.cl/rutas/' },
+      { '@type': 'ListItem', position: 3, name: ruta.data.title, item: rutaURL }
+    ]
+  },
+  {
+    '@type': 'TechArticle',
+    '@id': `${rutaURL}#route-guide`,
+    mainEntityOfPage: rutaURL,
+    headline: `Ruta en bicicleta: ${ruta.data.title}`,
+    description: pageDesc,
+    inLanguage: 'es-CL',
+    ...(ogImage ? { image: ogImage.startsWith('http') ? ogImage : new URL(ogImage, 'https://www.ciclismourbano.cl').href } : {}),
+    author: { '@id': 'https://www.ciclismourbano.cl/sobre-mi/#edison-manriquez' },
+    publisher: { '@id': 'https://www.ciclismourbano.cl/#organization' }
+  }
+];
 ---
 
 <Layout
-  title={`${ruta.data.title} | Rutas Amukan Ride`}
-  description={ruta.data.description ?? `Ruta ${ruta.data.title}: distancia, desnivel, dificultad y análisis técnico por Amukan Ride.`}
+  title={pageTitle}
+  description={pageDesc}
   image={ogImage}
+  ogType="article"
+  schema={rutaSchema}
 >
-  
   {/* Cabecera Hero */}
-  <div class="w-full bg-gray-900 border-b border-gray-800 pt-16 pb-12 px-4 relative overflow-hidden">
+  <div class="w-full bg-gray-900 border-b border-gray-800 pt-12 pb-12 px-4 relative overflow-hidden">
     {ruta.data.coverImage && (
       <div class="absolute inset-0 opacity-20 z-0">
-         <Image src={ruta.data.coverImage} alt={ruta.data.title} class="w-full h-full object-cover blur-sm" />
+        <Image src={ruta.data.coverImage} alt={`Ruta en bicicleta ${ruta.data.title}`} class="w-full h-full object-cover blur-sm" />
       </div>
     )}
-    <div class="max-w-4xl mx-auto text-center relative z-10">
-      <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">{ruta.data.title}</h1>
-      <p class="text-xl text-gray-300">{ruta.data.description}</p>
+    <div class="max-w-4xl mx-auto relative z-10">
+      <nav aria-label="Ruta de navegación" class="text-xs text-gray-400 mb-6 flex flex-wrap items-center justify-center gap-1.5">
+        <a href="/" class="hover:text-yellow-500 transition-colors">Inicio</a>
+        <span>/</span>
+        <a href="/rutas/" class="hover:text-yellow-500 transition-colors">Catálogo de Rutas</a>
+        <span>/</span>
+        <span class="text-gray-300">{ruta.data.title}</span>
+      </nav>
+
+      <div class="text-center">
+        <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">{ruta.data.title}</h1>
+        <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-5">{ruta.data.description}</p>
+        <p class="text-xs sm:text-sm text-gray-400">
+          Ruta auditada por{' '}
+          <a href="/sobre-mi/" class="text-white font-semibold hover:text-yellow-500 transition-colors">
+            Edison Manríquez
+          </a>{' '}
+          — Ingeniero Civil Mecánico, U. de Chile | Amukan Ride SpA
+        </p>
+      </div>
     </div>
   </div>
 
-  {/* Menú de Pestañas Flotante */}
+  {/* Menu de Pestanas Flotante */}
   <nav class="sticky top-[73px] z-40 bg-gray-900/95 backdrop-blur border-b border-gray-700 shadow-lg px-4 overflow-x-auto">
     <div class="max-w-4xl mx-auto flex gap-2 py-3 min-w-max">
       <a href="#info" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 text-gray-300 font-medium rounded-lg transition-colors text-sm">Información Básica</a>
@@ -54,7 +99,6 @@ const ogImage = ruta.data.coverImage
 
   {/* Contenedor Principal */}
   <article class="max-w-4xl mx-auto py-12 px-4 space-y-16">
-    
     <section id="info" class="scroll-mt-32">
       <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">
         <span class="w-2 h-6 bg-yellow-500 rounded-full block"></span> Información Básica
@@ -62,19 +106,19 @@ const ogImage = ruta.data.coverImage
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
           <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Distancia</span>
-          <span class="text-lg font-bold text-white">{ruta.data.distance || "N/A"}</span>
+          <span class="text-lg font-bold text-white">{ruta.data.distance || 'N/A'}</span>
         </div>
         <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
           <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Dificultad</span>
-          <span class="text-lg font-bold text-yellow-500">{ruta.data.difficulty || "N/A"}</span>
+          <span class="text-lg font-bold text-yellow-500">{ruta.data.difficulty || 'N/A'}</span>
         </div>
         <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
           <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Desnivel</span>
-          <span class="text-lg font-bold text-white">{ruta.data.elevation || "N/A"}</span>
+          <span class="text-lg font-bold text-white">{ruta.data.elevation || 'N/A'}</span>
         </div>
         <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
           <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Terreno</span>
-          <span class="text-lg font-bold text-white">{ruta.data.terrain || "N/A"}</span>
+          <span class="text-lg font-bold text-white">{ruta.data.terrain || 'N/A'}</span>
         </div>
       </div>
       <div class="flex flex-wrap gap-4 mt-6">
@@ -84,7 +128,13 @@ const ogImage = ruta.data.coverImage
           </a>
         )}
         {ruta.data.gpxFile && (
-          <a href={ruta.data.gpxFile} download class="bg-yellow-500 hover:bg-yellow-400 text-gray-900 px-6 py-2 rounded-lg font-bold transition-colors text-sm">
+          <a
+            href={ruta.data.gpxFile}
+            download
+            data-ga-download={`gpx-${cleanSlug}`}
+            data-ga-vertical="B2C"
+            class="bg-yellow-500 hover:bg-yellow-400 text-gray-900 px-6 py-2 rounded-lg font-bold transition-colors text-sm"
+          >
             Descargar GPX
           </a>
         )}
@@ -93,7 +143,7 @@ const ogImage = ruta.data.coverImage
 
     <section id="descripcion" class="scroll-mt-32">
       <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-        <span class="w-2 h-6 bg-yellow-500 rounded-full block"></span> Descripción de la ruta
+        <span class="w-2 h-6 bg-yellow-500 rounded-full block"></span> Análisis Técnico de la Ruta
       </h2>
       <div class="prose prose-invert prose-yellow max-w-none bg-gray-800/50 p-6 md:p-8 rounded-2xl border border-gray-700">
         <Content />
@@ -116,17 +166,16 @@ const ogImage = ruta.data.coverImage
           <span class="w-2 h-6 bg-yellow-500 rounded-full block"></span> Registro Audiovisual
         </h2>
         <div class="rounded-2xl overflow-hidden shadow-xl border border-gray-700 bg-gray-900 aspect-video relative">
-          <iframe 
+          <iframe
             class="absolute top-0 left-0 w-full h-full"
-            src={`https://www.youtube.com/embed/${ruta.data.youtubeId}`} 
-            title={`Video de la ruta ${ruta.data.title}`} 
-            frameborder="0" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-            allowfullscreen>
-          </iframe>
+            src={`https://www.youtube.com/embed/${ruta.data.youtubeId}`}
+            title={`Video de la ruta ${ruta.data.title}`}
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
         </div>
       </section>
     )}
-
   </article>
 </Layout>

@@ -1,6 +1,7 @@
 ---
 title: "Cuesta Barriga 2 Caras"
-description: "Ruta al poniente de Santiago, cuesta típica para la gente de Maipú, Cerrillos, Padre Hurtado y Talagante."
+seoTitle: "Ruta Cuesta Barriga 2 Caras en Bici + GPX | Amukan Ride"
+description: "Guía técnica y track GPX de Cuesta Barriga por sus 2 caras (100 km, +985 m) desde Santiago poniente: pendientes UCI, abastecimiento y ruta de retorno."
 distance: "100 km"
 elevation: "+985m"
 difficulty: "Intermedio"
