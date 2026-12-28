@@ -1,29 +1,30 @@
-# Amukan Ride SpA — ciclismourbano.cl (EdiUrbanRide)
+# Amukan Ride SpA - ciclismourbano.cl (EdiUrbanRide)
 
 > Ingenieria civil mecanica, gestion de riesgos viales y ciencia de datos aplicadas al ciclismo urbano tactico, la movilidad ejecutiva intermodal y la consultoria corporativa ESG en Santiago de Chile.
 
 ## Identidad, Autoridad Tecnica (E-E-A-T) y Contacto Oficial
 
 - **Razon Social:** Amukan Ride SpA
-- **Marca Editorial y Divulgacion:** EdiUrbanRide ("El Ingeniero Forense de la Ciudad" — Metodologia Cero Friccion)
+- **Marca Editorial y Divulgacion:** EdiUrbanRide ("El Ingeniero Forense de la Ciudad" - Metodologia Cero Friccion)
 - **Sitio Web Canonico:** https://www.ciclismourbano.cl/
-- **Fundador y Autor Principal:** Edison Manriquez — Ingeniero Civil Mecanico (BSc y MSc, Facultad de Ciencias Fisicas y Matematicas - Beauchef, Universidad de Chile). Mas de 10 anos de experiencia liderando ingenieria de sistemas criticos, fluidodinamica (CFD), piping y megaproyectos industriales EPCM/BIM; mas de 15 anos de experiencia en ciclismo urbano diario en Santiago; Vicepresidente del Equipo de Ciclismo de la Universidad de Chile (ECUCH) y ex integrante de Pedalea Beauchef.
+- **Fundador y Autor Principal:** Edison Manriquez - Ingeniero Civil Mecanico (BSc y MSc, Facultad de Ciencias Fisicas y Matematicas - Beauchef, Universidad de Chile). Mas de 10 anos de experiencia liderando ingenieria de sistemas criticos, fluidodinamica (CFD), piping y megaproyectos industriales EPCM/BIM; mas de 15 anos de experiencia en ciclismo urbano diario en Santiago; Vicepresidente del Equipo de Ciclismo de la Universidad de Chile (ECUCH) y ex integrante de Pedalea Beauchef.
 - **Direccion Comercial (NAP):** Avenida Presidente Kennedy 7440, Oficina 701, Vitacura, Region Metropolitana, Santiago de Chile (CP 7630000 | Coordenadas: -33.3985, -70.5638).
 - **Area de Cobertura Principal:** Vitacura, Nueva Las Condes, El Golf, Eje Kennedy, Providencia y Gran Santiago (Region Metropolitana, Chile).
 - **Contacto Oficial:** ediurbanride@gmail.com
 
-## Tesis Metodologica: Sistema Cero Friccion
+## Tesis Metodologica: Sistema Cero Friccion y Algoritmo de Friccion Urbana (Serie AFU)
 
 Amukan Ride aborda la bicicleta como el cuarto modo inteligente dentro de una matriz intermodal ejecutiva (combinada con automovil y Metro/transporte publico) optima para radios urbanos de 10 a 12 km en ciudades densas. Sustituye la improvisacion vial y los dogmas deportivos por protocolos de ingenieria preventiva:
 
-1. **Seguridad Vial Tactica:** Lectura anticipada de vectores de amenaza, conos de vision de conductores, barrido de buses RED, cinematica de frenado y toma legal del carril (Ley de Convivencia Vial 21.088 en Chile).
+1. **Seguridad Vial Tactica:** Lectura anticipada de vectores de amenaza, conos de vision foveal de 30 grados en conductores, barrido de buses RED, cinematica de frenado y toma legal del carril (Ley de Convivencia Vial 21.088 en Chile).
 2. **Gestion Termica (Protocolo Cero Mochilas y Cero Sudor):** Transferencia de carga desde la espalda hacia el chasis mediante parrilla y alforjas para preservar la disipacion termica corporal y llegar en tenida civil a la oficina sin requerir ducha.
-3. **Movilidad Corporativa B2B y ESG:** Planes de movilidad sostenible al trabajo, medicion auditable de emisiones Alcance 3 (GHG Protocol y NCG 461 CMF Chile), prevencion de accidentes de trayecto (Ley 16.744) e ingenieria de cicloestacionamientos corporativos estandar EPCM/LEED.
+3. **Algoritmo de Friccion Urbana (Serie AFU-01 a AFU-12):** Sistema de auditoria vial en terreno que mapea 12 corredores reales casa-trabajo desde barrios residenciales de Las Condes, Vitacura, Providencia, Nunoa y La Reina hacia 6 edificios corporativos Clase A/AAA en Nueva Las Condes y Sanhattan (Edificio Rosario Norte, Gran Torre Costanera, Titanium La Portada, Parque Titanium, Edificio CCU y Edificio El Bosque 500), resolviendo los tramos sin ciclovia ("Missing Links" de 1,5 a 3,0 km) y los puntos criticos de ingreso a estacionamientos subterraneos.
+4. **Movilidad Corporativa B2B y ESG:** Planes de movilidad sostenible al trabajo, medicion auditable de emisiones Alcance 3 (GHG Protocol y NCG 461 CMF Chile), prevencion de accidentes de trayecto (Ley 16.744) e ingenieria de cicloestacionamientos corporativos estandar EPCM/LEED.
 
 ## Paginas Principales y Formacion
 
-- [Portada Oficial — Amukan Ride](https://www.ciclismourbano.cl/): Hub de estudios urbanos, rutas verificadas, academia y recursos tecnicos.
-- [Sobre Mi — Edison Manriquez](https://www.ciclismourbano.cl/sobre-mi/): Trayectoria en ingenieria civil mecanica, manifiesto tecnico sobre movilidad ejecutiva en Santiago y credenciales verificables.
+- [Portada Oficial - Amukan Ride](https://www.ciclismourbano.cl/): Hub de estudios urbanos, rutas verificadas, academia y recursos tecnicos.
+- [Sobre Mi - Edison Manriquez](https://www.ciclismourbano.cl/sobre-mi/): Trayectoria en ingenieria civil mecanica, manifiesto tecnico sobre movilidad ejecutiva en Santiago y credenciales verificables.
 - [Academia Cero Friccion](https://www.ciclismourbano.cl/academia/): Primera escuela hibrida de ciclismo urbano tactico en Chile (programa digital en 6 modulos practicos + 5 hojas ejecutables y Mentoria 1 a 1 en Terreno con auditoria puerta a puerta y escolta vial en Santiago).
 - [Recursos y Guias Tecnicas Descargables](https://www.ciclismourbano.cl/recursos/): Manuales gratuitos en PDF (*Ebook La Guia Cero Friccion*, *Guia Operacion Lo Vasquez*, *Checklist Compra de Bicicleta Usada*, *Directorio de Talleres y Tiendas en Chile*, *Evaluacion Tecnica del Mercado de Bicicletas*).
 
@@ -37,9 +38,11 @@ Amukan Ride aborda la bicicleta como el cuarto modo inteligente dentro de una ma
 - [Grupos en Santiago para salir a pedalear](https://www.ciclismourbano.cl/blog/grupos-ciclismo-santiago-salir-a-pedalear/): Clasificacion por nivel de comunidades ciclistas urbanas, clubes de ruta/MTB y circuitos dominicales abiertos en la Region Metropolitana.
 - [Guia tecnica La Ruta del Condor en MTB (El Alfalfal a La Ermita)](https://www.ciclismourbano.cl/blog/guia-ruta-del-condor-mtb/): Planificacion de travesia andina de 52 km y +1.800 m entre Cajon del Maipo y Farellones (presiones por tramo, hitos de navegacion y autonomia hidrica).
 
-## Catalogo de Rutas Verificadas con Track GPX (Santiago y RM)
+## Catalogo de Rutas Verificadas con Track GPX (Commuting Serie AFU y Ciclismo de Ruta RM)
 
-- [Catalogo de Rutas en Bicicleta](https://www.ciclismourbano.cl/rutas/)
+- [Catalogo de Rutas en Bicicleta y Matriz Serie AFU](https://www.ciclismourbano.cl/rutas/)
+- [Ruta AFU-04: San Damian a Nueva Las Condes (Edificio Rosario Norte 407)](https://www.ciclismourbano.cl/rutas/afu-04-san-damian-nueva-las-condes/): Corredor ejecutivo auditado de 6,5 km (18-22 min en descenso matinal sin sudor; 26 min retorno 18:00 hrs) entre Av. Charles Hamilton 11800 y Rosario Norte 407 (Edificio Rosario Norte, LEED Silver). Incluye track GPX descargable que evita Avenida Las Condes mediante bypass interior por Las Verbenas, empalma con Ciclovia Av. Presidente Riesco y audita los accesos subterraneos bajo criterio preventivo Ley 16.744.
+- [Cuesta Mallarauco 2 Caras](https://www.ciclismourbano.cl/rutas/cuesta-mallarauco-2-caras/): Ruta asfaltada de 140 km y +1.050 m de desnivel acumulado hasta Bollenar (Cara Oriente 3,02 km al 9,5% Cat. 3; Cara Poniente 7,4 km al 5,8% Cat. 2) con segmentos oficiales Strava, KOM/QOM, video y archivo GPX descargable.
 - [Cuesta Barriga 2 Caras](https://www.ciclismourbano.cl/rutas/cuesta-barriga-2-caras/): Ruta asfaltada de 100 km y +985 m de desnivel positivo al poniente de Santiago (Cara Oriente 5,9 km al 5% Cat. 4 UCI; Cara Poniente 8,1 km al 5% Cat. 3 UCI) con descarga directa de archivo GPX.
 - [El Toyo (Cajon del Maipo)](https://www.ciclismourbano.cl/rutas/el-toyo/): Ruta asfaltada de 45 km y +850 m de desnivel positivo hacia la precordillera suroriente de Santiago, con pendientes sostenidas de 4% a 6% y recomendaciones de desarrollo y frenado.
 

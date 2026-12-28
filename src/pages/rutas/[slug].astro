@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { Image, getImage } from 'astro:assets';
+import AfuDualCta from '../../components/rutas/AfuDualCta.astro';
 
 export const prerender = true;
 
@@ -15,6 +16,8 @@ export async function getStaticPaths() {
 
 const { ruta, cleanSlug } = Astro.props;
 const { Content } = await render(ruta);
+const isAfu = Boolean(ruta.data.afuCode);
+
 const ogImage = ruta.data.coverImage
   ? (await getImage({ src: ruta.data.coverImage, width: 1200, format: 'jpg' })).src
   : ruta.data.youtubeId
@@ -27,7 +30,8 @@ const pageDesc =
   ruta.data.description ??
   `Ruta en bicicleta ${ruta.data.title} en Santiago: distancia, altimetría, dificultad, archivo GPX y análisis mecánico por Amukan Ride.`;
 
-const rutaSchema = [
+const faqItems = ruta.data.faq ?? [];
+const rutaSchema: Array<Record<string, unknown>> = [
   {
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -40,7 +44,7 @@ const rutaSchema = [
     '@type': 'TechArticle',
     '@id': `${rutaURL}#route-guide`,
     mainEntityOfPage: rutaURL,
-    headline: `Ruta en bicicleta: ${ruta.data.title}`,
+    headline: ruta.data.title,
     description: pageDesc,
     inLanguage: 'es-CL',
     ...(ogImage ? { image: ogImage.startsWith('http') ? ogImage : new URL(ogImage, 'https://www.ciclismourbano.cl').href } : {}),
@@ -48,6 +52,21 @@ const rutaSchema = [
     publisher: { '@id': 'https://www.ciclismourbano.cl/#organization' }
   }
 ];
+
+if (faqItems.length > 0) {
+  rutaSchema.push({
+    '@type': 'FAQPage',
+    '@id': `${rutaURL}#faq`,
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  });
+}
 ---
 
 <Layout
@@ -74,10 +93,15 @@ const rutaSchema = [
       </nav>
 
       <div class="text-center">
-        <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">{ruta.data.title}</h1>
-        <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-5">{ruta.data.description}</p>
+        {ruta.data.category && (
+          <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-[#2DD4BF] bg-[#0D9488]/15 border border-[#0D9488]/40 px-3.5 py-1 rounded-full mb-4">
+            {ruta.data.category}
+          </span>
+        )}
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">{ruta.data.title}</h1>
+        <p class="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto mb-5">{ruta.data.cardSummary ?? ruta.data.description}</p>
         <p class="text-xs sm:text-sm text-gray-400">
-          Ruta auditada por{' '}
+          Ruta auditada en terreno por{' '}
           <a href="/sobre-mi/" class="text-white font-semibold hover:text-yellow-500 transition-colors">
             Edison Manríquez
           </a>{' '}
@@ -90,52 +114,157 @@ const rutaSchema = [
   {/* Menu de Pestanas Flotante */}
   <nav class="sticky top-[73px] z-40 bg-gray-900/95 backdrop-blur border-b border-gray-700 shadow-lg px-4 overflow-x-auto">
     <div class="max-w-4xl mx-auto flex gap-2 py-3 min-w-max">
-      <a href="#info" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 text-gray-300 font-medium rounded-lg transition-colors text-sm">Información Básica</a>
-      <a href="#descripcion" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 text-gray-300 font-medium rounded-lg transition-colors text-sm">Descripción</a>
+      <a href="#info" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 text-gray-300 font-medium rounded-lg transition-colors text-sm">Ficha Técnica</a>
+      <a href="#descripcion" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 text-gray-300 font-medium rounded-lg transition-colors text-sm">Análisis Tramo a Tramo</a>
       {ruta.data.mapIframe && <a href="#mapa" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 text-gray-300 font-medium rounded-lg transition-colors text-sm">Tracks y Mapa</a>}
-      {ruta.data.youtubeId && <a href="#videos" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 text-gray-300 font-medium rounded-lg transition-colors text-sm">Videos</a>}
+      {(ruta.data.youtubeId || ruta.data.videoPending) && <a href="#videos" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 text-gray-300 font-medium rounded-lg transition-colors text-sm">Video Auditoría</a>}
+      {faqItems.length > 0 && <a href="#faq" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 text-gray-300 font-medium rounded-lg transition-colors text-sm">Preguntas Frecuentes</a>}
+      {isAfu && <a href="#conversion-dual" class="px-4 py-2 bg-[#0D9488]/20 hover:bg-[#0D9488] text-[#2DD4BF] hover:text-white border border-[#0D9488]/40 font-semibold rounded-lg transition-colors text-sm">Guía y Empresas B2B</a>}
     </div>
   </nav>
 
   {/* Contenedor Principal */}
-  <article class="max-w-4xl mx-auto py-12 px-4 space-y-16">
+  <article class="max-w-4xl mx-auto py-12 px-4 space-y-14">
+    {/* En Serie AFU: Contenedor Superior 16:9 de Video + Descarga Directa GPX (Brief 5.1) */}
+    {isAfu && (ruta.data.youtubeId || ruta.data.videoPending) && (
+      <section id="videos" class="scroll-mt-32">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-6 bg-[#0D9488] rounded-full block"></span> Auditoría Audiovisual y Track GPX
+          </h2>
+          {ruta.data.gpxFile && (
+            <a
+              href={ruta.data.gpxFile}
+              download
+              data-ga-download={`gpx-${cleanSlug}`}
+              data-route-id={ruta.data.afuCode}
+              data-ga-vertical="B2C"
+              class="inline-flex items-center justify-center bg-[#EAB308] hover:bg-yellow-400 text-gray-950 px-6 py-2.5 rounded-xl font-extrabold transition-colors text-sm shadow-lg"
+            >
+              Descargar Track Oficial .GPX ({ruta.data.distance})
+            </a>
+          )}
+        </div>
+
+        {ruta.data.youtubeId ? (
+          <div class="rounded-2xl overflow-hidden shadow-2xl border border-gray-700 bg-gray-900 aspect-video relative">
+            <iframe
+              class="absolute top-0 left-0 w-full h-full"
+              src={`https://www.youtube.com/embed/${ruta.data.youtubeId}`}
+              title={`Video de la ruta ${ruta.data.title}`}
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        ) : (
+          <div class="rounded-2xl overflow-hidden shadow-2xl border border-gray-700 bg-gray-900 aspect-video relative group">
+            {ruta.data.coverImage && (
+              <Image
+                src={ruta.data.coverImage}
+                alt={`Vista previa episodio YouTube ${ruta.data.title}`}
+                class="w-full h-full object-cover opacity-85"
+              />
+            )}
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/40 to-transparent flex flex-col justify-end p-5 sm:p-8">
+              <span class="self-start font-mono text-xs font-bold uppercase tracking-wider bg-gray-950/90 text-[#EAB308] border border-[#EAB308]/50 px-3 py-1 rounded-md mb-2">
+                EPISODIO YOUTUBE 16:9 (14:19 MIN) · PRÓXIMO ESTRENO
+              </span>
+              <p class="text-sm sm:text-base text-gray-200 max-w-2xl">
+                Auditoría grabada en hora punta real (18:00 hrs) entre Rosario Norte 407 y Av. Charles Hamilton 11800. El track GPX verificado y el mapa interactivo tramo a tramo ya están activos abajo.
+              </p>
+            </div>
+          </div>
+        )}
+      </section>
+    )}
+
     <section id="info" class="scroll-mt-32">
       <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">
-        <span class="w-2 h-6 bg-yellow-500 rounded-full block"></span> Información Básica
+        <span class="w-2 h-6 bg-yellow-500 rounded-full block"></span> Ficha Técnica de Operación
       </h2>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
-          <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Distancia</span>
-          <span class="text-lg font-bold text-white">{ruta.data.distance || 'N/A'}</span>
+
+      {isAfu ? (
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
+              <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Distancia Real GPX</span>
+              <span class="text-lg font-mono font-bold text-white">{ruta.data.distance || 'N/A'}</span>
+              <span class="text-[11px] text-gray-400 block mt-0.5">Base Maps: 6,1 km</span>
+            </div>
+            <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
+              <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Tiempo Ejecutivo</span>
+              <span class="text-lg font-mono font-bold text-[#2DD4BF]">{ruta.data.travelTime || '19-22 min'}</span>
+              <span class="text-[11px] text-gray-400 block mt-0.5">Auto hora punta: 35-50 min</span>
+            </div>
+            <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
+              <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Exigencia Física</span>
+              <span class="text-base font-bold text-white">{ruta.data.physicalDemand || 'Baja'}</span>
+              <span class="text-[11px] text-gray-400 block mt-0.5">{ruta.data.elevation}</span>
+            </div>
+            <div class="bg-gray-800 p-4 rounded-xl border border-[#DC2626]/50">
+              <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Complejidad Táctica</span>
+              <span class="text-base font-mono font-bold text-[#EAB308]">{ruta.data.frictionLevel || ruta.data.difficulty}</span>
+              <span class="text-[11px] text-gray-400 block mt-0.5">Sin ciclovía: {ruta.data.missingLinkKm}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-800/60 p-5 rounded-2xl border border-gray-700 text-sm">
+            <div>
+              <span class="text-xs font-mono uppercase text-gray-400 block mb-1">Punto de Origen Residencial</span>
+              <span class="text-white font-semibold">{ruta.data.originAddress}</span>
+              {ruta.data.gseLayer && <span class="text-xs text-[#2DD4BF] block mt-0.5">{ruta.data.gseLayer}</span>}
+            </div>
+            <div>
+              <span class="text-xs font-mono uppercase text-gray-400 block mb-1">Edificio Corporativo de Destino</span>
+              {ruta.data.destinationUrl ? (
+                <a href={ruta.data.destinationUrl} target="_blank" rel="noopener noreferrer" class="text-[#EAB308] hover:underline font-semibold">
+                  {ruta.data.destinationBuilding} &nearr;
+                </a>
+              ) : (
+                <span class="text-white font-semibold">{ruta.data.destinationBuilding}</span>
+              )}
+              <span class="text-xs text-gray-400 block mt-0.5">Polo financiero Nueva Las Condes (Ley 16.744 / ESG)</span>
+            </div>
+          </div>
         </div>
-        <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
-          <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Dificultad</span>
-          <span class="text-lg font-bold text-yellow-500">{ruta.data.difficulty || 'N/A'}</span>
+      ) : (
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
+            <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Distancia</span>
+            <span class="text-lg font-bold text-white">{ruta.data.distance || 'N/A'}</span>
+          </div>
+          <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
+            <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Dificultad</span>
+            <span class="text-lg font-bold text-yellow-500">{ruta.data.difficulty || 'N/A'}</span>
+          </div>
+          <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
+            <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Desnivel</span>
+            <span class="text-lg font-bold text-white">{ruta.data.elevation || 'N/A'}</span>
+          </div>
+          <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
+            <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Terreno</span>
+            <span class="text-lg font-bold text-white">{ruta.data.terrain || 'N/A'}</span>
+          </div>
         </div>
-        <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
-          <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Desnivel</span>
-          <span class="text-lg font-bold text-white">{ruta.data.elevation || 'N/A'}</span>
-        </div>
-        <div class="bg-gray-800 p-4 rounded-xl border border-gray-700">
-          <span class="text-xs text-gray-400 uppercase tracking-wider block mb-1">Terreno</span>
-          <span class="text-lg font-bold text-white">{ruta.data.terrain || 'N/A'}</span>
-        </div>
-      </div>
+      )}
+
       <div class="flex flex-wrap gap-4 mt-6">
-        {ruta.data.stravaLink && (
-          <a href={ruta.data.stravaLink} target="_blank" rel="noopener noreferrer" class="bg-gray-800 hover:bg-gray-700 text-yellow-500 border border-gray-700 px-6 py-2 rounded-lg font-bold transition-colors text-sm">
-            Ver en Strava
-          </a>
-        )}
         {ruta.data.gpxFile && (
           <a
             href={ruta.data.gpxFile}
             download
             data-ga-download={`gpx-${cleanSlug}`}
+            data-route-id={ruta.data.afuCode ?? cleanSlug}
             data-ga-vertical="B2C"
-            class="bg-yellow-500 hover:bg-yellow-400 text-gray-900 px-6 py-2 rounded-lg font-bold transition-colors text-sm"
+            class="bg-yellow-500 hover:bg-yellow-400 text-gray-900 px-6 py-2.5 rounded-lg font-bold transition-colors text-sm"
           >
-            Descargar GPX
+            Descargar Archivo GPX
+          </a>
+        )}
+        {ruta.data.stravaLink && (
+          <a href={ruta.data.stravaLink} target="_blank" rel="noopener noreferrer" class="bg-gray-800 hover:bg-gray-700 text-yellow-500 border border-gray-700 px-6 py-2.5 rounded-lg font-bold transition-colors text-sm">
+            Ver Trazado en Strava
           </a>
         )}
       </div>
@@ -160,7 +289,7 @@ const rutaSchema = [
       </section>
     )}
 
-    {ruta.data.youtubeId && (
+    {!isAfu && ruta.data.youtubeId && (
       <section id="videos" class="scroll-mt-32">
         <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">
           <span class="w-2 h-6 bg-yellow-500 rounded-full block"></span> Registro Audiovisual
@@ -177,5 +306,23 @@ const rutaSchema = [
         </div>
       </section>
     )}
+
+    {faqItems.length > 0 && (
+      <section id="faq" class="scroll-mt-32">
+        <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">
+          <span class="w-2 h-6 bg-[#0D9488] rounded-full block"></span> Preguntas Frecuentes sobre la Ruta
+        </h2>
+        <div class="space-y-4">
+          {faqItems.map((item) => (
+            <div class="bg-gray-800/60 border border-gray-700 rounded-2xl p-5 sm:p-6">
+              <h3 class="text-lg font-bold text-white mb-2">{item.q}</h3>
+              <p class="text-sm sm:text-base text-gray-300 leading-relaxed">{item.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {isAfu && <AfuDualCta afuCode={ruta.data.afuCode} />}
   </article>
 </Layout>

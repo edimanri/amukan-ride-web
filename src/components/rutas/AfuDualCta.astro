@@ -1,0 +1,155 @@
+---
+interface Props {
+  afuCode?: string;
+}
+
+const { afuCode = 'AFU-04' } = Astro.props;
+const EBOOK_BREVO_ACTION =
+  'https://cd61c58e.sibforms.com/serve/MUIFAD6pW9dg8aaWux4nsEbZT9AwSKoUJ2ovcoOElT-usviMabHSAVtSqHbG5YdqyUYk8pwSeGguMVTV90Ox0kS1f3ZZBjRc9KdZS9MGReTt3Gmtm6utIo-jlDE5zT1H1nGzrRz9TEVLuxni2YulL4PtU6WIIm0UttOgfaT2QIPa0aNJrqIrMJHHskUUNXOrq9tODV6AOr_ZtVMjNg==';
+---
+
+<section id="conversion-dual" class="scroll-mt-32 grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <!-- Bloque B2C (Profesional / Ejecutivo) -->
+  <div class="bg-gray-800/80 border-2 border-[#EAB308]/70 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl">
+    <div>
+      <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-[#EAB308] bg-[#EAB308]/10 border border-[#EAB308]/30 px-3 py-1 rounded-md mb-3">
+        PARA PROFESIONALES Y EJECUTIVOS (B2C)
+      </span>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-3 leading-snug">
+        ¿Quieres hacer esta ruta hacia Nueva Las Condes con seguridad total y sin llegar transpirado?
+      </h3>
+      <p class="text-sm text-gray-300 leading-relaxed mb-5">
+        Descarga gratis <strong class="text-white">La Guía Cero Fricción</strong> (manual técnico de 48 páginas) o agenda tu entrenamiento práctico en terreno con escolta puerta a puerta en nuestra Academia.
+      </p>
+    </div>
+
+    <div>
+      <form
+        action={EBOOK_BREVO_ACTION}
+        method="POST"
+        data-afu-brevo-form
+        data-route-id={afuCode}
+        class="flex flex-col gap-3 mb-4"
+      >
+        <input type="hidden" name="RECURSO" value="Ebook_Cero_Friccion" />
+        <label for={`afu_email_${afuCode}`} class="sr-only">Ingresa tu mejor correo electrónico</label>
+        <input
+          id={`afu_email_${afuCode}`}
+          type="email"
+          name="EMAIL"
+          required
+          autocomplete="email"
+          placeholder="Ingresa tu mejor correo electrónico"
+          class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-[#EAB308]"
+        />
+        <input type="text" name="email_address_check" value="" class="hidden" tabindex="-1" autocomplete="off" />
+        <input type="hidden" name="locale" value="es" />
+
+        <label class="flex items-start gap-2 text-xs text-gray-400 cursor-pointer">
+          <input type="checkbox" required class="mt-0.5 accent-[#EAB308]" />
+          <span>
+            Acepto los <a href="/terminos/" class="text-[#EAB308] hover:underline">Términos</a> y la{' '}
+            <a href="/privacidad/" class="text-[#EAB308] hover:underline">Política de Privacidad</a> de Amukan Ride SpA.
+          </span>
+        </label>
+
+        <button
+          type="submit"
+          class="w-full py-3 px-5 rounded-xl bg-[#EAB308] hover:bg-yellow-400 text-gray-950 font-extrabold text-sm transition-colors cursor-pointer"
+        >
+          Recibir Gratis La Guía Cero Fricción (PDF)
+        </button>
+        <p data-afu-msg class="text-xs font-semibold hidden"></p>
+      </form>
+
+      <a
+        href="/academia/"
+        class="block w-full text-center py-3 px-5 rounded-xl bg-gray-900 hover:bg-gray-950 text-[#EAB308] border border-[#EAB308]/50 font-bold text-sm transition-colors"
+      >
+        Ir a Academia y Mentoría 1 a 1 en Terreno &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Bloque B2B (Empresas en Nueva Las Condes - Ley 16.744 y ESG) -->
+  <div class="bg-gray-800/80 border-2 border-[#0D9488]/70 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl">
+    <div>
+      <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-[#2DD4BF] bg-[#0D9488]/15 border border-[#0D9488]/40 px-3 py-1 rounded-md mb-3">
+        EMPRESAS NUEVA LAS CONDES · LEY 16.744 Y ESG (B2B)
+      </span>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-3 leading-snug">
+        ¿Tu empresa opera en el eje Rosario Norte, Presidente Riesco o Cerro El Plomo?
+      </h3>
+      <p class="text-sm text-gray-300 leading-relaxed mb-4">
+        Instalar un bicicletero en el subterráneo sin entrenar a tu equipo deja abierto el riesgo operacional de accidentes de trayecto bajo la <strong class="text-white">Ley 16.744</strong> justamente en el último kilómetro corporativo.
+      </p>
+      <ul class="space-y-2 text-xs sm:text-sm text-gray-300 mb-6">
+        <li class="flex items-start gap-2">
+          <span class="text-[#2DD4BF] font-bold">1.</span>
+          <span>Auditoría forense de rutas de acercamiento y protocolos preventivos Ley 16.744 para colaboradores.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#2DD4BF] font-bold">2.</span>
+          <span>Medición auditable de emisiones Alcance 3 (GHG Protocol y NCG 461 CMF) en edificios Clase A LEED.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-[#2DD4BF] font-bold">3.</span>
+          <span>Ingeniería EPCM de cicloestacionamientos seguros, camarines y clínicas mecánicas in-situ.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="space-y-3">
+      <a
+        href="/corporativo/"
+        data-ga-outbound="cta-b2b-corporativo-afu"
+        data-ga-vertical="B2B"
+        class="block w-full text-center py-3.5 px-5 rounded-xl bg-[#0D9488] hover:bg-teal-500 text-white font-extrabold text-sm transition-colors shadow-lg"
+      >
+        Solicitar Auditoría Forense B2B y Programa ESG &rarr;
+      </a>
+      <p class="text-[11px] text-gray-400 text-center font-mono">
+        Amukan Ride SpA · Av. Pdte. Kennedy 7440, Of. 701, Vitacura
+      </p>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('form[data-afu-brevo-form]').forEach((form) => {
+      if (form.dataset.bound === '1') return;
+      form.dataset.bound = '1';
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        const msg = form.querySelector('[data-afu-msg]');
+        const routeId = form.getAttribute('data-route-id') || 'AFU-04';
+        if (btn) btn.disabled = true;
+        try {
+          const actionUrl = form.action.includes('?isAjax=1') ? form.action : `${form.action}?isAjax=1`;
+          await fetch(actionUrl, {
+            method: 'POST',
+            body: new FormData(form),
+            mode: 'no-cors'
+          });
+          if (typeof window.trackAmukanConversion === 'function') {
+            window.trackAmukanConversion('guia-cero-friccion', 'B2C', { route_id: routeId });
+          }
+          form.reset();
+          if (msg) {
+            msg.textContent = 'Listo. Revisa tu bandeja de entrada para descargar La Guía Cero Fricción.';
+            msg.className = 'text-xs font-semibold text-[#2DD4BF] block mt-1';
+          }
+        } catch (_e) {
+          if (msg) {
+            msg.textContent = 'No se pudo procesar el envío. Intenta nuevamente en unos segundos.';
+            msg.className = 'text-xs font-semibold text-red-400 block mt-1';
+          }
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      });
+    });
+  })();
+</script>

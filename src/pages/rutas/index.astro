@@ -2,67 +2,158 @@
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+import { AfuCatalogExplorer } from '../../components/rutas/AfuCatalogExplorer.jsx';
 
-// Obtenemos todas las rutas desde la carpeta content/rutas
-const rutas = await getCollection('rutas');
+const allRutas = await getCollection('rutas');
+const afuRutas = allRutas.filter((r) => Boolean(r.data.afuCode));
+const sportRutas = allRutas.filter((r) => !r.data.afuCode);
 ---
 
 <Layout
-  title="Rutas en Bicicleta en Santiago con GPX | Amukan Ride"
-  description="Catálogo de rutas verificadas en bicicleta en Santiago y Región Metropolitana con track GPX, distancia, altimetría, pendientes y análisis mecánico."
+  title="Rutas en Bicicleta en Santiago con GPX y Serie AFU | Amukan Ride"
+  description="Catálogo de rutas verificadas en bicicleta en Santiago: corredores ejecutivos a Nueva Las Condes y Sanhattan (Serie AFU con GPX) y cuestas de ruta en la RM."
 >
-  <div class="max-w-6xl mx-auto py-20 px-4">
-    <header class="text-center mb-16">
-      <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight">Catálogo de Rutas</h1>
+  <div class="max-w-6xl mx-auto py-16 md:py-20 px-4">
+    <header class="text-center mb-14">
+      <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-yellow-500 bg-yellow-500/10 border border-yellow-500/20 px-4 py-1 rounded-full mb-4">
+        Tracks GPX Verificados en Terreno
+      </span>
+      <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight mb-4">Catálogo de Rutas</h1>
+      <p class="text-lg text-gray-400 max-w-3xl mx-auto">
+        Corredores ejecutivos casa-oficina hacia edificios Clase A en Santiago Oriente (Serie AFU) y puertos clásicos de ruta en la Región Metropolitana auditados con criterio de ingeniería.
+      </p>
     </header>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      {rutas.map((ruta) => {
-        // Limpiamos el ID para generar una URL limpia
-        const cleanSlug = ruta.id.replace(/\/?index(\.mdx?)?$/, '').replace(/\.mdx?$/, '');
-        
-        return (
-        <a href={`/rutas/${cleanSlug}/`} class="bg-gray-800 border border-gray-700 hover:border-yellow-500 transition-colors rounded-2xl overflow-hidden block group flex flex-col h-full">
-          
-          {/* Lógica de Miniatura priorizando YouTube */}
-          {ruta.data.youtubeId ? (
-            <div class="aspect-video relative overflow-hidden bg-gray-900">
-               <img 
-                  src={`https://img.youtube.com/vi/${ruta.data.youtubeId}/maxresdefault.jpg`} 
-                  alt={`Video de ${ruta.data.title}`} 
-                  class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
-                  onError="this.src=`https://img.youtube.com/vi/${ruta.data.youtubeId}/hqdefault.jpg`"
-                />
-                <div class="absolute inset-0 flex items-center justify-center opacity-80 group-hover:opacity-100 transition-opacity">
-                    <div class="bg-yellow-500 text-gray-900 rounded-full p-3 shadow-lg">
-                        <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                    </div>
-                </div>
-            </div>
-          ) : ruta.data.coverImage ? (
-            <div class="aspect-video relative overflow-hidden bg-gray-900">
-              <Image 
-                src={ruta.data.coverImage} 
-                alt={ruta.data.title} 
-                class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" 
-              />
-            </div>
-          ) : (
-            <div class="aspect-video bg-gray-900 flex items-center justify-center text-gray-600">
-              Sin imagen de portada
-            </div>
-          )}
-
-          <div class="p-6 flex flex-col flex-grow">
-            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-yellow-500 transition-colors">{ruta.data.title}</h3>
-            {ruta.data.description && <p class="text-sm text-gray-400 mb-4 flex-grow">{ruta.data.description}</p>}
-            <div class="flex gap-2 text-xs font-medium mt-auto pt-4 border-t border-gray-700/50">
-              {ruta.data.distance && <span class="px-2 py-1 bg-gray-900 text-gray-300 rounded border border-gray-700">↔ {ruta.data.distance}</span>}
-              {ruta.data.difficulty && <span class="px-2 py-1 bg-yellow-500/10 text-yellow-500 rounded border border-yellow-500/20">{ruta.data.difficulty}</span>}
-            </div>
+    {/* SECCION 1: Commuting Corporativo - Serie AFU */}
+    {afuRutas.length > 0 && (
+      <section class="mb-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 pb-3 border-b border-gray-800">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#2DD4BF] block mb-1">
+              NUEVA LÍNEA ESTRATÉGICA · MOVILIDAD EJECUTIVA Y LEY 16.744
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">
+              Commuting Corporativo · Serie AFU
+            </h2>
           </div>
-        </a>
-      )})}
-    </div>
+          <a href="/corporativo/" class="text-xs font-bold text-[#2DD4BF] hover:underline">
+            Ver programas para empresas B2B &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {afuRutas.map((ruta) => {
+            const cleanSlug = ruta.id.replace(/\/?index(\.mdx?)?$/, '').replace(/\.mdx?$/, '');
+            return (
+              <a
+                href={`/rutas/${cleanSlug}/`}
+                class="bg-gray-800/90 border-2 border-[#0D9488]/70 hover:border-[#EAB308] transition-colors rounded-2xl overflow-hidden group flex flex-col h-full shadow-xl"
+              >
+                {ruta.data.coverImage && (
+                  <div class="aspect-video relative overflow-hidden bg-gray-900">
+                    <Image
+                      src={ruta.data.coverImage}
+                      alt={ruta.data.title}
+                      class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span class="absolute top-3 left-3 font-mono text-xs font-black px-3 py-1 rounded-md bg-gray-950/90 text-[#2DD4BF] border border-[#0D9488]/60">
+                      {ruta.data.category ?? 'Commuting Corporativo · Serie AFU'}
+                    </span>
+                  </div>
+                )}
+
+                <div class="p-6 flex flex-col flex-grow">
+                  <h3 class="text-xl sm:text-2xl font-bold text-white mb-2 group-hover:text-yellow-500 transition-colors">
+                    {ruta.data.title}
+                  </h3>
+                  <p class="text-sm text-gray-300 mb-5 flex-grow leading-relaxed">
+                    {ruta.data.cardSummary ?? ruta.data.description}
+                  </p>
+                  <div class="flex flex-wrap gap-2 font-mono text-xs font-bold mt-auto pt-4 border-t border-gray-700/70">
+                    {ruta.data.distance && (
+                      <span class="px-2.5 py-1 bg-gray-900 text-white rounded border border-gray-700">
+                        {ruta.data.distance}
+                      </span>
+                    )}
+                    {ruta.data.travelTime && (
+                      <span class="px-2.5 py-1 bg-[#0D9488]/15 text-[#2DD4BF] rounded border border-[#0D9488]/40">
+                        {ruta.data.travelTime}
+                      </span>
+                    )}
+                    {ruta.data.frictionLevel && (
+                      <span class="px-2.5 py-1 bg-yellow-500/10 text-yellow-400 rounded border border-yellow-500/30">
+                        {ruta.data.frictionLevel}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
+    {/* SECCION 2: Rutas Deportivas y Cuestas Clasicas */}
+    <section>
+      <div class="mb-6 pb-3 border-b border-gray-800">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-yellow-500 block mb-1">
+          FONDO Y ALTIMETRÍA · REGIÓN METROPOLITANA
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">
+          Cuestas Clásicas y Ciclismo de Ruta
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {sportRutas.map((ruta) => {
+          const cleanSlug = ruta.id.replace(/\/?index(\.mdx?)?$/, '').replace(/\.mdx?$/, '');
+
+          return (
+            <a href={`/rutas/${cleanSlug}/`} class="bg-gray-800 border border-gray-700 hover:border-yellow-500 transition-colors rounded-2xl overflow-hidden block group flex flex-col h-full">
+              {ruta.data.youtubeId ? (
+                <div class="aspect-video relative overflow-hidden bg-gray-900">
+                  <img
+                    src={`https://img.youtube.com/vi/${ruta.data.youtubeId}/maxresdefault.jpg`}
+                    alt={`Video de ${ruta.data.title}`}
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                    onerror={`this.src='https://img.youtube.com/vi/${ruta.data.youtubeId}/hqdefault.jpg'`}
+                  />
+                  <div class="absolute inset-0 flex items-center justify-center opacity-80 group-hover:opacity-100 transition-opacity">
+                    <div class="bg-yellow-500 text-gray-900 rounded-full p-3 shadow-lg">
+                      <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                  </div>
+                </div>
+              ) : ruta.data.coverImage ? (
+                <div class="aspect-video relative overflow-hidden bg-gray-900">
+                  <Image
+                    src={ruta.data.coverImage}
+                    alt={ruta.data.title}
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+              ) : (
+                <div class="aspect-video bg-gray-900 flex items-center justify-center text-gray-600">
+                  Sin imagen de portada
+                </div>
+              )}
+
+              <div class="p-6 flex flex-col flex-grow">
+                <h3 class="text-xl font-bold text-white mb-2 group-hover:text-yellow-500 transition-colors">{ruta.data.title}</h3>
+                {ruta.data.description && <p class="text-sm text-gray-400 mb-4 flex-grow">{ruta.data.description}</p>}
+                <div class="flex gap-2 text-xs font-medium mt-auto pt-4 border-t border-gray-700/50">
+                  {ruta.data.distance && <span class="px-2 py-1 bg-gray-900 text-gray-300 rounded border border-gray-700">{ruta.data.distance}</span>}
+                  {ruta.data.difficulty && <span class="px-2 py-1 bg-yellow-500/10 text-yellow-500 rounded border border-yellow-500/20">{ruta.data.difficulty}</span>}
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    {/* SECCION 3: Matriz Interactiva Escalable de los 12 Corredores AFU */}
+    <AfuCatalogExplorer client:visible />
   </div>
 </Layout>

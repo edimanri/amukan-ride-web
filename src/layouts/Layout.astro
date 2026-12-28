@@ -170,12 +170,23 @@ const globalGraph = {
         if (typeof window.gtag !== 'function' || !ev.target || !ev.target.closest) return;
         var dl = ev.target.closest('[data-ga-download]');
         if (dl) {
+          var routeId = dl.getAttribute('data-route-id') || '';
+          var hrefVal = dl.getAttribute('href') || '';
           window.gtag('event', 'file_download', {
             resource_slug: dl.getAttribute('data-ga-download'),
             business_vertical: dl.getAttribute('data-ga-vertical') || 'B2C',
-            file_name: dl.getAttribute('href') || '',
+            file_name: hrefVal,
+            route_id: routeId || undefined,
             page_path: window.location.pathname
           });
+          if (routeId || /\.gpx$/i.test(hrefVal)) {
+            window.gtag('event', 'gpx_download', {
+              route_id: routeId || dl.getAttribute('data-ga-download') || 'GPX',
+              file_name: hrefVal,
+              business_vertical: dl.getAttribute('data-ga-vertical') || 'B2C',
+              page_path: window.location.pathname
+            });
+          }
         }
         var ob = ev.target.closest('[data-ga-outbound]');
         if (ob) {

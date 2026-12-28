@@ -4,6 +4,8 @@
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/rutas/mallarauco", "destination": "/rutas/cuesta-mallarauco-2-caras/", "permanent": true },
-    { "source": "/rutas/mallarauco/", "destination": "/rutas/cuesta-mallarauco-2-caras/", "permanent": true }
+    { "source": "/rutas/mallarauco/", "destination": "/rutas/cuesta-mallarauco-2-caras/", "permanent": true },
+    { "source": "/rutas/afu-04", "destination": "/rutas/afu-04-san-damian-nueva-las-condes/", "permanent": true },
+    { "source": "/rutas/afu-04/", "destination": "/rutas/afu-04-san-damian-nueva-las-condes/", "permanent": true }
   ]
 }
