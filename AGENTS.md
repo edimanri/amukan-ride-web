@@ -8,6 +8,7 @@
 
 ## 2. Estándar Editorial y Captura de Newsletter Estilo Substack (Obligatorio en todo Post)
 - **Voz:** Edison Manríquez (Ingeniero Civil Mecánico, fundador de Amukan Ride). Tono directo, pragmático, datos verificables y **cero emojis** en títulos o cuerpo.
+- **Prohibición estricta del guion largo (`—`):** Nunca usar la raya o guion largo `"—"` en artículos del blog, títulos, metadatos ni componentes web (se asocia a redacción artificial con IA). Usar siempre guion corto `"-"`, dos puntos, comas o paréntesis según corresponda.
 - **Doble captura de Newsletter Brevo (`Newsletter Blog ciclismourbano.cl`):**
   1. **Tras el primer párrafo gancho (`variant="inline"`):**
      - En artículos `.mdx`, importar `NewsletterSubstack` desde `../../../components/NewsletterSubstack.astro` e insertar `<NewsletterSubstack variant="inline" slug="<slug-del-post>" />` inmediatamente después del primer párrafo de enganche.

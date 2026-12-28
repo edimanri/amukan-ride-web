@@ -268,7 +268,7 @@ export function ExploradorComunaRM() {
             onClick={() =>
               setModalImg({
                 url: c.mapaUrl,
-                title: `Plano de Huella Vial — Comuna de ${c.comuna}`
+                title: `Plano de Huella Vial - Comuna de ${c.comuna}`
               })
             }
             className="px-4 py-2.5 bg-[#0D9488] hover:bg-teal-500 text-white font-bold rounded-xl text-xs sm:text-sm transition-colors"
@@ -280,7 +280,7 @@ export function ExploradorComunaRM() {
             onClick={() =>
               setModalImg({
                 url: c.geoaiUrl,
-                title: `Auditoría Satelital YOLO11m-OBB — Comuna de ${c.comuna}`
+                title: `Auditoría Satelital YOLO11m-OBB - Comuna de ${c.comuna}`
               })
             }
             className="px-4 py-2.5 bg-gray-800 hover:bg-gray-700 text-[#EAB308] border border-[#EAB308]/50 font-bold rounded-xl text-xs sm:text-sm transition-colors"
@@ -357,7 +357,7 @@ const EVIDENCE_TABS = [
   {
     id: 'geoai',
     label: '1. Visión Satelital IA',
-    title: 'Figura 1 — Detección aérea orientada YOLO11m-OBB (Zoom 20, 0,125 m/px) en Maipú',
+    title: 'Figura 1 - Detección aérea orientada YOLO11m-OBB (Zoom 20, 0,125 m/px) en Maipú',
     caption:
       'Muestra de 4 estratos viales auditados en Maipú: subcentro comercial tarifado, equipamiento escolar/salud, pasajes residenciales densos y borde urbano, descontando obstrucción de copa arbórea. Fuente: Levantamiento propio GeoAI EPSG:32719 (2026).',
     url: '/estudios/estacionamientos-rm-2026/figuras/fig0-deteccion-satelital-yolo11-maipu.webp'
@@ -365,7 +365,7 @@ const EVIDENCE_TABS = [
   {
     id: 'escala',
     label: '2. 103 Estadios Nacionales',
-    title: 'Figura 2 — Escala física del automóvil detenido: 4 comunas completas tapizadas',
+    title: 'Figura 2 - Escala física del automóvil detenido: 4 comunas completas tapizadas',
     caption:
       'La huella funcional del parque automotriz de la RM (6.591,5 ha) equivale a 103 Estadios Nacionales o al 98,1% de Santiago, Providencia, Ñuñoa y Macul combinadas. En rojo: las 333,9 ha de estacionamiento informal prohibido en calle (50,8% del total en vía pública). Fuente: Elaboración propia sobre INE 2025 / GeoAI 2026.',
     url: '/estudios/estacionamientos-rm-2026/figuras/fig2-escala-fisica-103-estadios.webp'
@@ -373,7 +373,7 @@ const EVIDENCE_TABS = [
   {
     id: 'mapa52',
     label: '3. Mapa 52 Comunas',
-    title: 'Figura 3 — Cartografía metropolitana tripartita: Capital activo, subsidio vial y alerta roja informal',
+    title: 'Figura 3 - Cartografía metropolitana tripartita: Capital activo, subsidio vial y alerta roja informal',
     caption:
       'Distribución comunal de los US$ 38.907 millones en patrimonio inmovilizado, los US$ 428,8 millones anuales de subsidio en calzada sin cobro y las 275.919 unidades estacionadas fuera de norma. Fuente: Consolidación Ejecutiva CAPEX-OPEX 52 Comunas RM (corte 20-12-2026).',
     url: '/estudios/estacionamientos-rm-2026/figuras/fig1-mapa-tripartito-52-comunas.webp'
@@ -381,7 +381,7 @@ const EVIDENCE_TABS = [
   {
     id: 'subsidio',
     label: '4. Subsidio 7,18 a 1',
-    title: 'Figura 4 — Tasación forense de 4 arquetipos reales y asimetría fiscal en Bien Nacional de Uso Público',
+    title: 'Figura 4 - Tasación forense de 4 arquetipos reales y asimetría fiscal en Bien Nacional de Uso Público',
     caption:
       'Contraste entre costo físico real de excavación o suelo, precio de cierre CBRS y avalúo SII (izquierda), junto a la brecha de 7,18 a 1 entre subsidio anual gratuito/ilegal en calzada y recaudación municipal por parquímetros (derecha). Fuente: Motor Financiero CAPEX-OPEX RM (UF $41.590,13).',
     url: '/estudios/estacionamientos-rm-2026/figuras/fig3-tasaciones-y-subsidio-vial.webp'
@@ -614,7 +614,7 @@ export function GavetaDatosAbiertos() {
         Descarga el estudio ejecutivo y la base de datos de las 52 comunas
       </h3>
       <p className="text-sm text-gray-300 mb-6 leading-relaxed">
-        Repositorio abierto para periodistas, equipos municipales, investigadores y lectores que deseen auditar las fuentes primarias (INE 2024–2025, Censo 2024, SII F2890/CBRS, 1.251 registros inmobiliarios/tarifarios y detección aérea YOLO11m-OBB).
+        Repositorio abierto para periodistas, equipos municipales, investigadores y lectores que deseen auditar las fuentes primarias (INE 2024-2025, Censo 2024, SII F2890/CBRS, 1.251 registros inmobiliarios/tarifarios y detección aérea YOLO11m-OBB).
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
