@@ -2,6 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true }
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/rutas/mallarauco", "destination": "/rutas/cuesta-mallarauco-2-caras/", "permanent": true },
+    { "source": "/rutas/mallarauco/", "destination": "/rutas/cuesta-mallarauco-2-caras/", "permanent": true }
   ]
 }

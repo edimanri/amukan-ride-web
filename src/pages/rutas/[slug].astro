@@ -92,7 +92,7 @@ const rutaSchema = [
     <div class="max-w-4xl mx-auto flex gap-2 py-3 min-w-max">
       <a href="#info" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 text-gray-300 font-medium rounded-lg transition-colors text-sm">Información Básica</a>
       <a href="#descripcion" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 text-gray-300 font-medium rounded-lg transition-colors text-sm">Descripción</a>
-      {(ruta.data.mapIframe || ruta.data.stravaLink) && <a href="#mapa" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 text-gray-300 font-medium rounded-lg transition-colors text-sm">Tracks y Mapa</a>}
+      {ruta.data.mapIframe && <a href="#mapa" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 text-gray-300 font-medium rounded-lg transition-colors text-sm">Tracks y Mapa</a>}
       {ruta.data.youtubeId && <a href="#videos" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 text-gray-300 font-medium rounded-lg transition-colors text-sm">Videos</a>}
     </div>
   </nav>
