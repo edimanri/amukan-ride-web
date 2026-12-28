@@ -1,0 +1,1082 @@
+{
+  "brands": [
+    {
+      "marca": "Argon 18",
+      "pais": "Canadá",
+      "holding": "Independiente",
+      "fabricasOem": [
+        "Tien Hsin Industries (Taiwán)"
+      ]
+    },
+    {
+      "marca": "Basso",
+      "pais": "Italia",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "BH",
+      "pais": "España",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Bianchi",
+      "pais": "Italia",
+      "holding": "Cycleurope AB",
+      "fabricasOem": [
+        "Taioku Manufacturing (China)",
+        "Fritz Jou (Taiwán)"
+      ]
+    },
+    {
+      "marca": "BMC",
+      "pais": "Suiza",
+      "holding": "Independiente",
+      "fabricasOem": [
+        "Fairly Bike Mfg. (Taiwán)",
+        "Sanfa Bicycle / Ming Cycle (Taiwán)",
+        "Ta Jong / Ideal Bike (Taiwán)"
+      ]
+    },
+    {
+      "marca": "Brompton",
+      "pais": "Reino Unido",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Cannondale",
+      "pais": "EE.UU.",
+      "holding": "PON Holdings",
+      "fabricasOem": [
+        "Fritz Jou (Taiwán)",
+        "Tien Hsin Industries (Taiwán)",
+        "Yong Qi Bicycles (China)"
+      ]
+    },
+    {
+      "marca": "Canyon",
+      "pais": "Alemania",
+      "holding": "Independiente",
+      "fabricasOem": [
+        "A&J (Vietnam)",
+        "Fritz Jou (Taiwán)",
+        "Karon Inc (Taiwán)",
+        "Quest Composite (China)"
+      ]
+    },
+    {
+      "marca": "Cervélo",
+      "pais": "Canadá",
+      "holding": "PON Holdings",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Cinelli",
+      "pais": "Italia",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Colnago",
+      "pais": "Italia",
+      "holding": "Independiente",
+      "fabricasOem": [
+        "Giant Manufacturing (Taiwán / China)"
+      ]
+    },
+    {
+      "marca": "Commencal",
+      "pais": "Andorra/Francia",
+      "holding": "Independiente",
+      "fabricasOem": [
+        "Sanfa Bicycle / Ming Cycle (Taiwán)"
+      ]
+    },
+    {
+      "marca": "Cube",
+      "pais": "Alemania",
+      "holding": "Independiente",
+      "fabricasOem": [
+        "Speedtech Industries (Camboya)"
+      ]
+    },
+    {
+      "marca": "De Rosa",
+      "pais": "Italia",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Devinci",
+      "pais": "Canadá",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Diamondback",
+      "pais": "EE.UU.",
+      "holding": "Alta Cycling Group",
+      "fabricasOem": [
+        "Fritz Jou (Taiwán)",
+        "Kinesis Industry (Taiwán / China)"
+      ]
+    },
+    {
+      "marca": "Electra",
+      "pais": "EE.UU.",
+      "holding": "Trek Bicycle Corporation",
+      "fabricasOem": [
+        "Taioku Manufacturing (China)"
+      ]
+    },
+    {
+      "marca": "Factor",
+      "pais": "Reino Unido",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Felt",
+      "pais": "EE.UU.",
+      "holding": "Pierer Mobility Group (Recientemente independizada)",
+      "fabricasOem": [
+        "A&J (Vietnam)",
+        "Fairly Bike Mfg. (Taiwán)"
+      ]
+    },
+    {
+      "marca": "Focus",
+      "pais": "Alemania",
+      "holding": "PON Holdings",
+      "fabricasOem": [
+        "Sanfa Bicycle / Ming Cycle (Taiwán)"
+      ]
+    },
+    {
+      "marca": "Fuji",
+      "pais": "EE.UU. / Japón",
+      "holding": "Advanced Sports International",
+      "fabricasOem": [
+        "Tianjin Fuji-ta (China)",
+        "Ta Jong / Ideal Bike (Taiwán)"
+      ]
+    },
+    {
+      "marca": "Gazelle",
+      "pais": "Países Bajos",
+      "holding": "PON Holdings",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Ghost",
+      "pais": "Alemania",
+      "holding": "Accell Group",
+      "fabricasOem": []
+    },
+    {
+      "marca": "GT",
+      "pais": "EE.UU.",
+      "holding": "PON Holdings",
+      "fabricasOem": [
+        "Fritz Jou (Taiwán)",
+        "Yong Qi Bicycles (China)",
+        "Kinesis Industry (Taiwán / China)"
+      ]
+    },
+    {
+      "marca": "Haibike",
+      "pais": "Alemania",
+      "holding": "Accell Group",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Haro",
+      "pais": "EE.UU.",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Ibis",
+      "pais": "EE.UU.",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Intense",
+      "pais": "EE.UU.",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Jamis",
+      "pais": "EE.UU.",
+      "holding": "Independiente",
+      "fabricasOem": [
+        "Sanfa Bicycle / Ming Cycle (Taiwán)",
+        "Ta Jong / Ideal Bike (Taiwán)"
+      ]
+    },
+    {
+      "marca": "Kestrel",
+      "pais": "EE.UU.",
+      "holding": "Advanced Sports International",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Kona",
+      "pais": "EE.UU. / Canadá",
+      "holding": "Independiente",
+      "fabricasOem": [
+        "A&J (Vietnam)",
+        "Fairly Bike Mfg. (Taiwán)"
+      ]
+    },
+    {
+      "marca": "KTM",
+      "pais": "Austria",
+      "holding": "Independiente (KTM Fahrrad GmbH)",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Lapierre",
+      "pais": "Francia",
+      "holding": "Accell Group",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Look",
+      "pais": "Francia",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Marca",
+      "pais": "País",
+      "holding": "Holding",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Marin",
+      "pais": "EE.UU.",
+      "holding": "Independiente",
+      "fabricasOem": [
+        "Fairly Bike Mfg. (Taiwán)"
+      ]
+    },
+    {
+      "marca": "Mondraker",
+      "pais": "España",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Mongoose",
+      "pais": "EE.UU.",
+      "holding": "PON Holdings",
+      "fabricasOem": [
+        "Tianjin Fuji-ta (China)",
+        "Sanfa Bicycle / Ming Cycle (Taiwán)"
+      ]
+    },
+    {
+      "marca": "Nukeproof",
+      "pais": "Reino Unido",
+      "holding": "Frasers Group",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Orbea",
+      "pais": "España",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Pinarello",
+      "pais": "Italia",
+      "holding": "Independiente",
+      "fabricasOem": [
+        "Fritz Jou (Taiwán)",
+        "Carbotec Industrial (Taiwán)"
+      ]
+    },
+    {
+      "marca": "Pivot",
+      "pais": "EE.UU.",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Raleigh",
+      "pais": "Reino Unido",
+      "holding": "Accell Group",
+      "fabricasOem": [
+        "Kinesis Industry (Taiwán / China)"
+      ]
+    },
+    {
+      "marca": "Ridley",
+      "pais": "Bélgica",
+      "holding": "N.V. Race Productions",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Rocky Mountain",
+      "pais": "Canadá",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Salsa",
+      "pais": "EE.UU.",
+      "holding": "Quality Bicycle Products (QBP)",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Santa Cruz",
+      "pais": "EE.UU.",
+      "holding": "PON Holdings",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Schwinn",
+      "pais": "EE.UU.",
+      "holding": "PON Holdings",
+      "fabricasOem": [
+        "Tianjin Fuji-ta (China)"
+      ]
+    },
+    {
+      "marca": "Scott",
+      "pais": "Suiza",
+      "holding": "Youngone Corporation",
+      "fabricasOem": [
+        "A&J (Vietnam)",
+        "Giant Manufacturing (Taiwán / China)"
+      ]
+    },
+    {
+      "marca": "SE Bikes",
+      "pais": "EE.UU.",
+      "holding": "Advanced Sports International",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Specialized",
+      "pais": "EE.UU.",
+      "holding": "Independiente (Merida Industry Co. posee el 49%)",
+      "fabricasOem": [
+        "Speedtech Industries (Camboya)",
+        "Quest Composite (China)",
+        "Merida Industry Co. (Taiwán / China)"
+      ]
+    },
+    {
+      "marca": "Stevens",
+      "pais": "Alemania",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Surly",
+      "pais": "EE.UU.",
+      "holding": "Quality Bicycle Products (QBP)",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Time",
+      "pais": "Francia",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Transition",
+      "pais": "EE.UU.",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Trek",
+      "pais": "EE.UU.",
+      "holding": "Trek Bicycle Corporation",
+      "fabricasOem": [
+        "Quest Composite (China)",
+        "Giant Manufacturing (Taiwán / China)",
+        "Kinesis Industry (Taiwán / China)"
+      ]
+    },
+    {
+      "marca": "Wilier Triestina",
+      "pais": "Italia",
+      "holding": "Independiente",
+      "fabricasOem": []
+    },
+    {
+      "marca": "Yeti",
+      "pais": "EE.UU.",
+      "holding": "Independiente",
+      "fabricasOem": []
+    }
+  ],
+  "factories": [
+    {
+      "fabrica": "Speedtech Industries",
+      "pais": "Camboya",
+      "marcas": [
+        "Specialized",
+        "Cube"
+      ],
+      "nota": "Eluden aranceles antidumping de EE.UU./UE. El cuadro base llega de Camboya, pero se pinta y ajusta en Baviera (Cube) para vender la ilusión de ingeniería alemana."
+    },
+    {
+      "fabrica": "A&J",
+      "pais": "Vietnam",
+      "marcas": [
+        "Scott",
+        "Kona",
+        "Felt",
+        "Canyon"
+      ],
+      "nota": "Aprovechan mano de obra barata. Scott vende prestigio suizo, pero sus líneas de producción dependen del sudeste asiático y de capitales coreanos."
+    },
+    {
+      "fabrica": "Taioku Manufacturing",
+      "pais": "China",
+      "marcas": [
+        "Electra",
+        "Bianchi"
+      ],
+      "nota": "El icónico \"Celeste Bianchi\" asociado al diseño italiano en Milán, es soldado y moldeado en líneas de alto volumen chinas."
+    },
+    {
+      "fabrica": "Fritz Jou",
+      "pais": "Taiwán",
+      "marcas": [
+        "Cannondale",
+        "GT",
+        "Canyon",
+        "Diamondback",
+        "Bianchi",
+        "Pinarello"
+      ],
+      "nota": "Fábrica de élite. Pinarello diseña en Treviso (Italia), pero delega la laminación y horneado del carbono de gran parte de su catálogo a Fritz Jou."
+    },
+    {
+      "fabrica": "Tien Hsin Industries",
+      "pais": "Taiwán",
+      "marcas": [
+        "Cannondale",
+        "Argon 18"
+      ],
+      "nota": "Cannondale exprime su historia de \"Made in Bedford, USA\", pero hace años que sus cuadros nacen en Taiwán."
+    },
+    {
+      "fabrica": "Yong Qi Bicycles",
+      "pais": "China",
+      "marcas": [
+        "Cannondale",
+        "GT"
+      ],
+      "nota": "La línea masiva y de gama de entrada del conglomerado PON Holdings, enfocada puramente en reducir costos."
+    },
+    {
+      "fabrica": "Karon Inc",
+      "pais": "Taiwán",
+      "marcas": [
+        "Canyon"
+      ],
+      "nota": "Canyon mantiene el ensamblaje final en Alemania para justificar su reputación europea, pero los moldes base están en Taiwán."
+    },
+    {
+      "fabrica": "Fairly Bike Mfg.",
+      "pais": "Taiwán",
+      "marcas": [
+        "Marin",
+        "Kona",
+        "Felt",
+        "BMC"
+      ],
+      "nota": "Venden el estilo de vida del Mountain Bike californiano o canadiense, produciendo lejos de los senderos occidentales."
+    },
+    {
+      "fabrica": "Tianjin Fuji-ta",
+      "pais": "China",
+      "marcas": [
+        "Mongoose",
+        "Schwinn",
+        "Fuji"
+      ],
+      "nota": "Produce millones de unidades genéricas. El nombre histórico de Schwinn (EE.UU.) es hoy solo una pegatina en un cuadro chino de bajo costo."
+    },
+    {
+      "fabrica": "Sanfa Bicycle / Ming Cycle",
+      "pais": "Taiwán",
+      "marcas": [
+        "Commencal",
+        "Focus",
+        "Mongoose",
+        "Jamis",
+        "BMC"
+      ],
+      "nota": "Commencal es andorrana/francesa, pero Sanfa suelda sus robustos cuadros de descenso en Asia."
+    },
+    {
+      "fabrica": "Ta Jong / Ideal Bike",
+      "pais": "Taiwán",
+      "marcas": [
+        "Jamis",
+        "Fuji",
+        "BMC"
+      ],
+      "nota": "BMC cobra precios de lujo suizo apelando al \"Swiss Engineered\", pero delega el volumen fuerte a Ideal Bike en Taiwán."
+    },
+    {
+      "fabrica": "Quest Composite",
+      "pais": "China",
+      "marcas": [
+        "Trek",
+        "Canyon",
+        "Specialized"
+      ],
+      "nota": "Maestros del carbono. Las marcas occidentales presumen de carbonos \"FACT\" o \"OCLV\", pero es Quest quien domina el layup manual avanzado."
+    },
+    {
+      "fabrica": "Giant Manufacturing",
+      "pais": "Taiwán / China",
+      "marcas": [
+        "Trek",
+        "Scott",
+        "Colnago"
+      ],
+      "nota": "El monstruo absoluto. Colnago vende tradición artesanal italiana, pero salvo su modelo tope de gama, el resto de sus modelos derivan de la matricería de Giant."
+    },
+    {
+      "fabrica": "Merida Industry Co.",
+      "pais": "Taiwán / China",
+      "marcas": [
+        "Specialized",
+        "Centurion"
+      ],
+      "nota": "Merida posee el 49% de Specialized. El \"Diseñado en California\" es real, pero la ejecución metalúrgica y de carbono es propiedad intelectual de Merida."
+    },
+    {
+      "fabrica": "Kinesis Industry",
+      "pais": "Taiwán / China",
+      "marcas": [
+        "GT",
+        "Raleigh",
+        "Trek",
+        "Diamondback"
+      ],
+      "nota": "Los reyes de la extrusión y el hidroformado de aluminio. Si tienes una bici occidental de aluminio, probablemente la soldó Kinesis."
+    },
+    {
+      "fabrica": "Carbotec Industrial",
+      "pais": "Taiwán",
+      "marcas": [
+        "Pinarello"
+      ],
+      "nota": "El socio histórico detrás de las bicicletas ganadoras del Tour de Francia. Los cuadros Dogma nacen de sus moldes taiwaneses, no de fábricas italianas."
+    }
+  ],
+  "asiaBrands": [
+    {
+      "marca": "XDS (Xidesheng)",
+      "sede": "Shenzhen, China",
+      "perfil": "Gigante Industrial Propio. Posee uno de los centros de I+D de fibra de carbono y extrusión de aluminio más grandes del mundo.",
+      "realidad": "Es el verdadero titán oculto. Fabrica silenciosamente para marcas occidentales, pero su marca propia XDS inunda el mercado asiático con tecnología idéntica a precios de costo de fábrica."
+    },
+    {
+      "marca": "Winspace",
+      "sede": "Xiamen, China",
+      "perfil": "I+D Independiente (Tier 3). Diseñan sus propias geometrías y controlan su laminado. Pioneros en ruedas con radios de carbono (Lún Hyper).",
+      "realidad": "Orgullo Asiático. No fingen ser europeos. Su relato es: \"Nosotros fabricamos las bicicletas de Occidente; ahora fabricamos las nuestras, y son más rápidas\". Destruyen el mito de que \"chino equivale a mala calidad\"."
+    },
+    {
+      "marca": "Polygon",
+      "sede": "Sidoarjo, Indonesia",
+      "perfil": "Integración Vertical Absoluta. Propiedad de PT Insera Sena. Operan su propia matriz industrial desde la tubería hasta el ensamblaje.",
+      "realidad": "Ingeniería pura sin sobreprecio. Tras décadas como fabricante OEM para Occidente, invirtieron en su marca propia. Entregan montajes de altísima gama acortando la cadena de distribución."
+    },
+    {
+      "marca": "JAVA",
+      "sede": "Shenzhen, China",
+      "perfil": "Producción de Volumen (Tier 2/3). Enfoque masivo en cuadros aerodinámicos y cableado interno utilizando aluminio y carbono estándar",
+      "realidad": "La Ilusión Italiana. Utilizan banderas italianas y nombres europeos en sus cuadros para seducir al consumidor aspiracional. Es manufactura 100% de Shenzhen empaquetada como herencia europea."
+    },
+    {
+      "marca": "SAVA",
+      "sede": "Huizhou, China",
+      "perfil": "Operador Masivo (ODM). Complejo de 130.000 m² con capacidad de 600.000 unidades anuales. Integración de componentes propios.",
+      "realidad": "La Ilusión Alemana. El mismo esquema que JAVA. Usan tipografías y estética germana para validar sus cuadros de carbono T800, aplicando presión masiva de precios en el mercado global."
+    },
+    {
+      "marca": "Twitter",
+      "sede": "Shenzhen, China",
+      "perfil": "D2C y OEM Local. Fábrica de 5.000 m² especializada en cuadros de aluminio 7005 y carbono rígido para distribución directa.",
+      "realidad": "Venta pura por estética. Te venden la visual de una bicicleta de USD 8,000 (cables ocultos, tubos aero) utilizando fibras de módulo inferior para mantener el precio bajo agresivamente."
+    },
+    {
+      "marca": "Trifox",
+      "sede": "Shenzhen, China",
+      "perfil": "Modelo \"Open Mold\" (Tier 1). Carecen de I+D geométrico profundo. Adquieren o desarrollan moldes genéricos masivos para venta online directa.",
+      "realidad": "El supermercado del carbono. Su propuesta de valor es puramente funcional y de precio. Excelente para el mecánico armador, pero sin identidad tecnológica propia."
+    },
+    {
+      "marca": "Bigrock",
+      "sede": "China",
+      "perfil": "Especialistas en CNC y Carbono. Fuerte penetración en el mercado de gravel y MTB, produciendo tanto cuadros como componentes de mecanizado de precisión.",
+      "realidad": "Capitalizan la tendencia del upgrade. En lugar de vender solo bicicletas completas, dominan el mercado de reemplazo de piezas occidentales con componentes estructuralmente equivalentes."
+    },
+    {
+      "marca": "Quickpro / Evolve / Tavelo / Voicevelo",
+      "sede": "Polos industriales de Xiamen y Guangdong",
+      "perfil": "Ensambladores D2C (Tier 1 y 2). Firmas emergentes que seleccionan catálogos \"Open Mold\", personalizan el layup (laminado) superficial y aplican pintura customizada.",
+      "realidad": "La democratización del alto rendimiento. Eliminan el costo de I+D de moldes propios, invirtiendo ese margen en marketing digital y patrocinio de atletas locales o embajadores en redes sociales."
+    }
+  ],
+  "movimientos": [
+    {
+      "anio": "2026 (Ago)",
+      "marca": "Accell Group (Holding)",
+      "vendedor": "KKR -> Acreedores Senior (Feb 2026)",
+      "comprador": "Quiebra Judicial (Ámsterdam)",
+      "nota": "Tras salida de KKR y fallo de venta inicial, quiebra el gigante europeo. Monto: Deuda ~€800M-€1.400M. Estado actual: Desmembrada"
+    },
+    {
+      "anio": "2026 (Sep)",
+      "marca": "Bianchi",
+      "vendedor": "Grimaldi Industri AB (Cycleurope)",
+      "comprador": "Grimaldi Industri AB (Preconcurso Italia)",
+      "nota": "Composizione negoziata en Bérgamo; sobrecapacidad y €51M en stock. Monto: Deuda ~€100M. Estado actual: Grimaldi Industri AB (En negociación)"
+    },
+    {
+      "anio": "2026 (Nov)",
+      "marca": "Haibike",
+      "vendedor": "Accell Group (Quiebra)",
+      "comprador": "Dutech Holdings (Bike Tree GmbH)",
+      "nota": "Grupo industrial de Singapur compra Haibike y Winora desde la quiebra. Estado actual: Dutech Holdings (Singapur)"
+    },
+    {
+      "anio": "2026 (Nov)",
+      "marca": "Ghost",
+      "vendedor": "Accell Group (Quiebra)",
+      "comprador": "Dutech Holdings (Bike Tree GmbH)",
+      "nota": "Rescate de último minuto por Bike Tree GmbH evitando el cierre definitivo. Estado actual: Dutech Holdings (Singapur)"
+    },
+    {
+      "anio": "2026 (Nov)",
+      "marca": "Raleigh",
+      "vendedor": "Accell Group (Quiebra)",
+      "comprador": "Quanta Capital (Rescate propuesto)",
+      "nota": "Propuesta de reestructuración liderada por Mel Sutcliffe (pendiente aprobación judicial). Estado actual: Quanta Capital (Pendiente corte)"
+    },
+    {
+      "anio": "2026 (Nov)",
+      "marca": "Lapierre",
+      "vendedor": "Accell Group (Quiebra)",
+      "comprador": "Quanta Capital (Rescate propuesto)",
+      "nota": "Propuesta de rescate junto a Raleigh con plazo judicial hasta feb 2027. Estado actual: Quanta Capital (Pendiente corte)"
+    },
+    {
+      "anio": "2025 (Feb)",
+      "marca": "Nukeproof",
+      "vendedor": "Frasers Group",
+      "comprador": "Belgian Cycling Factory (N.V. Race Productions)",
+      "nota": "Dueño de Ridley rescata Nukeproof de Frasers Group para relanzarla. Estado actual: Belgian Cycling Factory"
+    },
+    {
+      "anio": "2025 (Ene)",
+      "marca": "GT Bicycles",
+      "vendedor": "PON Holdings (Pon.Bike)",
+      "comprador": "PON Holdings (Pausa / Reestructuración)",
+      "nota": "PON congela lanzamientos nuevos y recorta plantilla de GT por sobrestock. Estado actual: PON Holdings (En pausa)"
+    },
+    {
+      "anio": "2025 (May)",
+      "marca": "Rocky Mountain",
+      "vendedor": "Rocky Mountain (CCAA Quiebra)",
+      "comprador": "Chaos Sports Inc.",
+      "nota": "Tras protección judicial CCAA, 4 inversores canadienses rescatan la marca. Estado actual: Chaos Sports Inc. (Independiente)"
+    },
+    {
+      "anio": "2025 (Dic)",
+      "marca": "Scott",
+      "vendedor": "Youngone (50,01%) / Beat Zaugg",
+      "comprador": "Youngone Corporation (>96%)",
+      "nota": "Tras arbitraje ICC, Youngone destituye y compra el 47% de Beat Zaugg. Estado actual: Youngone Corporation (>96%)"
+    },
+    {
+      "anio": "2024 (Mar)",
+      "marca": "Nukeproof",
+      "vendedor": "WiggleCRC / Signa Sports (Quiebra)",
+      "comprador": "Frasers Group",
+      "nota": "Colapso de Signa Sports; Frasers compra activos intelectuales. Monto: <£10M (activos WiggleCRC). Estado actual: Belgian Cycling Factory"
+    },
+    {
+      "anio": "2024 (May)",
+      "marca": "Kona",
+      "vendedor": "Kent Outdoors",
+      "comprador": "Independiente (Recompra Fundadores)",
+      "nota": "Dan Gerhard y Jake Heilbron rescatan la marca tras crisis post-COVID. Estado actual: Independiente"
+    },
+    {
+      "anio": "2024 (H1)",
+      "marca": "Felt",
+      "vendedor": "Pierer Mobility Group",
+      "comprador": "Independiente (Consorcio F. Burguet)",
+      "nota": "Pierer se deshace de bicis musculares antes de su propia reestructuración. Estado actual: Independiente"
+    },
+    {
+      "anio": "2024 (Oct)",
+      "marca": "Stages Cycling",
+      "vendedor": "Independiente (Quiebra)",
+      "comprador": "Giant Group",
+      "nota": "Giant adquiere activos de ciclismo indoor y potenciómetros. Monto: ~USD 20M. Estado actual: Giant Group"
+    },
+    {
+      "anio": "2023 (Jun)",
+      "marca": "Pinarello",
+      "vendedor": "L Catterton (LVMH)",
+      "comprador": "Family Office (Ivan Glasenberg)",
+      "nota": "Ex-CEO de Glencore adquiere mayoría; Fausto Pinarello sigue en directorio. Monto: ~€200M. Estado actual: Family Office (Ivan Glasenberg)"
+    },
+    {
+      "anio": "2022 (Ene)",
+      "marca": "Cannondale",
+      "vendedor": "Dorel Sports",
+      "comprador": "PON Holdings (Pon.Bike)",
+      "nota": "El golpe maestro: PON se convierte en líder global por facturación. Monto: USD 810M (pack Dorel Sports). Estado actual: PON Holdings (Pon.Bike)"
+    },
+    {
+      "anio": "2022 (Ene)",
+      "marca": "GT Bicycles",
+      "vendedor": "Dorel Sports",
+      "comprador": "PON Holdings (Pon.Bike)",
+      "nota": "Absorbida por PON dentro de Dorel Sports. Monto: Incluido en Dorel Sports. Estado actual: PON Holdings (En pausa 2025)"
+    },
+    {
+      "anio": "2022 (Ene)",
+      "marca": "Schwinn",
+      "vendedor": "Dorel Sports",
+      "comprador": "PON Holdings (Pon.Bike)",
+      "nota": "Volumen masivo estadounidense pasa a manos neerlandesas. Monto: Incluido en Dorel Sports. Estado actual: PON Holdings (Pon.Bike)"
+    },
+    {
+      "anio": "2022 (Ene)",
+      "marca": "Mongoose",
+      "vendedor": "Dorel Sports",
+      "comprador": "PON Holdings (Pon.Bike)",
+      "nota": "Incluida en el paquete masivo de Dorel Sports. Monto: Incluido en Dorel Sports. Estado actual: PON Holdings (Pon.Bike)"
+    },
+    {
+      "anio": "2022 (Ene)",
+      "marca": "Accell Group (Bloque)",
+      "vendedor": "Bolsa (Euronext)",
+      "comprador": "KKR (Private Equity)",
+      "nota": "Compra apalancada en el peak pandémico que detonó su crisis de deuda. Monto: €1.560M. Estado actual: Quiebra (Ago 2026)"
+    },
+    {
+      "anio": "2022 (Ene)",
+      "marca": "Kona",
+      "vendedor": "Fundadores (Independiente)",
+      "comprador": "Kent Outdoors (Seawall Capital)",
+      "nota": "Fondo PE compra Kona en el techo del boom COVID. Estado actual: Independiente (Recompra Fundadores)"
+    },
+    {
+      "anio": "2021 (Feb)",
+      "marca": "Time",
+      "vendedor": "Rossignol Group",
+      "comprador": "Cardinal Cycling Group",
+      "nota": "Rossignol liquida su división bici (SRAM compra pedales; Cardinal los cuadros). Estado actual: Cardinal Cycling Group"
+    },
+    {
+      "anio": "2021 (Nov)",
+      "marca": "Felt",
+      "vendedor": "Rossignol Group",
+      "comprador": "Pierer Mobility Group",
+      "nota": "Gigante austriaco de motos compra Felt para entrar a EE.UU.. Estado actual: Independiente (Consorcio Burguet)"
+    },
+    {
+      "anio": "2021 (Jul)",
+      "marca": "Cinelli",
+      "vendedor": "Gruppo S.p.A. (A. Colombo)",
+      "comprador": "Asobi Ventures",
+      "nota": "Inversor de lujo Victor Luis adquiere mayoría de Cinelli y Columbus. Estado actual: Asobi Ventures"
+    },
+    {
+      "anio": "2020 (May)",
+      "marca": "Colnago",
+      "vendedor": "Ernesto Colnago",
+      "comprador": "Chimera Investments (Abu Dhabi)",
+      "nota": "Fondo soberano/inversión de Abu Dhabi toma control mayoritario. Estado actual: Chimera Investments"
+    },
+    {
+      "anio": "2020 (Dic)",
+      "marca": "Canyon",
+      "vendedor": "TSG Consumer Partners / R. Arnold",
+      "comprador": "Groupe Bruxelles Lambert (GBL)",
+      "nota": "Holding belga GBL compra mayoría en plena ola pandémica. Monto: ~€800M (valoración). Estado actual: Groupe Bruxelles Lambert (GBL)"
+    },
+    {
+      "anio": "2019 (Feb)",
+      "marca": "Fuji",
+      "vendedor": "Advanced Sports (ASE Quiebra)",
+      "comprador": "BikeCo (Tiger Group)",
+      "nota": "Quiebra Chapter 11 de ASE; BikeCo rescata marcas mayoristas. Monto: USD 22M (activos ASE). Estado actual: BikeCo (Tiger Group)"
+    },
+    {
+      "anio": "2019 (Feb)",
+      "marca": "SE Bikes",
+      "vendedor": "Advanced Sports (ASE Quiebra)",
+      "comprador": "BikeCo (Tiger Group)",
+      "nota": "Rescatada tras quiebra de Performance/ASE. Monto: Incluido en activos ASE. Estado actual: BikeCo (Tiger Group)"
+    },
+    {
+      "anio": "2019 (Feb)",
+      "marca": "Kestrel",
+      "vendedor": "Advanced Sports (ASE Quiebra)",
+      "comprador": "BikeCo (Tiger Group)",
+      "nota": "Adquirida por BikeCo; sin catálogo activo hacia 2025. Monto: Incluido en activos ASE. Estado actual: Inactiva / Descontinuada (2025)"
+    },
+    {
+      "anio": "2019 (Ago)",
+      "marca": "Diamondback",
+      "vendedor": "Accell Group (Accell NA)",
+      "comprador": "Alta Cycling Group (Regent, L.P.)",
+      "nota": "Accell vende su división norteamericana al fondo Regent. Estado actual: Alta Cycling Group (Regent, L.P.)"
+    },
+    {
+      "anio": "2019 (Jun)",
+      "marca": "Urban Arrow",
+      "vendedor": "Independiente",
+      "comprador": "PON Holdings (Pon.Bike)",
+      "nota": "PON entra con fuerza al boom europeo de cargo e-bikes. Estado actual: PON Holdings (Pon.Bike)"
+    },
+    {
+      "anio": "2017 (Feb)",
+      "marca": "Felt",
+      "vendedor": "Independiente",
+      "comprador": "Rossignol Group",
+      "nota": "Rossignol suma Felt a su efímera apuesta ciclista. Estado actual: Independiente (Consorcio Burguet)"
+    },
+    {
+      "anio": "2017 (Jun)",
+      "marca": "Eddy Merckx",
+      "vendedor": "Independiente",
+      "comprador": "Belgian Cycling Factory (N.V. Race Productions)",
+      "nota": "Dueño de Ridley consolida la herencia belga. Estado actual: Belgian Cycling Factory"
+    },
+    {
+      "anio": "2016 (Dic)",
+      "marca": "Pinarello",
+      "vendedor": "Familia Pinarello",
+      "comprador": "L Catterton (LVMH)",
+      "nota": "Fondo ligado al lujo (LVMH) adquiere mayoría de Pinarello. Monto: ~€90M. Estado actual: Family Office (Ivan Glasenberg)"
+    },
+    {
+      "anio": "2016 (Abr)",
+      "marca": "Canyon",
+      "vendedor": "Roman Arnold",
+      "comprador": "TSG Consumer Partners (Minoría)",
+      "nota": "Primer ingreso de capital privado para escalar modelo D2C. Estado actual: Groupe Bruxelles Lambert (GBL)"
+    },
+    {
+      "anio": "2016 (Feb)",
+      "marca": "Time",
+      "vendedor": "Independiente",
+      "comprador": "Rossignol Group",
+      "nota": "Grupo francés de esquí intenta crear división ciclista. Estado actual: Cardinal Cycling Group"
+    },
+    {
+      "anio": "2015 (Jul)",
+      "marca": "Santa Cruz",
+      "vendedor": "Independiente",
+      "comprador": "PON Holdings (Pon.Bike)",
+      "nota": "PON captura la joya californiana del MTB premium. Estado actual: PON Holdings (Pon.Bike)"
+    },
+    {
+      "anio": "2015 (Ene)",
+      "marca": "Scott",
+      "vendedor": "Youngone (20%) / Beat Zaugg",
+      "comprador": "Youngone Corporation (50,01%)",
+      "nota": "Youngone toma control mayoritario de la marca suiza. Estado actual: Youngone Corporation (>96%)"
+    },
+    {
+      "anio": "2014 (Ene)",
+      "marca": "Electra",
+      "vendedor": "Independiente",
+      "comprador": "Trek Bicycle Corporation",
+      "nota": "Trek compra líder de bicicletas urbanas/cruiser. Estado actual: Trek Bicycle Corporation"
+    },
+    {
+      "anio": "2014 (Jul)",
+      "marca": "Liv",
+      "vendedor": "Giant Group",
+      "comprador": "Giant Group",
+      "nota": "Giant lanza marca global exclusiva para ciclismo femenino. Estado actual: Giant Group"
+    },
+    {
+      "anio": "2013",
+      "marca": "Scott",
+      "vendedor": "Beat Zaugg (Independiente)",
+      "comprador": "Youngone Corporation (20%)",
+      "nota": "Gigante textil surcoreano entra como socio minoritario en Scott. Estado actual: Youngone Corporation (>96%)"
+    },
+    {
+      "anio": "2013 (Ago)",
+      "marca": "Caloi",
+      "vendedor": "Independiente",
+      "comprador": "Dorel Industries (Dorel Sports)",
+      "nota": "Dorel adquiere planta en Manaos para dominar Sudamérica. Monto: ~USD 45M (70%). Estado actual: PON Holdings (Pon.Bike)"
+    },
+    {
+      "anio": "2012 (Ene)",
+      "marca": "Cervélo",
+      "vendedor": "Independiente",
+      "comprador": "PON Holdings (Pon.Bike)",
+      "nota": "PON adquiere ícono aerodinámico de ruta y triatlón. Estado actual: PON Holdings (Pon.Bike)"
+    },
+    {
+      "anio": "2012 (Feb)",
+      "marca": "Focus",
+      "vendedor": "Derby Cycle",
+      "comprador": "PON Holdings (Pon.Bike)",
+      "nota": "PON absorbe Derby Cycle (Focus y Kalkhoff). Monto: ~€190M (Derby Cycle). Estado actual: PON Holdings (Pon.Bike)"
+    },
+    {
+      "anio": "2012 (Abr)",
+      "marca": "Raleigh",
+      "vendedor": "Raleigh Cycle Ltd",
+      "comprador": "Accell Group",
+      "nota": "Accell suma la icónica marca británica y operaciones en Norteamérica. Monto: ~USD 100M. Estado actual: En rescate (Quanta Capital)"
+    },
+    {
+      "anio": "2012 (Abr)",
+      "marca": "Diamondback",
+      "vendedor": "Raleigh Cycle Ltd",
+      "comprador": "Accell Group",
+      "nota": "Entra a Accell North America junto con Raleigh. Monto: Incluido en Raleigh. Estado actual: Alta Cycling Group (Regent, L.P.)"
+    },
+    {
+      "anio": "2011 (Jun)",
+      "marca": "Gazelle",
+      "vendedor": "Gilde Buy Out Partners",
+      "comprador": "PON Holdings (Pon.Bike)",
+      "nota": "Punto de inflexión: el gigante automotriz PON entra a las bicicletas. Estado actual: PON Holdings (Pon.Bike)"
+    },
+    {
+      "anio": "2008 (Feb)",
+      "marca": "Cannondale",
+      "vendedor": "Pegasus Capital Advisors",
+      "comprador": "Dorel Industries (Dorel Sports)",
+      "nota": "Dorel salta al segmento premium; luego traslada manufactura a Asia. Monto: ~USD 200M. Estado actual: PON Holdings (Pon.Bike)"
+    },
+    {
+      "anio": "2008",
+      "marca": "Ghost",
+      "vendedor": "Independiente",
+      "comprador": "Accell Group",
+      "nota": "Accell refuerza su dominio MTB en el mercado alemán. Estado actual: Dutech Holdings (Bike Tree GmbH)"
+    },
+    {
+      "anio": "2007",
+      "marca": "Kestrel",
+      "vendedor": "Independiente",
+      "comprador": "Advanced Sports International (ASI)",
+      "nota": "Pionera del carbono monocasco comprada por ASI. Estado actual: BikeCo (Inactiva / Descontinuada)"
+    },
+    {
+      "anio": "2004 (Feb)",
+      "marca": "Schwinn",
+      "vendedor": "Pacific Cycle",
+      "comprador": "Dorel Industries (Dorel Sports)",
+      "nota": "Dorel entra al ciclismo masivo comprando Pacific Cycle. Monto: USD 310M (pack Pacific Cycle). Estado actual: PON Holdings (Pon.Bike)"
+    },
+    {
+      "anio": "2004 (Feb)",
+      "marca": "Mongoose",
+      "vendedor": "Pacific Cycle",
+      "comprador": "Dorel Industries (Dorel Sports)",
+      "nota": "Parte del bloque masivo de Dorel para retail (Walmart/Target). Monto: Incluido en Pacific Cycle. Estado actual: PON Holdings (Pon.Bike)"
+    },
+    {
+      "anio": "2004 (Feb)",
+      "marca": "GT Bicycles",
+      "vendedor": "Pacific Cycle",
+      "comprador": "Dorel Industries (Dorel Sports)",
+      "nota": "Marca californiana absorbida dentro de Pacific Cycle. Monto: Incluido en Pacific Cycle. Estado actual: PON Holdings (En pausa)"
+    },
+    {
+      "anio": "2002",
+      "marca": "Haibike",
+      "vendedor": "Winora Group",
+      "comprador": "Accell Group",
+      "nota": "Accell compra Winora Group incluyendo Haibike (pionera e-MTB). Estado actual: Dutech Holdings (Bike Tree GmbH)"
+    },
+    {
+      "anio": "2002",
+      "marca": "SE Bikes",
+      "vendedor": "Independiente",
+      "comprador": "Advanced Sports International (ASI)",
+      "nota": "ASI expande su catálogo al segmento BMX. Estado actual: BikeCo (Tiger Group)"
+    },
+    {
+      "anio": "2001",
+      "marca": "Specialized",
+      "vendedor": "Independiente (Mike Sinyard)",
+      "comprador": "Independiente / Merida Industry Co. (49%)",
+      "nota": "Merida toma el 49% asegurando manufactura OEM en Taiwán. Monto: ~USD 30M. Estado actual: Independiente (49% Merida)"
+    },
+    {
+      "anio": "1998",
+      "marca": "Surly Bikes",
+      "vendedor": "Creación Propia",
+      "comprador": "Quality Bicycle Products (QBP)",
+      "nota": "QBP lanza marca de culto en acero para nicho urbano/gravel. Estado actual: Quality Bicycle Products (QBP)"
+    },
+    {
+      "anio": "1998",
+      "marca": "Fuji",
+      "vendedor": "Toshoku / Independiente",
+      "comprador": "Advanced Sports International (ASI)",
+      "nota": "Nace ASI en Filadelfia comprando la histórica marca Fuji. Estado actual: BikeCo (Tiger Group)"
+    },
+    {
+      "anio": "1997",
+      "marca": "Bianchi",
+      "vendedor": "Piaggio / Independiente",
+      "comprador": "Grimaldi Industri AB (Cycleurope)",
+      "nota": "La marca más antigua del mundo pasa a capital sueco. Estado actual: Grimaldi Industri AB (Preconcurso Italia)"
+    },
+    {
+      "anio": "1997",
+      "marca": "Salsa Cycles",
+      "vendedor": "Independiente",
+      "comprador": "Quality Bicycle Products (QBP)",
+      "nota": "QBP inicia su portafolio propio de marcas de aventura. Estado actual: Quality Bicycle Products (QBP)"
+    },
+    {
+      "anio": "1997",
+      "marca": "Rocky Mountain",
+      "vendedor": "Independiente",
+      "comprador": "Procycle Group",
+      "nota": "Procycle adquiere la marca (luego renombrada Rocky Mountain en 2018). Estado actual: Chaos Sports Inc."
+    },
+    {
+      "anio": "1996",
+      "marca": "Lapierre",
+      "vendedor": "Familia Lapierre",
+      "comprador": "Accell Group",
+      "nota": "Accell completa el 100% de la histórica marca francesa. Estado actual: En rescate (Quanta Capital)"
+    },
+    {
+      "anio": "1993",
+      "marca": "Gary Fisher",
+      "vendedor": "Independiente",
+      "comprador": "Trek Bicycle Corporation",
+      "nota": "Inicio de la consolidación moderna de Trek en MTB. Estado actual: Descontinuada (integrada en Trek)"
+    }
+  ]
+}

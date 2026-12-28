@@ -11,6 +11,7 @@ const blog = defineCollection({
     coverImage: image().optional(),
     category: z.string().optional(),
     wide: z.boolean().optional(),
+    draft: z.boolean().optional(),
   })
 });
 

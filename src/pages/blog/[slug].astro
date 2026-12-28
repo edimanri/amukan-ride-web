@@ -3,11 +3,12 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { Image, getImage } from 'astro:assets';
 import NewsletterSubstack from '../../components/NewsletterSubstack.astro';
+import { isBlogPostPublic, isFutureScheduled } from '../../utils/blogSchedule';
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const blogEntries = await getCollection('blog');
+  const blogEntries = await getCollection('blog', (entry) => isBlogPostPublic(entry));
   return blogEntries.map(entry => {
     const cleanSlug = entry.id.replace(/\/?index(\.mdx?)?$/, '').replace(/\.mdx?$/, '');
     return { params: { slug: cleanSlug }, props: { entry, cleanSlug } };
@@ -73,9 +74,16 @@ const articleSchema = [
     </nav>
 
     <header class="mb-12 text-center">
-      <span class="text-yellow-500 font-bold tracking-widest uppercase text-sm mb-4 px-4 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/20 inline-block">
-        {entry.data.category ?? 'Mecánica & Consejos'}
-      </span>
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+        <span class="text-yellow-500 font-bold tracking-widest uppercase text-sm px-4 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/20 inline-block">
+          {entry.data.category ?? 'Mecánica & Consejos'}
+        </span>
+        {isFutureScheduled(entry) && entry.data.pubDate && (
+          <span class="text-[#2DD4BF] font-bold tracking-widest uppercase text-xs px-3.5 py-1 rounded-full bg-teal-950/80 border border-[#0D9488]/60 inline-block">
+            Vista Previa · Programado: {entry.data.pubDate.toISOString().slice(0, 10)}
+          </span>
+        )}
+      </div>
       <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mt-6 mb-4 leading-tight">{entry.data.title}</h1>
       <p class="text-lg sm:text-xl text-gray-400 mb-6 max-w-2xl mx-auto">{entry.data.description}</p>
 

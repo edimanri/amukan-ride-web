@@ -3,10 +3,11 @@ import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import heroImage from '../assets/blog/el-protocolo-cero-mochilas/Encabezado.png';
+import { isBlogPostPublic } from '../utils/blogSchedule';
 
 const optimizedHero = await getImage({ src: heroImage, width: 1920, format: 'webp', quality: 82 });
 
-const posts = (await getCollection('blog')).sort((a, b) => {
+const posts = (await getCollection('blog', (entry) => isBlogPostPublic(entry))).sort((a, b) => {
   const da = a.data.pubDate ? a.data.pubDate.getTime() : 0;
   const db = b.data.pubDate ? b.data.pubDate.getTime() : 0;
   return db - da;

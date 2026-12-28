@@ -1,0 +1,64 @@
+name: Publicacion Semanal Programada del Blog
+
+on:
+  schedule:
+    # Todos los lunes a las 11:00 UTC (08:00 AM hora de Santiago CLST)
+    - cron: '0 11 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-due-posts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Verificar articulos programados vencidos hoy
+        id: check
+        shell: python
+        run: |
+          import datetime, os, pathlib, re
+
+          today = datetime.datetime.now(datetime.timezone.utc).date()
+          blog_root = pathlib.Path("src/content/blog")
+          stamp_file = pathlib.Path(".github/last-scheduled-release.txt")
+          last_date_str = stamp_file.read_text(encoding="utf-8").strip() if stamp_file.exists() else "2026-12-27"
+          last_date = datetime.date.fromisoformat(last_date_str[:10])
+
+          due_posts = []
+          for p in sorted(blog_root.rglob("index.md*")):
+              txt = p.read_text(encoding="utf-8", errors="ignore")
+              if re.search(r"^draft:\s*true\b", txt, re.M):
+                  continue
+              m = re.search(r"^pubDate:\s*(\d{4}-\d{2}-\d{2})", txt, re.M)
+              if m:
+                  d = datetime.date.fromisoformat(m.group(1))
+                  if last_date < d <= today:
+                      due_posts.append((d.isoformat(), p.parent.name))
+
+          print("Articulos listos para liberar hoy:", due_posts)
+          gh_out = os.environ["GITHUB_OUTPUT"]
+          if due_posts:
+              stamp_file.parent.mkdir(parents=True, exist_ok=True)
+              stamp_file.write_text(f"{today.isoformat()}\n" + "\n".join(f"{d} {s}" for d, s in due_posts) + "\n", encoding="utf-8")
+              slugs = ", ".join(s for _, s in due_posts)
+              with open(gh_out, "a", encoding="utf-8") as f:
+                  f.write("should_deploy=true\n")
+                  f.write(f"slugs={slugs}\n")
+          else:
+              with open(gh_out, "a", encoding="utf-8") as f:
+                  f.write("should_deploy=false\n")
+
+      - name: Disparar despliegue en Vercel via commit en main
+        if: steps.check.outputs.should_deploy == 'true'
+        run: |
+          git config user.name "Amukan Ride Editorial Bot"
+          git config user.email "ediurbanride@gmail.com"
+          git add .github/last-scheduled-release.txt
+          git commit -m "chore(blog): liberar post semanal programado (${{ steps.check.outputs.slugs }})"
+          git push origin main
