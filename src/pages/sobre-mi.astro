@@ -366,7 +366,7 @@ const sobreMiSchema = [
       <div class="relative z-10">
         <div class="text-center mb-8">
           <span class="inline-block text-[#EAB308] font-bold tracking-widest uppercase text-xs sm:text-sm mb-4 px-4 py-1.5 rounded-full bg-[#EAB308]/10 border border-[#EAB308]/30">
-            APERTURA OFICIAL: ENERO 2027 · CUPOS FUNDADORES
+            APERTURA OFICIAL: MARTES 5 DE ENERO · 08:00 AM · CUPOS FUNDADORES
           </span>
           <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4">
             Da el paso de la terraza al asfalto en un solo fin de semana
@@ -455,7 +455,7 @@ const sobreMiSchema = [
             ></div>
 
             <p class="text-xs text-gray-400 text-center pt-1">
-              Recibirás aviso prioritario apenas se habilite la Academia + precio fundador de lanzamiento. Cero spam.
+              Apertura oficial: martes 5 de enero a las 08:00 AM (hora Chile) con precio fundador ($19.990 CLP). Cero spam.
             </p>
           </form>
         )}
@@ -473,7 +473,7 @@ const sobreMiSchema = [
                 data-ga-vertical="B2C"
                 class="text-[#EAB308] font-bold hover:underline"
               >
-                Conoce la Mentoría 1 a 1 en Terreno aquí →
+                Conoce la Mentoría 1 a 1 en Terreno ($120.000 CLP · 4 cupos/mes) aquí →
               </a>
             ) : (
               <span class="inline-block text-[#0D9488] font-semibold">
@@ -513,11 +513,12 @@ const sobreMiSchema = [
             }
             form.reset();
             if (box) {
-              box.textContent =
-                (data && data.message) ||
-                'Inscripción confirmada en la Lista Prioritaria. Revisa tu bandeja de entrada.';
+              box.innerHTML =
+                '<strong class="block text-white text-base mb-1">Cupo prioritario confirmado</strong>' +
+                '<span>Abrimos inscripciones el <strong class="text-white">martes 5 de enero a las 08:00 AM</strong> (hora Chile) con precio fundador ($19.990 CLP). Revisa tu correo ese día.</span>';
               box.className =
-                'rounded-xl border border-[#0D9488] bg-[#0D9488]/15 text-teal-200 px-4 py-3 text-sm font-medium text-center';
+                'rounded-xl border-2 border-[#0D9488] bg-[#0D9488]/20 text-teal-100 px-4 py-3.5 text-sm leading-relaxed text-center shadow-lg';
+              box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
           } else {
             throw new Error((data && data.message) || 'No se pudo completar el registro. Revisa tu correo.');
