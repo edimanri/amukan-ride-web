@@ -35,7 +35,7 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} className="bg-gray-800/40 border border-gray-700 p-8 rounded-2xl text-left max-w-xl mx-auto shadow-xl">
     <div className="mb-6">
         <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-1">Requerimiento de Movilidad</label>
-        <textarea id="message" required rows="4" className="w-full bg-gray-900 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors" placeholder="Detalles de la clínica, proyecto de infraestructura o consultoría..."></textarea>
+        <textarea id="message" required rows="4" className="w-full bg-gray-900 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors" placeholder="Detalles de la clínica práctica, taller mecánico o programa de capacitación..."></textarea>
       </div>
       
       <div className="mb-6 flex items-start">

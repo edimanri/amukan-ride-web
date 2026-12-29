@@ -1,11 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-// Configuracion de lanzamiento: cambiar COURSE_IS_LIVE a true apenas el curso quede publicado en Flycrew.
+// Interruptor de apertura (Martes 05 de enero de 2027, 08:00 AM Chile):
+// Al pasar COURSE_IS_LIVE a true se activan los 3 botones directos hacia FlyCrew.
 const COURSE_IS_LIVE = false;
 const FLYCREW_COURSE_URL = 'https://flycrew.com/sistema-cero-friccion-tu-primer-via-9312';
-const MENTORIA_FLYCREW_URL: string | null =
-  'https://flycrew.com/mentoria-1-a-1-en-terreno-auditoria-6349';
+const FLYCREW_1A1_ONLINE_URL = 'https://flycrew.com/clase-1a1-online';
+const FLYCREW_1A1_PISTA_URL = 'https://flycrew.com/curso-1a1-espacio-cerrado';
 
 const BREVO_WAITLIST_ACTION =
   'https://cd61c58e.sibforms.com/serve/MUIFALC8w-eR1rce-N7vMLp1NLSnWWbi_bZsuhOiQVw30jOOLeE1uH_5HhYVnduno4wtFau89dOpPYeeZto2fNGyXWY--i08oRp-sXk-w3t7nme_H-ju-viRJmcDOOxZTnd6TV1BZtENQBSI9n2xExNYamUgguBAsv8RDABSxFujPz80mXYTp5eKVTHtRvp28Z4_pBAl2WIbiX84ng==';
@@ -18,6 +19,14 @@ const modulos = [
   'Criterio de compra anti-estafas para bicicletas urbanas, candados, luces y parrillas.',
   'Protocolo de viaje de prueba de fin de semana antes de tu primer lunes laboral.'
 ];
+
+const bulletsOnline = [
+  '90 min en vivo por Google Meet.',
+  'Trazado en pantalla de tus Rutas A, B y C puerta a puerta.',
+  'Ajuste ergonómico de tu bicicleta por cámara + filtro de compras.',
+  'Incluye el curso digital Sistema Cero Fricción.'
+];
+
 const academiaSchema = [
   {
     '@type': 'BreadcrumbList',
@@ -48,7 +57,7 @@ const academiaSchema = [
 
 <Layout
   title="Academia Cero Fricción: Ciclismo Urbano | Amukan Ride"
-  description="Escuela híbrida de ciclismo urbano táctico en Santiago: curso Sistema Cero Fricción en 6 módulos (45 min), hojas ejecutables y mentoría 1 a 1 en calle."
+  description="Escuela de ciclismo urbano táctico en Santiago: curso Sistema Cero Fricción ($19.990), Clase 1 a 1 Online y Clínica Práctica en Espacio Cerrado sin autos."
   schema={academiaSchema}
 >
   <div class="max-w-5xl mx-auto py-16 md:py-24 px-4">
@@ -64,8 +73,8 @@ const academiaSchema = [
       </p>
     </header>
 
-    <!-- Tarjeta Principal: Curso Digital Sistema Cero Fricción -->
-    <div class="bg-gray-800 border-2 border-[#EAB308] rounded-3xl p-7 sm:p-10 md:p-12 shadow-2xl relative overflow-hidden mb-10">
+    <!-- NIVEL 1: Tarjeta Principal — Curso Digital Sistema Cero Fricción ($19.990 CLP) -->
+    <div class="bg-gray-800 border-2 border-[#EAB308] rounded-3xl p-7 sm:p-10 md:p-12 shadow-2xl relative overflow-hidden mb-16">
       <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-[#EAB308]/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -92,7 +101,7 @@ const academiaSchema = [
           </ul>
 
           <p class="text-sm text-gray-400">
-            Creado por <a href="/sobre-mi/" class="text-[#EAB308] hover:underline font-semibold">Edison Manríquez</a>, Ingeniero Civil Mecánico (U. de Chile).
+            Impartido por <a href="/sobre-mi/" class="text-[#EAB308] hover:underline font-semibold">Edison Manríquez</a>, Ingeniero Civil Mecánico (U. de Chile).
           </p>
         </div>
 
@@ -113,12 +122,14 @@ const academiaSchema = [
                 href={FLYCREW_COURSE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-ga-outbound="sistema-cero-friccion"
+                data-ga-vertical="B2C"
                 class="block w-full text-center px-6 py-4 bg-[#EAB308] hover:bg-yellow-400 text-gray-900 font-extrabold rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(234,179,8,0.3)]"
               >
-                Inscribirme en Flycrew →
+                Inscribirme en FlyCrew ($19.990 CLP) →
               </a>
               <p class="text-xs text-gray-500 mt-3 text-center">
-                Acceso inmediato en plataforma Flycrew.
+                Acceso inmediato y permanente en plataforma FlyCrew.
               </p>
             </div>
           ) : (
@@ -188,38 +199,150 @@ const academiaSchema = [
       </div>
     </div>
 
-    <!-- Tarjeta Secundaria: Mentoría 1 a 1 en Terreno -->
-    <div class="bg-gray-800/50 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-[#0D9488] block mb-1">
-          Acompañamiento Práctico Personalizado · 4 Cupos Mensuales ($120.000 CLP)
+    <!-- NIVELES 2 Y 3: INSTRUCCIÓN PERSONALIZADA 1 A 1 (ONLINE Y ESPACIO CERRADO) -->
+    <section id="instruccion-1a1" class="scroll-mt-20">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block text-xs sm:text-sm font-bold uppercase tracking-widest text-[#0D9488] bg-[#0D9488]/10 border border-[#0D9488]/30 px-4 py-1.5 rounded-full mb-4">
+          INSTRUCCIÓN PERSONALIZADA · CUPOS MENSUALES LIMITADOS
         </span>
-        <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">
-          Mentoría 1 a 1 en Terreno (Auditoría de Ruta + Escolta Vial)
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3">
+          ¿Prefieres trabajar tu ruta y tu bicicleta 1 a 1 conmigo?
         </h2>
-        <p class="text-gray-300 text-sm sm:text-base max-w-2xl">
-          ¿Ya tienes bicicleta y prefieres que audite tu ruta puerta a puerta y te escolte personalmente en la calle en horario real?
+        <p class="text-base sm:text-lg text-gray-300">
+          Dos formatos de instrucción individual que incluyen acceso completo al Sistema Cero Fricción:
         </p>
       </div>
-      <div class="flex-shrink-0">
-        {MENTORIA_FLYCREW_URL ? (
-          <a
-            href={MENTORIA_FLYCREW_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-ga-outbound="mentoria-1-a-1-en-terreno"
-            data-ga-vertical="B2C"
-            class="inline-block px-6 py-3 bg-gray-900 hover:bg-gray-700 text-[#EAB308] border border-[#EAB308]/50 font-bold rounded-xl transition-colors text-sm"
-          >
-            Conoce la Mentoría 1 a 1 aquí →
-          </a>
-        ) : (
-          <span class="inline-block px-5 py-2.5 bg-gray-900 text-[#0D9488] border border-[#0D9488]/40 font-semibold rounded-xl text-xs uppercase tracking-wider">
-            Próximamente en Flycrew
-          </span>
-        )}
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <!-- TARJETA 1 — FORMATO 100% ONLINE ($54.990 CLP · Sin límite de comuna) -->
+        <div class="bg-gray-800/70 border border-slate-700 hover:border-[#0D9488]/70 transition-colors rounded-3xl p-7 sm:p-8 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-[#0D9488] bg-[#0D9488]/15 border border-[#0D9488]/30 px-3 py-1 rounded-lg">
+                100% Online · Sin límite de comuna
+              </span>
+              <span class="text-xs text-gray-400 font-semibold">4 cupos / mes</span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-4 leading-snug">
+              Clase 1 a 1 Online: Planificación Vial y Ergonomía
+            </h3>
+
+            <div class="flex items-baseline gap-2 pb-5 mb-6 border-b border-gray-700/80">
+              <span class="text-3xl sm:text-4xl font-extrabold text-[#F9FAFB]">$54.990</span>
+              <span class="text-sm text-gray-400 font-medium">CLP · sesión individual</span>
+            </div>
+
+            <ul class="space-y-3.5 mb-8">
+              {bulletsOnline.map((b) => (
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-[#0D9488] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span class="text-sm sm:text-base text-gray-300 leading-relaxed">{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            {COURSE_IS_LIVE ? (
+              <a
+                href={FLYCREW_1A1_ONLINE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ga-outbound="clase-1a1-online"
+                data-ga-vertical="B2C"
+                class="block w-full text-center px-6 py-3.5 bg-gray-900 hover:bg-gray-950 text-[#F9FAFB] border border-[#0D9488] font-extrabold rounded-xl transition-colors text-sm sm:text-base"
+              >
+                Agendar Clase 1 a 1 Online ($54.990 CLP) →
+              </a>
+            ) : (
+              <div class="w-full text-center px-5 py-3.5 bg-gray-900/90 border border-[#0D9488]/50 text-[#0D9488] font-extrabold rounded-xl text-xs sm:text-sm uppercase tracking-wider">
+                DISPONIBLE EL 5 DE ENERO (4 CUPOS)
+              </div>
+            )}
+          </div>
+        </div>
+
+        <!-- TARJETA 2 — FORMATO HÍBRIDO EN ESPACIO CERRADO ($89.990 CLP · Yo me acerco a tu sector) -->
+        <div class="bg-gray-800/90 border-2 border-[#EAB308]/80 rounded-3xl p-7 sm:p-8 flex flex-col justify-between shadow-[0_0_30px_rgba(234,179,8,0.1)] relative overflow-hidden">
+          <div class="absolute -top-16 -right-16 w-48 h-48 bg-[#EAB308]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-gray-900 bg-[#EAB308] px-3 py-1 rounded-lg">
+                PRÁCTICA SIN TRÁFICO · 6 COMUNAS
+              </span>
+              <span class="text-xs text-[#EAB308] font-semibold">Yo me acerco a tu sector</span>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-bold text-white mb-4 leading-snug">
+              Curso Práctico 1 a 1: Ruteo Online + Clínica en Espacio Cerrado
+            </h3>
+
+            <div class="flex items-baseline gap-2 pb-5 mb-6 border-b border-gray-700/80">
+              <span class="text-3xl sm:text-4xl font-extrabold text-[#F9FAFB]">$89.990</span>
+              <span class="text-sm text-gray-400 font-medium">CLP · programa híbrido</span>
+            </div>
+
+            <ul class="space-y-3.5 mb-8">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#EAB308] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="text-sm sm:text-base text-gray-300 leading-relaxed">
+                  <strong class="text-white">Etapa 1 (60 min Meet):</strong> Diseño táctico de tu ruta y protocolo Cero Sudor.
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#EAB308] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="text-sm sm:text-base text-gray-300 leading-relaxed">
+                  <strong class="text-white">Etapa 2 (90 min presencial):</strong> Clínica motriz Nivel 1 en recinto cerrado libre de autos (frenado de emergencia, mirada trasera sin zigzaguear, señalización a una mano y ABC Quick Check).
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#EAB308] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="text-sm sm:text-base text-gray-300 leading-relaxed">
+                  Cobertura presencial exclusiva: <strong class="text-white">Providencia, Las Condes, La Reina, Ñuñoa, Macul y La Florida (hasta eje Vespucio / P. 14)</strong>.
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#EAB308] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="text-sm sm:text-base text-gray-300 leading-relaxed">
+                  Incluye el curso digital Sistema Cero Fricción.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="relative z-10">
+            {COURSE_IS_LIVE ? (
+              <a
+                href={FLYCREW_1A1_PISTA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-ga-outbound="curso-1a1-espacio-cerrado"
+                data-ga-vertical="B2C"
+                class="block w-full text-center px-6 py-3.5 bg-[#EAB308] hover:bg-yellow-400 text-gray-900 font-extrabold rounded-xl transition-colors shadow-[0_0_20px_rgba(234,179,8,0.28)] text-sm sm:text-base"
+              >
+                Agendar Curso Práctico 1 a 1 ($89.990 CLP) →
+              </a>
+            ) : (
+              <div class="w-full text-center px-5 py-3.5 bg-gray-900/95 border border-[#EAB308]/60 text-[#EAB308] font-extrabold rounded-xl text-xs sm:text-sm uppercase tracking-wider">
+                DISPONIBLE EL 5 DE ENERO (4 CUPOS)
+              </div>
+            )}
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   </div>
 
   <script is:inline>

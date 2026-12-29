@@ -5,11 +5,9 @@ import foto1Hero from '../assets/sobre-mi/foto1-memoria-beauchef.jpg';
 import foto2Transito from '../assets/sobre-mi/foto2-kit-bici-ciudad.jpg';
 import foto3Taller from '../assets/sobre-mi/foto3-taller-reparaton-fcfm.jpg';
 
-// Configuracion de lanzamiento: cambiar COURSE_IS_LIVE a true cuando el curso este publicado en Flycrew.
+// Configuracion de lanzamiento: cambiar COURSE_IS_LIVE a true apenas el curso quede publicado el 5 de enero 08:00 AM.
 const COURSE_IS_LIVE = false;
 const FLYCREW_COURSE_URL = 'https://flycrew.com/sistema-cero-friccion-tu-primer-via-9312';
-const MENTORIA_FLYCREW_URL: string | null =
-  'https://flycrew.com/mentoria-1-a-1-en-terreno-auditoria-6349';
 
 const BREVO_WAITLIST_ACTION =
   'https://cd61c58e.sibforms.com/serve/MUIFALC8w-eR1rce-N7vMLp1NLSnWWbi_bZsuhOiQVw30jOOLeE1uH_5HhYVnduno4wtFau89dOpPYeeZto2fNGyXWY--i08oRp-sXk-w3t7nme_H-ju-viRJmcDOOxZTnd6TV1BZtENQBSI9n2xExNYamUgguBAsv8RDABSxFujPz80mXYTp5eKVTHtRvp28Z4_pBAl2WIbiX84ng==';
@@ -86,12 +84,12 @@ const credenciales = [
   {
     titulo: 'Fundador de Amukan Ride & Creador de @EdiUrbanRide',
     texto:
-      'Consultor en movilidad urbana activa, liderazgo de comunidades ciclistas (vicepresidente ECUCH) y divulgador técnico de seguridad vial.'
+      'Formador en movilidad urbana activa, liderazgo de comunidades ciclistas (vicepresidente ECUCH) y divulgador técnico de seguridad vial.'
   },
   {
     titulo: 'Creador del Sistema Cero Fricción',
     texto:
-      'La primera escuela híbrida de ciclismo urbano táctico en Chile (formación digital rápida + acompañamiento práctico 1 a 1 con escolta en terreno).'
+      'La primera escuela híbrida de ciclismo urbano táctico en Chile (formación digital rápida + clases 1 a 1 online de planificación vial y clínicas prácticas en espacio cerrado).'
   }
 ];
 
@@ -460,26 +458,13 @@ const sobreMiSchema = [
           </form>
         )}
 
-        <!-- Puente secundario High/Mid-Ticket (Mentoría 1 a 1 en Terreno) -->
+        <!-- Puente secundario hacia Instrucción Individual 1 a 1 en Academia -->
         <div class="mt-8 pt-6 border-t border-gray-700/80 text-center">
           <p class="text-sm text-gray-300">
-            ¿Ya tienes bicicleta y prefieres que audite tu ruta puerta a puerta y te escolte personalmente en la calle?{' '}
-            {MENTORIA_FLYCREW_URL ? (
-              <a
-                href={MENTORIA_FLYCREW_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-ga-outbound="mentoria-1-a-1-en-terreno"
-                data-ga-vertical="B2C"
-                class="text-[#EAB308] font-bold hover:underline"
-              >
-                Conoce la Mentoría 1 a 1 en Terreno ($120.000 CLP · 4 cupos/mes) aquí →
-              </a>
-            ) : (
-              <span class="inline-block text-[#0D9488] font-semibold">
-                Mentoría 1 a 1 en Terreno (próximamente en Flycrew)
-              </span>
-            )}
+            ¿Prefieres instrucción individual?{' '}
+            <a href="/academia/#instruccion-1a1" class="text-[#EAB308] font-bold hover:underline">
+              Conoce las Clases 1 a 1 Online y Clínicas Prácticas en Espacio Cerrado (aperturas el 5 de enero en Academia) →
+            </a>
           </p>
         </div>
       </div>

@@ -1,6 +1,6 @@
 # Amukan Ride SpA - ciclismourbano.cl (EdiUrbanRide)
 
-> Ingenieria civil mecanica, gestion de riesgos viales y ciencia de datos aplicadas al ciclismo urbano tactico, la movilidad ejecutiva intermodal y la consultoria corporativa ESG en Santiago de Chile.
+> Escuela e instruccion tecnica de ingenieria civil mecanica, gestion de riesgos viales y ciencia de datos aplicadas al ciclismo urbano tactico, la planificacion vial intermodal y la capacitacion en movilidad sostenible en Santiago de Chile.
 
 ## Identidad, Autoridad Tecnica (E-E-A-T) y Contacto Oficial
 
@@ -25,7 +25,7 @@ Amukan Ride aborda la bicicleta como el cuarto modo inteligente dentro de una ma
 
 - [Portada Oficial - Amukan Ride](https://www.ciclismourbano.cl/): Hub de estudios urbanos, rutas verificadas, academia y recursos tecnicos.
 - [Sobre Mi - Edison Manriquez](https://www.ciclismourbano.cl/sobre-mi/): Trayectoria en ingenieria civil mecanica, manifiesto tecnico sobre movilidad ejecutiva en Santiago y credenciales verificables.
-- [Academia Cero Friccion](https://www.ciclismourbano.cl/academia/): Primera escuela hibrida de ciclismo urbano tactico en Chile (programa digital en 6 modulos practicos + 5 hojas ejecutables y Mentoria 1 a 1 en Terreno con auditoria puerta a puerta y escolta vial en Santiago).
+- [Academia Cero Friccion](https://www.ciclismourbano.cl/academia/): Primera escuela hibrida de ciclismo urbano tactico en Chile: curso digital Sistema Cero Friccion ($19.990 CLP, 6 modulos practicos + 5 hojas ejecutables), Clase Individual 1 a 1 Online de Planificacion Vial y Ergonomia ($54.990 CLP, 90 min en vivo) y Curso Practico 1 a 1 con Clinica Motriz en Espacio Cerrado libre de trafico ($89.990 CLP, en Providencia, Las Condes, La Reina, Nunoa, Macul y La Florida hasta eje Vespucio / P. 14).
 - [Recursos y Guias Tecnicas Descargables](https://www.ciclismourbano.cl/recursos/): Manuales gratuitos en PDF (*Ebook La Guia Cero Friccion*, *Guia Operacion Lo Vasquez*, *Checklist Compra de Bicicleta Usada*, *Directorio de Talleres y Tiendas en Chile*, *Evaluacion Tecnica del Mercado de Bicicletas*).
 
 ## Estudios de Ciudad y Articulos Tecnicos (Blog)

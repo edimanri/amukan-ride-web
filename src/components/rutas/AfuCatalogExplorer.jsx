@@ -132,17 +132,17 @@ export function AfuCatalogExplorer() {
               ) : (
                 <div className="flex items-center justify-between gap-2 text-[11px]">
                   <a
-                    href="/academia/"
+                    href="/academia/#instruccion-1a1"
                     className="text-yellow-500 hover:underline font-semibold"
                   >
-                    Solicitar escolta 1 a 1
+                    Clases 1 a 1 en Academia
                   </a>
                   <span className="text-gray-600">·</span>
                   <a
                     href="/corporativo/"
                     className="text-[#2DD4BF] hover:underline font-semibold"
                   >
-                    Auditoría B2B empresa
+                    Formación B2B empresa
                   </a>
                 </div>
               )}
