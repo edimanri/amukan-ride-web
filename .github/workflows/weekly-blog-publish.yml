@@ -39,7 +39,8 @@ jobs:
               if m:
                   d = datetime.date.fromisoformat(m.group(1))
                   if last_date < d <= today:
-                      due_posts.append((d.isoformat(), p.parent.name))
+                      safe_slug = re.sub(r"[^a-zA-Z0-9_-]", "", p.parent.name)
+                      due_posts.append((d.isoformat(), safe_slug))
 
           print("Articulos listos para liberar hoy:", due_posts)
           gh_out = os.environ["GITHUB_OUTPUT"]
@@ -56,9 +57,11 @@ jobs:
 
       - name: Disparar despliegue en Vercel via commit en main
         if: steps.check.outputs.should_deploy == 'true'
+        env:
+          RELEASE_SLUGS: ${{ steps.check.outputs.slugs }}
         run: |
           git config user.name "Amukan Ride Editorial Bot"
           git config user.email "ediurbanride@gmail.com"
           git add .github/last-scheduled-release.txt
-          git commit -m "chore(blog): liberar post semanal programado (${{ steps.check.outputs.slugs }})"
+          git commit -m "chore(blog): liberar post semanal programado (${RELEASE_SLUGS})"
           git push origin main
